@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Tirare: electric assist for the cargo tricycle you already own</title>
+    <title>Tirare: making the vehicle people already own work better</title>
     <meta
       name="description"
       content="Tirare is developing electric assistance for existing cargo tricycles, built around MRII, a mechanical rider-intent interface."
@@ -12,764 +12,767 @@
       type="module"
       src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"
     ></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-    <style>:root{--y:#ffc914;--b:#2338d6;--sh:8px 8px 0 #000}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;background:#fff;color:#000;font:400 clamp(1.05rem,.9vw + .8rem,1.25rem)/1.6 'Atkinson Hyperlegible',system-ui,sans-serif}
-h1,h2,h3{margin:0;font-family:'Bricolage Grotesque',Impact,sans-serif;font-weight:800;font-stretch:75%;letter-spacing:-.03em}
-h1{font-size:clamp(2.6rem,7vw,7.4rem);line-height:.9;max-width:20ch}
-h2{font-size:clamp(2.5rem,6.4vw,6.4rem);line-height:.92;max-width:18ch;margin-bottom:2rem}
-h3{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1;margin:3.5rem 0 1rem;max-width:26ch}
-p{margin:0 0 1.1em;max-width:60ch}
-a{color:var(--b);text-decoration-thickness:2px;text-underline-offset:3px}
-a:focus-visible{outline:4px solid var(--b);outline-offset:3px}
-section,header,footer{max-width:none;margin:0;padding:clamp(4.5rem,9vw,8rem) max(5vw,calc(50vw - 650px))}
-header{padding-top:8rem;background:var(--y)}
-section>.chapter,footer>.chapter{display:none}
-header .chapter{font-weight:700;font-size:1rem;margin:0 0 1.5rem}
-header>p:not(.chapter){font-size:1.3em;font-weight:700;line-height:1.35;max-width:36ch;margin:2rem 0 3rem}
-nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:1.3rem;padding:.75rem 5vw;background:#000;border-bottom:3px solid var(--y);overflow-x:auto;white-space:nowrap}
-nav::before{content:"Tirare";font:800 1.7rem/1 'Bricolage Grotesque',sans-serif;font-stretch:75%;color:#fff;margin-right:1rem}
-nav a{margin:0;color:var(--y);font-weight:700;font-size:.95rem;text-decoration:none}
-nav a:hover{text-decoration:underline}
-#idea,#pilot{background:var(--b);color:#fff}
-#mrii,footer{background:#000;color:#fff}
-#evolution,#journey,#beyond{background:var(--y)}
-#idea a,#pilot a,#mrii a,footer a{color:var(--y)}
-.tape{background:#000;color:var(--y);overflow:hidden;white-space:nowrap;padding:1.1rem 0;border-block:14px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--y) 0 14px,#000 14px 28px) 14}
-.tape div{display:inline-flex;animation:tape 40s linear infinite}
-.tape span{font:800 clamp(1.6rem,3vw,2.6rem)/1 'Bricolage Grotesque',sans-serif;font-stretch:75%;padding-right:3rem}
-@keyframes tape{to{transform:translateX(-50%)}}
-.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2.2rem;margin:2.5rem 0;align-items:start}
-figure{margin:0;background:#fff;color:#000;border:3px solid #000;box-shadow:var(--sh);overflow:hidden}
-#idea figure,#pilot figure{background:#1a2ca8;color:#fff;border-color:var(--y);box-shadow:8px 8px 0 var(--y)}
-#mrii figure,.yt{background:#111;color:#fff;border-color:var(--y);box-shadow:8px 8px 0 var(--y)}
-figcaption{padding:.7rem .9rem;font-size:.9rem;line-height:1.35;border-top:3px solid currentColor}
-img,video{width:100%;display:block}
-img{aspect-ratio:4/3;object-fit:cover}
-video{background:#000;aspect-ratio:16/9;object-fit:contain}
-model-viewer{width:100%;height:380px;background:radial-gradient(#fff,#d6dae8)}
-#mrii model-viewer{background:radial-gradient(#2a2a2a,#0a0a0a)}
-header .media-grid figure:first-child{transform:rotate(-1.5deg)}
-.yt{aspect-ratio:16/9;border:3px solid #000;box-shadow:var(--sh);margin:2.5rem 0}
-.yt iframe{width:100%;height:100%;border:0;display:block}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.6rem;margin-top:3.5rem}
-.stats div{background:#fff;border:3px solid #000;box-shadow:var(--sh);padding:1rem 1.2rem;font-size:.95rem;line-height:1.3}
-.stats b{display:block;margin-bottom:.4rem;font:800 clamp(2rem,3.4vw,3.2rem)/1 'Bricolage Grotesque',sans-serif;font-stretch:75%;letter-spacing:-.02em;color:var(--b)}
-.rows{margin:2rem 0;border-top:3px solid currentColor}
-.rows div{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:1.5rem;padding:1.2rem 0;border-bottom:3px solid currentColor}
-.rows dt{font:800 1.7rem/1.05 'Bricolage Grotesque',sans-serif;font-stretch:75%;letter-spacing:-.01em;color:var(--b)}
-#idea .rows dt,#pilot .rows dt,#mrii .rows dt{color:var(--y)}
-.rows dd{margin:0}
-#problem .rows dt{font-size:clamp(2.2rem,4.4vw,4rem);line-height:.95}
-.qa{border:3px solid #000;box-shadow:var(--sh);padding:1.4rem 1.5rem .4rem;background:#fff}
-.qa h3{margin:0 0 .8rem;font-size:1.75rem;max-width:none}
-#questions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:2.4rem}
-#questions>h2{grid-column:1/-1}
-footer h2{color:var(--y);font-size:clamp(3rem,9vw,9rem);line-height:.88;max-width:14ch;margin-bottom:2.5rem}
-footer a[href^="mailto"]{display:inline-block;margin:.4rem 0 1rem;padding:.3rem 1rem;background:var(--y);color:#000;text-decoration:none;font:800 clamp(1.4rem,3.8vw,3.4rem)/1.1 'Bricolage Grotesque',sans-serif;font-stretch:75%;box-shadow:8px 8px 0 var(--b);word-break:break-all}
-footer a[href^="mailto"]:hover{transform:translate(4px,4px);box-shadow:4px 4px 0 var(--b)}
-footer small{opacity:.8;font-size:.85rem}
-@media(max-width:760px){.rows div{grid-template-columns:1fr;gap:.3rem}header .media-grid figure:first-child{transform:none}}
-@media(prefers-reduced-motion:reduce){.tape div{animation:none}html{scroll-behavior:auto}}
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>:root{--ink:#1b0b30;--lime:#c9ff2f;--lilac:#efe9ff;--violet:#6b35f5;--pink:#ff4f93}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);font:400 clamp(15px,1.25vw,22px)/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;grid-template-columns:1fr 1.15fr;gap:3vw;align-items:center;padding:6vh 6vw 10vh;overflow:auto;background:radial-gradient(circle at 100% 0,#d9ccff 0,#0000 45%),var(--lilac)}
+.slide.on{display:grid}
+.slide.d{background:radial-gradient(circle at 0 100%,#4a1d8f 0,#0000 52%),var(--ink);color:#f4efff}
+.slide.t{background:radial-gradient(circle at 100% 100%,#e8ff93 0,#0000 52%),var(--lime);color:var(--ink)}
+.slide.solo{grid-template-columns:minmax(0,62rem);justify-content:center}
+.kick{display:inline-block;margin:0 0 1.2em;padding:.4em .95em;border-radius:99px;background:var(--violet);color:#fff;font:700 .75em/1 'Instrument Sans',sans-serif;letter-spacing:.03em}
+.d .kick{background:var(--lime);color:var(--ink)}.t .kick{background:var(--ink);color:var(--lime)}
+h2{font:800 clamp(1.8rem,3.4vw,3.7rem)/1.02 'Syne',Impact,sans-serif;letter-spacing:-.03em;margin:0 0 .6em}
+.solo h2{font-size:clamp(2.2rem,4.6vw,5rem)}
+.title h2{font-size:clamp(2.6rem,6vw,6.4rem);color:var(--lime)}
+h3{margin:.2em 0}
+p{margin:0 0 1em;max-width:60ch}
+ul{list-style:none;padding:0;margin:0 0 1em}
+li{position:relative;padding-left:1.5em;margin-bottom:.6em}
+li:before{content:"";position:absolute;left:0;top:.5em;width:.7em;height:.7em;border-radius:50%;background:var(--violet)}
+.d li:before{background:var(--lime)}.t li:before{background:var(--ink)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.big{font:800 clamp(2.4rem,5vw,5.5rem)/1 'Syne',Impact,sans-serif;letter-spacing:-.04em;color:var(--violet)}
+.d .big{color:var(--lime)}.t .big{color:var(--ink)}
+.media{display:flex;flex-direction:column;gap:1.4vh;min-width:0;max-height:100%}
+.media.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw}
+figure{margin:0;min-width:0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 50px -20px #1b0b3099}
+.d figure{background:#2a1450;box-shadow:0 0 0 2px #c9ff2f44}
+.t figure{background:#fff;box-shadow:0 0 0 4px var(--ink)}
+img,video,model-viewer{width:100%;display:block;max-height:34vh;object-fit:contain;background:#1b0b3012}
+video{background:#000}
+.media:not(.grid) img,.media:not(.grid) video{max-height:62vh}
+model-viewer{height:30vh;background:radial-gradient(#fff,#d9d2f0)}
+.d model-viewer{background:radial-gradient(#3b1b70,#150726)}
+.media:not(.grid) model-viewer{height:60vh}
+figcaption{font-size:.72em;line-height:1.35;padding:.6em 1em .7em;opacity:.8}
+.yt{aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#000}
+.yt iframe{width:100%;height:100%;border:0}
+.qa{border-top:2px solid currentColor;padding-top:.6em}.qa p{font-size:.9em}
+#bar{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,var(--pink),var(--violet));z-index:9;width:0;transition:width .2s}
+#hud{position:fixed;right:1rem;bottom:.9rem;z-index:9;display:flex;gap:.35rem;align-items:center;font:700 13px 'Instrument Sans',sans-serif;color:var(--lime);background:var(--ink);padding:.35rem .5rem;border-radius:99px;box-shadow:0 0 0 2px #c9ff2f55}
+#hud button{background:none;border:0;border-radius:99px;color:var(--lime);font:inherit;padding:.4rem .75rem;cursor:pointer}
+#hud button:hover{background:var(--lime);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#ov{position:fixed;inset:0;z-index:20;background:#1b0b30f2;display:none;padding:5vh 5vw;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;align-content:start}
+#ov.on{display:grid}
+#ov button{background:var(--lilac);border:0;border-radius:18px;padding:.9rem 1rem;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:5.5rem}
+#ov button small{font-weight:700;color:var(--violet)}
+#ov button.cur{background:var(--lime);outline:3px solid var(--pink)}
+.slide.bleed.on{display:block}
+.bleed .media{position:absolute;inset:0;display:block;z-index:0}
+.bleed .media figure,.bleed .media img,.bleed .media video{height:100%;max-height:none;width:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.bleed figcaption{display:none}
+.bleed .media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b0b30ee,#1b0b3040),linear-gradient(0deg,#1b0b30cc,#0000 60%);pointer-events:none}
+.bleed .copy{position:absolute;left:6vw;bottom:11vh;z-index:1;max-width:min(48rem,88vw);color:#f7f3ff}
+.bleed .kick{background:var(--lime);color:var(--ink)}
+.bleed a{color:var(--lime);font-weight:700}
+.slide.on .copy>*{animation:up .7s both}
+.slide.on .copy>*:nth-child(2){animation-delay:.1s}.slide.on .copy>*:nth-child(3){animation-delay:.2s}.slide.on .copy>*:nth-child(4){animation-delay:.3s}.slide.on .copy>*:nth-child(n+5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slide.on .copy>*{animation:none}#bar{transition:none}}
+@media(max-width:800px){.slide{grid-template-columns:1fr;align-content:start;padding-top:5vh}.media.grid{grid-template-columns:1fr}}
 </style>
   </head>
   <body>
-    <header id="top">
-      <nav>
-        <a href="#story">Story</a><a href="#problem">Problem</a><a href="#mrii">MRII</a
-        ><a href="#evolution">CAD</a><a href="#journey">Journey</a><a href="#pilot">Pilot</a
-        ><a href="#questions">Q&amp;A</a><a href="#beyond">Beyond Tirare</a>
-      </nav>
-      <p class="chapter">Tirare Mobility Technologies · Anurag Mishra, founder</p>
-      <h1>
-        Why should someone have to buy an entirely new vehicle just to make their existing work a little
-        easier?
-      </h1>
-      <p>
-        Tirare is developing electric assistance for the cargo tricycles people already depend on. Keep the
-        frame, the wheels and the familiar mechanics. Add only what is needed.
-      </p>
-      <div class="media-grid">
+    <div id="bar"></div>
+    <section class="slide d title bleed" data-title="Making the vehicle people already own work better.">
+      <div class="copy">
+        <p class="kick">Tirare · Anurag Mishra</p>
+        <h2>Making the vehicle people already own work better.</h2>
+      </div>
+      <div class="media">
         <figure>
           <img
-            src="assets/media/man-pushing-freight-tricycle-with-heavy-load-india-11285038996%20%281%29.webp"
+            data-src="assets/media/man-pushing-freight-tricycle-with-heavy-load-india-11285038996%20%281%29.webp"
             alt="A cargo tricycle worker with a heavy load"
-            loading="lazy"
           />
           <figcaption>A cargo tricycle worker with a heavy load</figcaption>
         </figure>
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata" autoplay>
-            <source src="assets/media/worker.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Field footage: cargo-tricycle work</figcaption>
-        </figure>
       </div>
-      <div class="stats">
-        <div><b>2 Oct 2026</b>provisional patent application filed</div>
-        <div><b>₹1 lakh</b>IIIT Delhi prototype-stage support</div>
-        <div><b>₹50,000</b>Bharat Innovation Challenge award</div>
-        <div><b>Built</b>physical MRII subsystem</div>
+    </section>
+    <section class="slide" data-title="He is still moving goods, even with a broken pedal.">
+      <div class="copy">
+        <p class="kick">1 · The people we are building for</p>
+        <h2>He is still moving goods, even with a broken pedal.</h2>
+        <p>
+          I remember seeing a worker in a similar situation. He wasn’t continuing because his vehicle was
+          fine. He was continuing because stopping meant losing time, and losing time meant losing money.
+        </p>
       </div>
-    </header>
-    <div class="tape" aria-hidden="true"><div><span>Keep the frame.</span><span>Keep the wheels.</span><span>Keep the mechanics they already know.</span><span>Add only what is needed.</span><span>Keep the frame.</span><span>Keep the wheels.</span><span>Keep the mechanics they already know.</span><span>Add only what is needed.</span></div></div>
-    <section id="story" class="">
-      <p class="chapter">01 · Why we started</p>
-      <h2>A broken pedal should be a small problem. Until your income depends on the vehicle.</h2>
-      <p>
-        A cargo-tricycle worker was trying to do his job with a broken pedal. Most of us can get something at
-        work repaired or replaced. But what happens when your entire workplace is the vehicle you depend on
-        every day? For many of these workers, buying a new one means spending money they simply cannot spare.
-      </p>
-      <p>
-        Most of us spend eight hours a day at a desk, with a computer and a chair, and we can stand up,
-        stretch and go home. Now imagine that instead of a desk you had a hamster wheel that you had to keep
-        moving with your own body. For hours. Every day. One load, then another. One trip, then another. And
-        you cannot stop, because this is how you earn your living. Tomorrow, you do it all again.
-      </p>
-      <p>
-        <strong
-          >Why should someone have to buy an entirely new vehicle just to make their existing work a little
-          easier?</strong
-        >
-        That question led to Tirare. I wanted to see whether engineering could make that day a little easier.
-      </p>
-      <div class="media-grid">
+      <div class="media">
         <figure>
           <img
-            src="assets/media/manual-cargo-worker.webp"
+            data-src="assets/media/manual-cargo-worker.webp"
             alt="A manually powered cargo tricycle at work"
-            loading="lazy"
           />
           <figcaption>A manually powered cargo tricycle at work</figcaption>
         </figure>
+      </div>
+    </section>
+    <section class="slide d solo" data-title="An office desk, or a hamster wheel.">
+      <div class="copy">
+        <p class="kick">1 · The people we are building for</p>
+        <h2>An office desk, or a hamster wheel.</h2>
+        <p>Most of us spend eight hours a day at a desk. We can get up, stretch, take a break and go home.</p>
+        <p>
+          Now imagine your workplace was a hamster wheel. You had to keep it moving with your own body. For
+          hours. Every day.
+        </p>
+        <p>
+          One load, then another. One trip, then another. And you couldn’t simply stop when you were tired,
+          because this was how you earned your living.
+        </p>
+        <p><strong>For these workers, that cargo tricycle is their workplace.</strong></p>
+      </div>
+    </section>
+    <section class="slide t" data-title="And replacing it isn’t easy.">
+      <div class="copy">
+        <p class="kick">1 · The people we are building for</p>
+        <h2>And replacing it isn’t easy.</h2>
+        <div class="big">₹5,000–15,000</div>
+        <p>A manual cargo tricycle</p>
+        <div class="big">₹1.3–1.6 lakh</div>
+        <p>A new electric cargo three-wheeler</p>
+        <p>
+          Imagine earning money one day at a time and suddenly being asked to spend over a lakh just to make
+          your work easier.
+          <strong
+            >Why should someone have to buy an entirely new vehicle just to make their existing work a little
+            easier? Why can’t we improve the vehicle they already have?</strong
+          >
+          That question became Tirare.
+        </p>
+      </div>
+      <div class="media">
         <figure>
-          <img
-            src="assets/media/new-cargo-ev.jpg"
-            alt="For comparison: a complete electric cargo vehicle"
-            loading="lazy"
-          />
-          <figcaption>For comparison: a complete electric cargo vehicle</figcaption>
+          <img data-src="assets/media/new-cargo-ev.jpg" alt="A complete electric cargo three-wheeler" />
+          <figcaption>A complete electric cargo three-wheeler</figcaption>
         </figure>
       </div>
     </section>
-
-    <section id="idea" class="">
-      <p class="chapter">02 · What Tirare is</p>
-      <h2>Keep the vehicle. Add only what is needed.</h2>
-      <p>
-        Tirare is developing an electric-assist system for existing cargo tricycles. Instead of asking workers
-        to replace their vehicles, we add electric assistance to the ones they already use, keeping as much of
-        the original as possible: the frame, the wheels and the mechanical systems they already know how to
-        repair.
-      </p>
-      <div class="media-grid">
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/existing-drivetrain.mp4" type="video/mp4" />
-          </video>
-          <figcaption>The existing pedal drivetrain</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/new%20animation%20v1.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Back to the original tricycle, with a smaller battery</figcaption>
+    <section class="slide d bleed" data-title="He is around 65. He is still out there, working.">
+      <div class="copy">
+        <p class="kick">2 · The person behind the numbers</p>
+        <h2>He is around 65. He is still out there, working.</h2>
+        <p>Look at his hands. His fingers are bent inward. The cold makes things even harder for him.</p>
+        <p>
+          I’ve seen men carrying loads piled higher than the cart itself. Workers carrying household and
+          hospital waste in the summer heat. Some pick edible food out of discarded waste for street dogs
+          waiting nearby. Despite everything, they find time to care for another living creature.
+        </p>
+        <p>
+          We get goods delivered for very little money, but we rarely think about the person who carries them.
+          I want to build something that makes their work easier.
+        </p>
+      </div>
+      <div class="media">
+        <figure>
+          <video
+            data-src="assets/media/worker.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Field footage</figcaption>
         </figure>
       </div>
     </section>
-
-    <section id="problem" class="">
-      <p class="chapter">03 · The problem</p>
-      <h2>A motor kit is not a complete solution.</h2>
-      <p>
-        Three market references, three different things. Listings are indicative snapshots, not like-for-like
-        quotations.
-      </p>
-      <dl class="rows">
-        <div>
-          <dt>₹2,13,292</dt>
-          <dd>
-            One listed electric cargo three-wheeler. A complete vehicle, with a large upfront cost.
-            <a href="https://www.bajajauto.com/three-wheelers/riki">Source</a>
-          </dd>
-        </div>
-        <div>
-          <dt>₹5,800</dt>
-          <dd>
-            A listed 48 V / 800 W pedal-rickshaw conversion kit. One part of a conversion.
-            <a href="https://www.sagarelectrotech.com/product-page/pedal-rickshaw-conversion-kit">Source</a>
-          </dd>
-        </div>
-        <div>
-          <dt>₹35,500</dt>
-          <dd>
-            One listed 3.07 kWh battery example, about 20 kg. A kit still needs a battery.
-            <a href="https://www.lemaxenergy.com/product-category/motive-power-battery/">Source</a>
-          </dd>
-        </div>
-      </dl>
-      <h3>Our first build reached ₹63,300</h3>
-      <p>
-        A replacement tricycle (₹16,000), a motor kit (₹5,800), a large battery (₹35,500) and mounting and
-        hardware (₹6,000). We were replacing too much of the vehicle we wanted to preserve.
-      </p>
-      <div class="media-grid">
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/battery-being-added.mp4" type="video/mp4" />
-          </video>
-          <figcaption>The first build: a large battery being added</figcaption>
-        </figure>
-        <figure class="cad">
-          <model-viewer
-            src="assets/cad/metal-trike.glb"
-            alt="The replacement steel-frame tricycle model"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-            loading="lazy"
-          ></model-viewer>
-          <figcaption>The replacement steel-frame tricycle model</figcaption>
-        </figure>
-        <figure class="cad">
-          <model-viewer
-            src="assets/cad/first-attempt.glb"
-            alt="First attempt: replace the vehicle, add power"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-            loading="lazy"
-          ></model-viewer>
-          <figcaption>First attempt: replace the vehicle, add power</figcaption>
-        </figure>
+    <section class="slide" data-title="Why not a motor, like an electric scooter?">
+      <div class="copy">
+        <p class="kick">3 · We looked at what already exists</p>
+        <h2>Why not a motor, like an electric scooter?</h2>
+        <p>
+          A motor, a controller and a battery. The battery supplies power, the controller manages it, and the
+          motor drives the vehicle.
+        </p>
+        <p>
+          But if the motor does most of the work, with heavy loads and long hours, we need a fairly powerful
+          motor and a battery large enough to support it. That brings the cost back up.
+        </p>
       </div>
-      <h3>The motor pushes back on the frame</h3>
-      <p>
-        The motor turns the axle, and the axle pushes back on the motor with the same turning force in the
-        opposite direction. That load travels through the mount into the frame. Frames differ in material,
-        condition and past repairs, so the mount needs engineering review and testing.
-      </p>
-      <div class="media-grid">
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/tirare_motor_axle_motion_v3.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Motor, axle, housing and frame: follow the force</figcaption>
-        </figure>
-      </div>
-      <h3>When a motor helps, how do we know what the rider is doing?</h3>
-      <p>
-        The tricycle’s sprocket already has a ratcheting mechanism, so we did not need to invent another. But
-        the motor also applies force, and that must not be mistaken for the rider’s effort. We needed a way to
-        measure the rider’s own input.
-      </p>
-    </section>
-
-    <section id="mrii" class="">
-      <p class="chapter">04 · MRII</p>
-      <h2>The Mechanical Rider-Intent Interface</h2>
-      <p>
-        Two parts are connected by flexible elements that twist slightly when the rider pushes the pedals. A
-        magnetic angle sensor (AS5047P) measures the small difference between the two sides. Once calibrated,
-        that movement estimates the rider’s torque. A one-way mechanism placed after the sensing part is
-        designed to let the rider’s force pass toward the drivetrain while preventing reverse motor force from
-        materially affecting the sensing mechanism. In short: the system should know what the rider is doing,
-        even when the motor is helping.
-      </p>
-      <dl class="rows">
-        <div>
-          <dt>Torque path</dt>
-          <dd>
-            Pedals → chain → MRII (compliant coupling, sensor, one-way element) → rear axle. The motor adds
-            torque downstream of MRII.
-          </dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>
-            The physical subsystem has been built and demonstrated. The complete vehicle is still in
-            development; integration, reliability and safety under working conditions are still to be
-            validated.
-          </dd>
-        </div>
-      </dl>
-      <h3>The one-way principle</h3>
-      <p>
-        In a common bicycle freewheel, spring-loaded pawls engage ratchet teeth while the rider pedals. When
-        the wheel outruns the sprocket, the pawls overrun and the pedals can stay still. This is an
-        established mechanism, not the invention. MRII’s job is different: measuring rider effort while that
-        one-way action keeps the motor’s force away from the measurement.
-      </p>
-      <div class="media-grid">
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/freewheel-mechanism.mp4" type="video/mp4" />
-          </video>
-          <figcaption>
-            Ratchet-and-pawl principle: engage when pedalling, overrun when the wheel is faster. Video credit:
-            BYU Compliant Mechanisms Research (BYU CMR).
-          </figcaption>
-        </figure>
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/existing-drivetrain.mp4" type="video/mp4" />
-          </video>
-          <figcaption>The tricycle’s existing drivetrain: pedals, chain, sprocket, axle</figcaption>
-        </figure>
-      </div>
-      <div class="yt">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/TURjNSFJ2PE?rel=0"
-          title="MRII technical walkthrough"
-          loading="lazy"
-          allowfullscreen
-        ></iframe>
-      </div>
-      <div class="media-grid">
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/working%20prototype.mp4" type="video/mp4" />
-          </video>
-          <figcaption>The physical MRII prototype running on the bench</figcaption>
+      <div class="media grid">
+        <figure>
+          <video
+            data-src="assets/media/battery-being-added.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>An early build: a large battery being added</figcaption>
         </figure>
         <figure>
-          <img src="stories/tirare/mrii-bench-prototype.jpg" alt="The MRII bench prototype" loading="lazy" />
-          <figcaption>The MRII bench prototype</figcaption>
-        </figure>
-        <figure>
-          <img
-            src="assets/media/Untitled%20-%20October%2027%2C%202026%20at%2012.58.24.png"
-            alt="MRII mounted on the tricycle"
-            loading="lazy"
-          />
-          <figcaption>MRII mounted on the tricycle</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/mrii-installation.mov" type="video/mp4" />
-          </video>
-          <figcaption>Installing the new MRII sprocket</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/mrii-oneway.mov" type="video/mp4" />
-          </video>
-          <figcaption>The one-way motion: the rider drives, the powered side overruns</figcaption>
-        </figure>
-        <figure class="cad">
           <model-viewer
-            src="assets/cad/mrii-interface-detail.glb"
-            alt="MRII interface: coupling, sensor and one-way element"
+            data-src="assets/cad/first-attempt.glb"
+            alt="An early design: replace the vehicle, add power"
             camera-controls
             auto-rotate
             shadow-intensity="0.6"
-            loading="lazy"
           ></model-viewer>
-          <figcaption>MRII interface: coupling, sensor and one-way element</figcaption>
+          <figcaption>An early design: replace the vehicle, add power</figcaption>
         </figure>
       </div>
     </section>
-
-    <section id="evolution" class="">
-      <p class="chapter">05 · Design evolution</p>
-      <h2>Four designs, each forced by the last.</h2>
-      <p>
-        Drag any model to rotate it. CAD communicates design intent; it does not prove safety, reliability or
-        manufacturing readiness.
-      </p>
-      <div class="media-grid">
-        <figure class="cad">
+    <section class="slide t" data-title="The motor kit is only one part of the cost.">
+      <div class="copy">
+        <p class="kick">3 · We looked at what already exists</p>
+        <h2>The motor kit is only one part of the cost.</h2>
+        <div class="big">≈ ₹7,000</div>
+        <p>A 48 V, 750 W pedal-rickshaw conversion kit listing</p>
+        <p>
+          Sounds affordable, doesn’t it? But the battery isn’t included. One such listing recommends a 48 V,
+          20–30 Ah battery for its claimed range. We were back to the same question: how do we make this
+          affordable for someone who cannot spend a large amount upfront?
+        </p>
+      </div>
+      <div class="media">
+        <figure>
           <model-viewer
-            src="assets/cad/reality.glb"
-            alt="01 · Reality: the vehicle that exists"
+            data-src="assets/cad/metal-trike.glb"
+            alt="A steel-frame tricycle model"
             camera-controls
             auto-rotate
             shadow-intensity="0.6"
-            loading="lazy"
           ></model-viewer>
-          <figcaption>01 · Reality: the vehicle that exists</figcaption>
+          <figcaption>A steel-frame tricycle model</figcaption>
         </figure>
-        <figure class="cad">
-          <model-viewer
-            src="assets/cad/first-attempt.glb"
-            alt="02 · First attempt: replace the vehicle, add power"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-            loading="lazy"
-          ></model-viewer>
-          <figcaption>02 · First attempt: replace the vehicle, add power</figcaption>
+      </div>
+    </section>
+    <section class="slide" data-title="The rider pedals, and the motor helps.">
+      <div class="copy">
+        <p class="kick">4 · Then we looked at electric bicycles</p>
+        <h2>The rider pedals, and the motor helps.</h2>
+        <p>
+          An electric bicycle doesn’t have to do everything on its own. We can design the motor to support
+          human effort rather than replace it, which lets us work towards a smaller motor and a smaller
+          battery.
+        </p>
+        <p>But how does an ordinary e-bike know when, and how much, to help?</p>
+      </div>
+      <div class="media grid">
+        <figure>
+          <video
+            data-src="assets/media/existing-drivetrain.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>The tricycle’s pedal drivetrain</figcaption>
         </figure>
-        <figure class="cad">
+        <figure>
           <model-viewer
-            src="assets/cad/constraint-collision.glb"
-            alt="03 · Where the design met a constraint"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-            loading="lazy"
-          ></model-viewer>
-          <figcaption>03 · Where the design met a constraint</figcaption>
-        </figure>
-        <figure class="cad">
-          <model-viewer
-            src="assets/cad/current-platform.glb"
-            alt="04 · The current platform"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-            loading="lazy"
-          ></model-viewer>
-          <figcaption>04 · The current platform</figcaption>
-        </figure>
-        <figure class="cad">
-          <model-viewer
-            src="assets/cad/wooden-trike.glb"
+            data-src="assets/cad/wooden-trike.glb"
             alt="The reference wooden cargo tricycle"
             camera-controls
             auto-rotate
             shadow-intensity="0.6"
-            loading="lazy"
           ></model-viewer>
           <figcaption>The reference wooden cargo tricycle</figcaption>
         </figure>
       </div>
     </section>
-
-    <section id="progress" class="">
-      <p class="chapter">06 · Progress</p>
-      <h2>The mechanism is built. The vehicle is next.</h2>
-      <p>
-        We have taken MRII from an idea to a physical mechanism: built, demonstrated, and its sensing
-        behaviour studied. The complete vehicle still has to be integrated and shown to be reliable and safe
-        in real working conditions. We don’t want to rush something a person may eventually depend on every
-        day.
-      </p>
-      <dl class="rows">
-        <div>
-          <dt>Provisional patent</dt>
-          <dd>
-            Indian provisional application 202611118183, filed 2 October 2026. Not granted. The complete
-            specification is being prepared.
-            <a href="evidence/patent-efiling-acknowledgement.pdf"
-              >Filing acknowledgement (redact before publishing)</a
-            >
-          </dd>
-        </div>
-        <div>
-          <dt>Guidance</dt>
-          <dd>
-            Professor Andy Ruina has given direct technical feedback on the drivetrain. No formal university
-            partnership is claimed.
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="journey" class="">
-      <p class="chapter">07 · How it got this far</p>
-      <h2>No funding. No prototype. No connections.</h2>
-      <p>
-        When I started Tirare I had almost nothing, and I didn’t understand how incubation worked or whom to
-        approach. So I sent emails to companies, incubators, CSR teams and anyone who might help. Hundreds,
-        eventually thousands. Most never got a reply, and I understood why: I was asking people to take a
-        chance on something unproven. So I kept learning, made mistakes, changed the design and started again.
-        I’m not saying this for sympathy. I needed people and guidance, and I am grateful to those who gave
-        it. But I didn’t want to keep waiting for someone else to believe in this idea before I did something
-        about it.
-      </p>
-      <dl class="rows">
-        <div>
-          <dt>E-Pitch Café</dt>
-          <dd>Winner, proof-of-concept track, IIIT Delhi. ₹1 lakh prototype-stage grant.</dd>
-        </div>
-        <div>
-          <dt>Bharat Innovation Challenge</dt>
-          <dd>₹50,000 in award support, after travelling to Punjab on my own.</dd>
-        </div>
-        <div>
-          <dt>Incubation</dt>
-          <dd>
-            CiPD, IIIT Delhi: incubation, laboratory access and patent-support pathway. Also iHub Anubhuti
-            Foundation.
-          </dd>
-        </div>
-        <div>
-          <dt>Technical guidance</dt>
-          <dd>
-            STMicroelectronics staff and Rajeev Tiwari (STEMROBO); Professor Andy Ruina on the drivetrain.
-          </dd>
-        </div>
-        <div>
-          <dt>IRIS National Fair</dt>
-          <dd>Engineering-mechanics submission ETSD0071, submitted for evaluation.</dd>
-        </div>
-      </dl>
-      <div class="media-grid">
+    <section class="slide d" data-title="Speed is not effort.">
+      <div class="copy">
+        <p class="kick">4 · Then we looked at electric bicycles</p>
+        <h2>Speed is not effort.</h2>
+        <p>
+          One common method uses a sensor near the pedals. It detects whether the rider is pedalling and how
+          fast, but not how hard the rider is pushing.
+        </p>
+        <p>
+          Take two cargo tricycles. One is almost empty and moves quickly with very little effort. The other
+          carries a very heavy load and moves slowly even though the worker is pushing as hard as he can.
+          Going by speed or pedal movement, the system cannot tell the difference.
+        </p>
+        <p>
+          <strong
+            >We wanted the assistance to follow the person’s effort, not just the speed of the
+            vehicle.</strong
+          >
+        </p>
+      </div>
+      <div class="media">
         <figure>
-          <img src="profile/anurag-portrait.jpg" alt="Anurag Mishra" loading="lazy" />
-          <figcaption>Anurag Mishra</figcaption>
+          <video
+            data-src="assets/media/tirare_motor_axle_motion_v3.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Motor, axle and frame</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide t solo" data-title="A torque sensor measures how hard you push.">
+      <div class="copy">
+        <p class="kick">5 · The next option was a torque sensor</p>
+        <h2>A torque sensor measures how hard you push.</h2>
+        <p>
+          If the rider pushes harder because of a heavier load, the system can give more assistance. If the
+          tricycle is empty and the rider is barely pushing, assistance can stay lower.
+        </p>
+        <p>
+          But the torque-sensing systems on the market were expensive for this vehicle and customer. Some
+          aftermarket systems cost several thousand rupees and need special fittings and controllers. We
+          couldn’t solve the vehicle-cost problem and then add an expensive sensor.
+        </p>
+        <p>So I worked on a different kind of torque sensor.</p>
+      </div>
+    </section>
+    <section class="slide d" data-title="MRII: the Mechanical Rider-Intent Interface.">
+      <div class="copy">
+        <p class="kick">6 · What we built</p>
+        <h2>MRII: the Mechanical Rider-Intent Interface.</h2>
+        <ul>
+          <li>Two parts are connected by flexible elements.</li>
+          <li>When the rider applies force, the elements twist by a very small amount.</li>
+          <li>
+            One side moves slightly compared with the other. A magnetic sensor measures that difference.
+          </li>
+          <li>From that, we estimate how much torque the rider is applying.</li>
+        </ul>
+      </div>
+      <div class="media grid">
+        <figure>
+          <div class="yt">
+            <iframe
+              data-src="https://www.youtube-nocookie.com/embed/TURjNSFJ2PE?rel=0"
+              title="MRII technical walkthrough"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <figcaption>MRII technical walkthrough</figcaption>
+        </figure>
+        <figure>
+          <img data-src="stories/tirare/mrii-bench-prototype.jpg" alt="The MRII bench prototype" />
+          <figcaption>The MRII bench prototype</figcaption>
+        </figure>
+        <figure>
+          <model-viewer
+            data-src="assets/cad/mrii-interface-detail.glb"
+            alt="MRII interface: flexible coupling, sensor and one-way element"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>MRII interface: flexible coupling, sensor and one-way element</figcaption>
+        </figure>
+        <figure>
+          <video
+            data-src="assets/media/working%20prototype.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>The prototype on the bench</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide" data-title="Measuring the rider, even while the motor is helping.">
+      <div class="copy">
+        <p class="kick">6 · What we built</p>
+        <h2>Measuring the rider, even while the motor is helping.</h2>
+        <p>
+          We also have a one-way mechanism after the sensing part. It is designed to let the rider’s force
+          pass towards the drivetrain while limiting reverse motor force from affecting the measurement.
+        </p>
+        <p>
+          The important thing is that we are measuring the effort coming from the rider, even while the motor
+          is helping.
+        </p>
+      </div>
+      <div class="media grid">
+        <figure>
+          <video
+            data-src="assets/media/freewheel-mechanism.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Video credit: BYU Compliant Mechanisms Research (BYU CMR)</figcaption>
+        </figure>
+        <figure>
+          <video
+            data-src="assets/media/mrii-oneway.mov"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>MRII one-way motion</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide t" data-title="Affordable, by design.">
+      <div class="copy">
+        <p class="kick">6 · What we built</p>
+        <h2>Affordable, by design.</h2>
+        <div class="big">≈ ₹150</div>
+        <p>Our current in-house manufacturing estimate for the sensing element.</p>
+        <p>
+          That is for the sensing element, not the complete motor, battery or retrofit system. Rather than
+          buying an expensive ready-made torque sensor, we developed our own mechanical sensing arrangement,
+          with parts that can be made in-house.
+        </p>
+      </div>
+      <div class="media">
+        <figure>
+          <model-viewer
+            data-src="assets/cad/current-platform.glb"
+            alt="The current platform"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>The current platform</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide d" data-title="And this isn’t just a drawing.">
+      <div class="copy">
+        <p class="kick">6 · What we built</p>
+        <h2>And this isn’t just a drawing.</h2>
+        <p>We have built and demonstrated the physical MRII subsystem.</p>
+      </div>
+      <div class="media grid">
+        <figure>
+          <video
+            data-src="assets/media/mrii-installation.mov"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Installing the MRII sprocket</figcaption>
         </figure>
         <figure>
           <img
-            src="evidence/iiitd-award-receiving.jpg"
+            data-src="assets/media/Untitled%20-%20October%2027%2C%202026%20at%2012.58.24.png"
+            alt="MRII mounted on the tricycle"
+          />
+          <figcaption>MRII mounted on the tricycle</figcaption>
+        </figure>
+        <figure>
+          <model-viewer
+            data-src="assets/cad/reality.glb"
+            alt="01 · The vehicle that exists"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>01 · The vehicle that exists</figcaption>
+        </figure>
+        <figure>
+          <model-viewer
+            data-src="assets/cad/constraint-collision.glb"
+            alt="03 · Where the design met a constraint"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>03 · Where the design met a constraint</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide t bleed" data-title="What if the worker didn’t have to buy the battery?">
+      <div class="copy">
+        <p class="kick">7 · Making the whole system affordable</p>
+        <h2>What if the worker didn’t have to buy the battery?</h2>
+        <p>
+          Even with a low-cost sensing system, there is still the battery. Our research has used an early
+          estimate of around ₹10,000–15,000. That is another significant upfront expense for someone earning
+          day to day.
+        </p>
+      </div>
+      <div class="media">
+        <figure>
+          <video
+            data-src="assets/media/new%20animation%20v1.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Back to the original tricycle</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide solo" data-title="How it would work.">
+      <div class="copy">
+        <p class="kick">7 · Making the whole system affordable</p>
+        <h2>How it would work.</h2>
+        <ul>
+          <li>The worker keeps the existing tricycle.</li>
+          <li>We install the electric-assist system.</li>
+          <li>Tirare manages a pool of batteries through service points.</li>
+          <li>When a battery runs low, the worker exchanges it for a charged one.</li>
+          <li>
+            Instead of purchasing the battery, the worker pays a smaller amount regularly, daily or weekly,
+            for battery access and service.
+          </li>
+          <li>We take care of charging, maintenance and battery replacement.</li>
+        </ul>
+        <p>
+          The battery still costs money. Electricity still costs money. We change how those costs reach the
+          worker. <strong>We want the payment to fit the way they earn.</strong>
+        </p>
+      </div>
+    </section>
+    <section class="slide d solo" data-title="Nobody should be punished for trying to make work easier.">
+      <div class="copy">
+        <p class="kick">8 · We want to change more than the vehicle</p>
+        <h2>Nobody should be punished for trying to make work easier.</h2>
+        <p>
+          One worker upgrades his tricycle to make his work less exhausting. Now he has an extra expense to
+          recover and may have to charge more per delivery. Another keeps working manually and charges less.
+          The merchant chooses the cheaper worker. The first loses orders, and may end up lowering his prices
+          and working just as hard as before.
+        </p>
+        <p>I don’t want to simply sell a kit and send someone back into the same competition.</p>
+      </div>
+    </section>
+    <section class="slide solo" data-title="A longer-term plan: one network for local cargo orders.">
+      <div class="copy">
+        <p class="kick">8 · We want to change more than the vehicle</p>
+        <h2>A longer-term plan: one network for local cargo orders.</h2>
+        <p>
+          Merchants and businesses could place orders through one network, and we could direct them towards
+          participating assisted vehicles. The delivery price should pay the worker fairly and also cover
+          electricity, battery service and the system.
+        </p>
+        <p>
+          The retrofit cost could be recovered gradually through completed deliveries instead of a large
+          payment before the worker starts. So the worker gets access to the motor, the battery and,
+          eventually, the work that helps pay for it.
+        </p>
+        <p>
+          <strong>This is a longer-term plan.</strong> We still need to prove the vehicle, the service network
+          and the business model first.
+        </p>
+      </div>
+    </section>
+    <section class="slide d" data-title="I had almost nothing.">
+      <div class="copy">
+        <p class="kick">9 · How we got here</p>
+        <h2>I had almost nothing.</h2>
+        <p>
+          No funding. No working prototype. No connections. I didn’t know how incubation worked or whom to
+          approach. So I sent emails to companies, incubators, CSR teams and practically anyone who might
+          help. Hundreds. Eventually, thousands. Most never got a reply.
+        </p>
+        <p>
+          There was one pitch I wanted to attend very badly. My parents didn’t allow me to go. I went anyway,
+          to give this idea a chance.
+        </p>
+        <ul>
+          <li><strong>IIIT Delhi’s E-Pitch Café:</strong> ₹1 lakh in the Proof-of-Concept track.</li>
+          <li>
+            <strong>Bharat Innovation Challenge:</strong> I travelled to Punjab alone. ₹50,000 in award
+            support.
+          </li>
+        </ul>
+      </div>
+      <div class="media grid">
+        <figure>
+          <img
+            data-src="evidence/iiitd-award-receiving.jpg"
             alt="Receiving the E-Pitch Café award at IIIT Delhi"
-            loading="lazy"
           />
           <figcaption>Receiving the E-Pitch Café award at IIIT Delhi</figcaption>
         </figure>
         <figure>
-          <img
-            src="evidence/iiitd-grant-certificate.jpg"
-            alt="IIIT Delhi grant certificate (redact personal details before publishing)"
-            loading="lazy"
-          />
-          <figcaption>IIIT Delhi grant certificate (redact personal details before publishing)</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/media/bic%20lpu.jpeg" alt="Bharat Innovation Challenge, Punjab" loading="lazy" />
+          <img data-src="assets/media/bic%20lpu.jpeg" alt="Bharat Innovation Challenge, Punjab" />
           <figcaption>Bharat Innovation Challenge, Punjab</figcaption>
         </figure>
+        <figure>
+          <img data-src="evidence/iiitd-grant-certificate.jpg" alt="IIIT Delhi grant certificate" />
+          <figcaption>IIIT Delhi grant certificate</figcaption>
+        </figure>
       </div>
     </section>
-
-    <section id="pilot" class="">
-      <p class="chapter">08 · What this could mean</p>
-      <h2>Prove the mechanism. Then measure the work.</h2>
-      <p>
-        We still need to test how much difference the system makes. When this goes on the road, I don’t just
-        want to know whether the motor turns the wheels. I want to know whether the person using it is less
-        tired, whether their costs have gone down, and whether they are better off.
-      </p>
-      <dl class="rows">
-        <div>
-          <dt>Gate 1 · Bench</dt>
-          <dd>
-            Drive and overrun direction, torque capacity, wear, heat, dust tolerance and failure behaviour.
-            Calibrate MRII against a traceable torque reference.
-          </dd>
-        </div>
-        <div>
-          <dt>Gate 2 · Vehicle</dt>
-          <dd>
-            Packaging, mount loads, axle and bearings, brakes, steering, wiring, a hard disconnect, manual
-            riding with assist off.
-          </dd>
-        </div>
-        <div>
-          <dt>Gate 3 · Operators</dt>
-          <dd>
-            After engineering review and the right approvals: consented use, stop criteria, trained service
-            support and follow-up logs.
-          </dd>
-        </div>
-        <div>
-          <dt>Pilot measures</dt>
-          <dd>
-            Fatigue and perceived effort; net income and running cost; trips, payload and distance; uptime and
-            failures; battery swap frequency; install time; willingness to pay and continued use.
-          </dd>
-        </div>
-        <div>
-          <dt>Access model (proposed)</dt>
-          <dd>
-            The operator keeps the tricycle; a local workshop installs and services a removable retrofit; a
-            workshop-controlled battery pool enables swaps; the vehicle stays rideable by pedal when assist is
-            off. Tariff and contract are not finalised.
-          </dd>
-        </div>
-      </dl>
+    <section class="slide" data-title="Today, we have something real.">
+      <div class="copy">
+        <p class="kick">9 · How we got here</p>
+        <h2>Today, we have something real.</h2>
+        <p>
+          A physical mechanism, a body of engineering work and a patent application. I am grateful to the
+          people who helped me along the way.
+        </p>
+        <p>
+          But I remember when I had nothing to show anyone. I don’t want to do everything alone forever. I
+          want people to join this work, question my decisions and help make the design better.
+        </p>
+      </div>
+      <div class="media">
+        <figure>
+          <img data-src="profile/anurag-portrait.jpg" alt="Anurag Mishra" />
+          <figcaption>Anurag Mishra</figcaption>
+        </figure>
+      </div>
     </section>
-
-    <section id="questions" class="">
-      <p class="chapter">09 · Questions people ask</p>
-      <h2>Straight answers.</h2>
-      <div class="qa">
-        <h3>Why not just buy a new electric cargo vehicle?</h3>
+    <section class="slide t solo" data-title="It isn’t just the strength. It’s what you use it for.">
+      <div class="copy">
+        <p class="kick">10 · Why I haven’t walked away</p>
+        <h2>It isn’t just the strength. It’s what you use it for.</h2>
         <p>
-          Buying a new vehicle means paying for an entirely new vehicle. If the existing frame, wheels and
-          much of the drivetrain can still be used, why replace everything? We want to add only what is
-          needed. That could make the upgrade more affordable, although the actual price still has to be
-          established through testing and supplier costs.
+          I have a fairly simple dream. To live somewhere green and quiet, have a workshop of my own, build
+          things, read, travel, have a family and a dog, and invent things for the rest of my life.
         </p>
-      </div>
-      <div class="qa">
-        <h3>How do you know workers can afford it?</h3>
         <p>
-          We don’t have a final price yet, and we don’t want to pretend that we do. Keeping the existing
-          vehicle could avoid a large part of the cost of a new one, but we still need to learn what owners
-          and workers can actually afford.
+          Growing up, the story of Hanuman carrying the mountain to save Lakshmana stayed with me. It wasn’t
+          just the strength that mattered. It was what he used it for.
         </p>
-      </div>
-      <div class="qa">
-        <h3>Isn’t there already a ratchet in the tricycle?</h3>
         <p>
-          Yes. The existing sprocket already has a ratcheting mechanism, and we are not claiming to have
-          invented that. Our problem is measuring how much effort the rider applies while the motor is also
-          helping. MRII is designed to address that.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>What exactly is new about MRII?</h3>
-        <p>
-          The individual parts are known mechanical ideas. Our focus is how they are arranged: a part that
-          twists slightly under rider force, a sensor that measures that movement, and a one-way mechanism
-          after the sensing part. The arrangement is designed to measure rider effort while limiting the
-          influence of reverse motor torque.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>Does the complete tricycle work?</h3>
-        <p>
-          We have built and demonstrated the physical MRII subsystem. The complete vehicle still needs
-          integration and testing. We don’t want to say something works on the road when we haven’t tested it
-          there.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>How will you know it helps workers?</h3>
-        <p>
-          We want to speak to workers and compare their experience before and after: how tired they feel, what
-          the vehicle costs to run, how much work they can do, and whether earnings improve after expenses.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>How will you make money?</h3>
-        <p>
-          Our first idea is to offer the electric-assist system with installation and maintenance. The vehicle
-          owner is the first potential buyer. We are also exploring whether merchants or distributors might
-          pay when they benefit from better local deliveries. We still need to find out who is willing to pay,
-          and what price works.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>Why are you doing this alone?</h3>
-        <p>
-          When I started, I had an idea but very little to show. It was hard to ask someone to commit time to
-          something not yet built, so I focused on getting to something real. I don’t want to do it alone
-          forever. The next stage needs more people, more expertise and more testing.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>What are you going to do next?</h3>
-        <p>
-          Finish developing the mechanism, integrate it into the complete vehicle and check that everything
-          works safely together. Then run a controlled trial with real operators to find out whether it makes
-          a real difference.
-        </p>
-      </div>
-      <div class="qa">
-        <h3>What does success mean to you?</h3>
-        <p>
-          Seeing someone use a vehicle we helped improve and finish their working day less exhausted. That
-          would mean more to me than a number of units sold.
+          I’ve seen the people I want this work to serve, and I don’t feel ready to walk away while they are
+          still working in the conditions that made me start. I don’t know how much we can change. But I want
+          to give it everything I can.
         </p>
       </div>
     </section>
-
-    <section id="beyond" class="">
-      <p class="chapter">10 · Beyond Tirare</p>
-      <h2>Other work and recognition.</h2>
-      <p>Captions are drawn from file names. Confirm each before publishing.</p>
-      <div class="media-grid">
-        <figure>
-          <img src="evidence/f1-schools-national.jpg" alt="F1 in Schools, national" loading="lazy" />
-          <figcaption>F1 in Schools, national</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/f1-seraphis/f1-car.jpg" alt="F1 in Schools car" loading="lazy" />
-          <figcaption>F1 in Schools car</figcaption>
-        </figure>
-        <figure>
-          <img src="evidence/wro-record.jpg" alt="World Robot Olympiad record" loading="lazy" />
-          <figcaption>World Robot Olympiad record</figcaption>
-        </figure>
+    <section class="slide d bleed" data-title="We started with a broken pedal.">
+      <div class="copy">
+        <p class="kick">11 · Closing</p>
+        <h2>We started with a broken pedal.</h2>
+        <p>
+          A worker who couldn’t afford to simply stop working. We looked at electric scooters, electric
+          bicycles, motor kits and sensors. Every time, we found another cost or another problem, so we
+          started building our own answer.
+        </p>
+        <p>
+          I don’t want Tirare to be just another company selling electric kits. I want electric assistance to
+          be something people can actually afford to use, without giving up the vehicle they already depend
+          on.
+        </p>
+        <p>
+          And one day, when a worker gets onto his tricycle in the morning, I hope his day is a little easier
+          than it was before.
+        </p>
+        <p>
+          <strong>Thank you.</strong>
+          <a href="mailto:anuragfromtirare@gmail.com">anuragfromtirare@gmail.com</a>
+        </p>
+      </div>
+      <div class="media">
         <figure>
           <img
-            src="evidence/queens-commonwealth-bronze.jpg"
-            alt="Queen’s Commonwealth bronze"
-            loading="lazy"
+            data-src="assets/media/manual-cargo-worker.webp"
+            alt="A manually powered cargo tricycle at work"
           />
-          <figcaption>Queen’s Commonwealth bronze</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/robotics/robotics-for-good.jpg" alt="Robotics for good" loading="lazy" />
-          <figcaption>Robotics for good</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/climate%20cardinals.jpg" alt="Climate Cardinals" loading="lazy" />
-          <figcaption>Climate Cardinals</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/student-innovation-council.jpg" alt="Student innovation council" loading="lazy" />
-          <figcaption>Student innovation council</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/writing/essay-notes.jpg" alt="Writing" loading="lazy" />
-          <figcaption>Writing</figcaption>
-        </figure>
-      </div>
-      <h3>Pigeon rescue</h3>
-      <p>A personal account, not a credential.</p>
-      <div class="media-grid">
-        <figure>
-          <img src="stories/pigeon-rescue/01-balcony.jpg" alt="On the balcony" loading="lazy" />
-          <figcaption>On the balcony</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/pigeon-rescue/02-rescue-attempt.jpg" alt="The rescue attempt" loading="lazy" />
-          <figcaption>The rescue attempt</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/pigeon-rescue/03-transport.jpg" alt="Transport" loading="lazy" />
-          <figcaption>Transport</figcaption>
-        </figure>
-        <figure>
-          <img src="stories/pigeon-rescue/04-aftercare.jpg" alt="Aftercare" loading="lazy" />
-          <figcaption>Aftercare</figcaption>
-        </figure>
-      </div>
-      <h3>Optional story assets (not in the pitch)</h3>
-      <div class="media-grid">
-        <figure class="video">
-          <video controls muted loop playsinline preload="metadata">
-            <source src="assets/media/hamid-story-animation.mp4" type="video/mp4" />
-          </video>
-          <figcaption>Story animation</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/media/hamid-chimta.jpg" alt="Chimta" loading="lazy" />
-          <figcaption>Chimta</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/media/grandmother-burnt-hands.jpg" alt="Grandmother’s hands" loading="lazy" />
-          <figcaption>Grandmother’s hands</figcaption>
+          <figcaption>A manually powered cargo tricycle at work</figcaption>
         </figure>
       </div>
     </section>
-    <footer id="contact">
-      <p class="chapter">The request</p>
-      <h2>Help us find the failure before the field does.</h2>
-      <p>
-        We are looking for engineering review of the drivetrain, motor and mounting, a practical test fixture
-        and manufacturing route, and advice on installation, workshop service and the approval route for a
-        pilot.
-      </p>
-      <p>
-        Anurag Mishra, founder, Tirare Mobility Technologies<br /><a href="mailto:anuragfromtirare@gmail.com"
-          >anuragfromtirare@gmail.com</a
-        >
-        · <a href="https://tirare-webpage.github.io/">Project site</a> ·
-        <a href="https://www.linkedin.com/in/anurag-mishra-b25733340/">LinkedIn</a>
-      </p>
-      <p>
-        <small
-          >Provisional application only; no patent has been granted. MRII has been demonstrated as a physical
-          subsystem; full-vehicle performance is not yet validated.</small
-        >
-      </p>
-    </footer>
+    <div id="ov"></div>
+    <div id="hud">
+      <button id="prev" aria-label="Previous slide">←</button><span id="cnt"></span
+      ><button id="next" aria-label="Next slide">→</button><button id="grid" title="Overview (O)">Grid</button
+      ><button id="tm" title="Timer (T)"></button><button id="full" title="Fullscreen (F)">Full</button>
+    </div>
+    <script>
+      const S = [...document.querySelectorAll(".slide")],
+        $ = (id) => document.getElementById(id);
+      let n = 0,
+        tEnd = 0,
+        tI;
+      const MINUTES = 7;
+      const load = (i) =>
+        S[i] &&
+        S[i].querySelectorAll("[data-src]").forEach((e) => {
+          e.src = e.dataset.src;
+          e.removeAttribute("data-src");
+        });
+      function go(i) {
+        n = Math.max(0, Math.min(S.length - 1, i));
+        S.forEach((s, k) => {
+          s.classList.toggle("on", k == n);
+          if (k != n) s.querySelectorAll("video").forEach((v) => v.pause());
+        });
+        [n - 1, n, n + 1].forEach(load);
+        S[n].scrollTop = 0;
+        S[n].querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
+        $("bar").style.width = ((n + 1) / S.length) * 100 + "%";
+        $("cnt").textContent = n + 1 + " / " + S.length;
+        try {
+          history.replaceState(null, "", "#" + (n + 1));
+        } catch (e) {}
+        document.querySelectorAll("#ov button").forEach((b, k) => b.classList.toggle("cur", k == n));
+      }
+      S.forEach((s, k) => {
+        const b = document.createElement("button");
+        b.innerHTML = "<small>" + (k + 1) + "</small><br>" + s.dataset.title;
+        b.onclick = () => {
+          $("ov").classList.remove("on");
+          go(k);
+        };
+        $("ov").append(b);
+      });
+      $("hud").addEventListener("click", (e) => {
+        if (e.target.blur) e.target.blur();
+      });
+      $("prev").onclick = () => go(n - 1);
+      $("next").onclick = () => go(n + 1);
+      $("grid").onclick = () => $("ov").classList.toggle("on");
+      $("full").onclick = () =>
+        document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      function fmt() {
+        const s = Math.max(0, Math.round((tEnd - Date.now()) / 1e3));
+        $("tm").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      }
+      $("tm").onclick = () => {
+        clearInterval(tI);
+        if (tEnd) {
+          tEnd = 0;
+          $("tm").textContent = MINUTES + ":00";
+          return;
+        }
+        tEnd = Date.now() + MINUTES * 6e4;
+        tI = setInterval(fmt, 250);
+      };
+      $("tm").textContent = MINUTES + ":00";
+      addEventListener("keydown", (e) => {
+        const t = e.target.tagName;
+        if (t == "MODEL-VIEWER" || t == "VIDEO" || t == "IFRAME" || (t == "BUTTON" && e.key == " ")) return;
+        const k = e.key;
+        if (["ArrowRight", "PageDown", " "].includes(k)) {
+          e.preventDefault();
+          go(n + 1);
+        } else if (["ArrowLeft", "PageUp"].includes(k)) {
+          e.preventDefault();
+          go(n - 1);
+        } else if (k == "Home") go(0);
+        else if (k == "End") go(S.length - 1);
+        else if (k == "f") $("full").click();
+        else if (k == "o" || k == "g") $("grid").click();
+        else if (k == "t") $("tm").click();
+        else if (k == "Escape") $("ov").classList.remove("on");
+      });
+      let x0 = 0;
+      addEventListener("touchstart", (e) => (x0 = e.changedTouches[0].clientX), { passive: true });
+      addEventListener(
+        "touchend",
+        (e) => {
+          const d = e.changedTouches[0].clientX - x0;
+          if (Math.abs(d) > 60) go(n + (d < 0 ? 1 : -1));
+        },
+        { passive: true },
+      );
+      go((parseInt(location.hash.slice(1)) || 1) - 1);
+    </script>
   </body>
 </html>
