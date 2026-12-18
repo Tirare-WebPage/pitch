@@ -1,1085 +1,775 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17191b">
-<meta name="description" content="Tirare — A small mechanical interface designed to make electric assistance work with existing cargo tricycles.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<title>Tirare — National Pitch</title>
-<style>
-:root{
- --paper:#F2EFE8;--ink:#17191B;--muted:#5C5B56;--soft:#E8E4DC;--soft2:#E5E2DB;
- --line:#C9C4B8;--rose:#DAC2BD;--accent:#B74732;--white:#fffdf8;
- --sans:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono',monospace;--display:'Newsreader',Georgia,serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111315;color:var(--ink);font-family:var(--sans)}
-button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#stage{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);aspect-ratio:16/9;margin:auto;top:50%;transform:translateY(-50%);background:var(--paper);overflow:hidden;container-type:size;box-shadow:0 18px 80px #0005}
-.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:5.1% 5.2% 5.25%;background:var(--paper);overflow:hidden;opacity:0;transition:opacity .16s ease}
-.slide.active{display:flex;opacity:1;z-index:2}
-.slide.dark{background:var(--ink);color:var(--paper)}
-.slide.dark p,.slide.dark .body-copy{color:#d4d0c8}
-.slide-kicker{font:500 clamp(8px,0.78cqw,13px)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 1.35cqw;flex:0 0 auto}
-.slide.dark .slide-kicker{color:#c6bcb3}
-.slide-title{font:400 clamp(25px,3.35cqw,58px)/1.02 var(--display);letter-spacing:-.035em;margin:0 0 1.6cqw;max-width:94%;flex:0 0 auto}
-.slide-title.tight{font-size:clamp(23px,3.05cqw,52px)}
-.slide-title em{font-style:normal;color:var(--accent)}
-.slide.dark .slide-title em{color:var(--rose)}
-.slide-subtitle{font:400 clamp(11px,1.3cqw,22px)/1.35 var(--sans);color:var(--muted);margin:-.5cqw 0 1.5cqw;max-width:82%}
-.slide-content{min-height:0;flex:1;display:flex;flex-direction:column;gap:1.25cqw}
-.slide-footer{position:absolute;bottom:2.1%;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:center;color:#77736c;font:500 clamp(7px,.67cqw,11px)/1 var(--mono);letter-spacing:.055em;text-transform:uppercase;pointer-events:none}
-.slide.dark .slide-footer{color:#96928a}
-.slide-footer .foot-mark{display:flex;align-items:center;gap:.45cqw}
-.t-mark{display:inline-grid;place-items:center;width:1.3cqw;height:1.3cqw;min-width:11px;min-height:11px;background:var(--ink);color:var(--paper);font:500 .9cqw var(--display)}
-.slide.dark .t-mark{background:var(--paper);color:var(--ink)}
-.body-copy{font-size:clamp(10px,1.25cqw,21px);line-height:1.42;color:#27292a;margin:0}
-.small-copy{font-size:clamp(8px,.91cqw,15px);line-height:1.42;color:var(--muted);margin:0}
-.micro{font:500 clamp(7px,.7cqw,11px)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.rule{height:1px;background:var(--line);width:100%;flex:0 0 auto}
-.soft-card{background:var(--soft);padding:1.35cqw;min-width:0;min-height:0}
-.soft-card.rose{background:var(--rose)}
-.soft-card.dark-card{background:var(--ink);color:var(--paper)}
-.soft-card.dark-card p,.soft-card.dark-card .small-copy{color:#d4d0c8}
-.accent-line{height:3px;width:2.2cqw;background:var(--accent);margin-bottom:.85cqw}
-.metric-label{font:500 clamp(7px,.76cqw,12px)/1.3 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--muted)}
-.metric-value{font:400 clamp(28px,4.2cqw,72px)/.95 var(--display);letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
-.metric-value.accent{color:var(--accent)}
-.metric-caption{font-size:clamp(8px,.9cqw,15px);line-height:1.35;color:var(--muted);margin-top:.55cqw}
-.big-number{font:400 clamp(36px,6.3cqw,108px)/.9 var(--display);letter-spacing:-.055em;color:var(--ink)}
-.accent-text{color:var(--accent)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;min-height:0;flex:1}
-.grid-2.wide-left{grid-template-columns:1.12fr .88fr}
-.grid-2.wide-right{grid-template-columns:.88fr 1.12fr}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1cqw;min-height:0}
-.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8cqw;min-height:0}
-.media-frame{position:relative;min-width:0;min-height:0;overflow:hidden;background:#d7d4cc;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.media-frame.dark-frame{background:#202326;border-color:#34373a;color:var(--paper)}
-.media-frame[data-media-slot]{isolation:isolate}
-.media-frame .slot-empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1.15cqw;background:var(--soft);color:var(--ink)}
-.media-frame.dark-frame .slot-empty{background:#202326;color:var(--paper)}
-.slot-topline{font:500 clamp(7px,.72cqw,12px)/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.dark-frame .slot-topline{color:#bcb8af}
-.slot-title{font:500 clamp(12px,1.45cqw,24px)/1.15 var(--sans);letter-spacing:-.02em;max-width:90%}
-.slot-desc{font:400 clamp(8px,.88cqw,14px)/1.4 var(--sans);color:var(--muted);max-width:80%}
-.dark-frame .slot-desc{color:#c6c3bc}
-.slot-empty .slot-action{font:500 clamp(7px,.68cqw,11px)/1.2 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
-.media-output{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#dedbd2}
-.media-output img,.media-output video{width:100%;height:100%;object-fit:contain;display:block;background:#dedbd2}
-.media-frame.cover .media-output img,.media-frame.cover .media-output video{object-fit:cover}
-.media-frame.dark-frame .media-output{background:#17191b}
-.media-frame.dark-frame .media-output video,.media-frame.dark-frame .media-output img{background:#17191b}
-.media-output model-viewer{display:block;width:100%;height:100%;min-height:100%;background:#d7d4cc;--poster-color:#d7d4cc;--progress-bar-color:var(--accent);--progress-mask:var(--paper)}
-.dark-frame .media-output model-viewer{background:#202326;--poster-color:#202326}
-.media-caption{position:absolute;left:0;right:0;bottom:0;padding:.7cqw 1cqw;background:linear-gradient(0deg,#17191be8,#17191b00);color:white;font:500 clamp(7px,.72cqw,12px)/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;pointer-events:none;z-index:2}
-.media-note{display:flex;justify-content:space-between;gap:1cqw;align-items:center;font:500 clamp(7px,.68cqw,11px)/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.media-note button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:.45cqw .7cqw;font:500 clamp(7px,.68cqw,11px)/1 var(--mono)}
-.model-error{padding:1.5cqw;font-size:clamp(9px,.9cqw,15px);line-height:1.45;color:var(--muted);text-align:center}
-
-/* Cover */
-#s01{padding:5.1% 5.2% 5.25%}
-.cover-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:3.4cqw;min-height:0;flex:1;align-items:stretch}
-.cover-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:0 0 2cqw}
-.cover-eyebrow{font:500 clamp(8px,.77cqw,13px)/1.4 var(--mono);letter-spacing:.07em;color:var(--muted);text-transform:uppercase;margin-bottom:2.3cqw}
-.cover-title{font:400 clamp(38px,5.25cqw,90px)/.97 var(--display);letter-spacing:-.045em;margin:0 0 1.65cqw;max-width:none}
-.cover-title em{font-style:normal}
-.cover-lead{font:400 clamp(13px,1.45cqw,25px)/1.35 var(--sans);max-width:28ch;margin:0 0 2.4cqw;color:#292b2b}
-.cover-tag{display:inline-flex;border:1px solid var(--line);padding:.75cqw 1cqw;width:max-content;max-width:100%;font:500 clamp(8px,.78cqw,13px)/1.25 var(--mono);letter-spacing:.045em;color:#3b3d3c}
-.cover-media{height:100%;min-height:0;background:var(--soft2)}
-.cover-media .slot-empty{background:var(--soft2)}
-.cover-media .slot-title{font:500 clamp(13px,1.4cqw,23px)/1.18 var(--sans)}
-
-/* Slide-specific layouts */
-.field-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4cqw;min-height:0;flex:1}
-.field-media-grid{display:grid;grid-template-rows:1fr .82fr;gap:.85cqw;min-height:0}
-.field-copy{display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
-.field-copy .body-copy{max-width:45ch}
-.field-brief{margin-top:auto;padding-top:1cqw;border-top:1px solid var(--line);font:500 clamp(8px,.85cqw,14px)/1.35 var(--sans);color:var(--muted)}
-.price-card{background:var(--soft);padding:1.3cqw 1.4cqw;display:flex;flex-direction:column;gap:.7cqw;border-top:2px solid var(--line);min-height:0}
-.price-card:nth-child(2){background:#e6ddd9;border-top-color:var(--rose)}
-.price-card:nth-child(3){background:#e3e0d8;border-top-color:#aaa69d}
-.price-card .price{font:400 clamp(26px,3.5cqw,60px)/.95 var(--display);letter-spacing:-.04em;color:var(--accent)}
-.price-card strong{font-size:clamp(10px,1.08cqw,18px);line-height:1.25;font-weight:600}
-.price-card p{font-size:clamp(8px,.92cqw,15px);line-height:1.4;color:var(--muted);margin:0}
-.proposal-band{background:var(--ink);color:var(--paper);padding:1.05cqw 1.25cqw;display:flex;gap:1cqw;align-items:flex-start;font-size:clamp(9px,1cqw,17px);line-height:1.4}
-.proposal-band b{font:500 clamp(7px,.7cqw,12px)/1.5 var(--mono);letter-spacing:.05em;color:var(--rose);min-width:7.5cqw}
-.build-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:1.55cqw;flex:1;min-height:0}
-.build-amount{background:var(--soft);padding:1.4cqw;display:flex;flex-direction:column;justify-content:space-between}
-.build-total{font:400 clamp(36px,5.5cqw,95px)/.9 var(--display);letter-spacing:-.05em;color:var(--accent);margin:.8cqw 0}
-.build-lines{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw 1cqw}
-.build-line{border-top:1px solid var(--line);padding-top:.55cqw}
-.build-line span{display:block;font:500 clamp(7px,.66cqw,11px)/1.3 var(--mono);color:var(--muted);text-transform:uppercase}
-.build-line strong{display:block;font-size:clamp(10px,1.02cqw,17px);line-height:1.35;margin-top:.24cqw}
-.build-visuals{display:grid;grid-template-rows:1fr 1fr;gap:.8cqw;min-height:0}
-.build-visual-row{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;min-height:0}
-.build-visual-row .media-frame{min-height:0}
-.reaction-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:1.5cqw;min-height:0;flex:1}
-.reaction-copy{display:flex;flex-direction:column;justify-content:center;gap:1.1cqw}
-.reaction-statement{border-left:3px solid var(--accent);padding:.65cqw 0 .65cqw 1cqw;font:400 clamp(14px,1.7cqw,29px)/1.22 var(--display);max-width:25ch}
-.force-equation{display:flex;align-items:center;gap:.6cqw;flex-wrap:wrap;padding-top:1cqw;border-top:1px solid var(--line);font:500 clamp(8px,.86cqw,14px)/1.4 var(--mono);color:var(--muted)}
-.force-equation b{font:400 clamp(15px,2cqw,34px)/1 var(--display);color:var(--accent)}
-.compare-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;flex:1;min-height:0}
-.compare-panel{background:var(--soft);padding:1.65cqw;display:flex;flex-direction:column;justify-content:center;gap:1cqw;min-height:0}
-.compare-panel.active{background:var(--ink);color:var(--paper)}
-.compare-panel .panel-label{font:500 clamp(7px,.73cqw,12px)/1.3 var(--mono);letter-spacing:.07em;color:var(--muted)}
-.compare-panel.active .panel-label{color:var(--rose)}
-.compare-panel h3{font:400 clamp(17px,2.2cqw,38px)/1.08 var(--display);margin:0;max-width:18ch}
-.compare-equation{font:500 clamp(13px,1.7cqw,29px)/1.2 var(--sans);letter-spacing:-.02em}
-.compare-panel.active .compare-equation{color:var(--rose)}
-.compare-panel p{font-size:clamp(9px,.98cqw,16px);line-height:1.45;margin:0;color:var(--muted);max-width:40ch}
-.compare-panel.active p{color:#d4d0c8}
-.drivetrain-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:1.5cqw;flex:1;min-height:0}
-.drivetrain-copy{display:flex;flex-direction:column;justify-content:center;gap:1cqw}
-.drivetrain-path{display:flex;align-items:center;flex-wrap:wrap;gap:.45cqw;padding:1.1cqw 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 clamp(8px,.9cqw,15px)/1.2 var(--mono)}
-.drivetrain-path b{color:var(--accent);font-weight:500}
-.drivetrain-visuals{display:grid;grid-template-rows:1.45fr .8fr;gap:.8cqw;min-height:0}
-.cad-selector{display:flex;gap:.5cqw;align-items:center;flex:0 0 auto}
-.cad-selector button{border:1px solid var(--line);background:transparent;padding:.5cqw .68cqw;color:var(--muted);font:500 clamp(7px,.68cqw,11px)/1.1 var(--mono);letter-spacing:.02em}
-.cad-selector button.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.mrii-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:1.4cqw;flex:1;min-height:0}
-.mrii-side{display:flex;flex-direction:column;gap:.85cqw;min-height:0}
-.job-list{display:grid;grid-template-columns:1fr;gap:.45cqw}
-.job-item{display:grid;grid-template-columns:5.5cqw 1fr;gap:.8cqw;padding:.5cqw 0;border-top:1px solid var(--line);min-height:0}
-.job-item b{font:500 clamp(7px,.72cqw,12px)/1.3 var(--mono);letter-spacing:.05em;color:var(--accent);text-transform:uppercase}
-.job-item strong{display:block;font-size:clamp(9px,.95cqw,16px);line-height:1.3;margin-bottom:.2cqw}
-.job-item span{display:block;color:var(--muted);font-size:clamp(8px,.78cqw,13px);line-height:1.35}
-.mrii-bottom-note{margin-top:auto;border-top:1px solid var(--line);padding-top:.6cqw;font:500 clamp(7px,.7cqw,12px)/1.4 var(--mono);color:var(--muted)}
-.torque-equation{display:flex;align-items:center;justify-content:center;gap:2.6cqw;flex:1;min-height:0}
-.torque-block{text-align:center;min-width:0}
-.torque-block .metric-value{font-size:clamp(34px,5cqw,86px)}
-.torque-block .metric-label{margin-top:.6cqw}
-.operator{font:400 clamp(20px,2.8cqw,48px)/1 var(--display);color:var(--muted)}
-.torque-note{text-align:center;font-size:clamp(8px,.88cqw,15px);line-height:1.45;color:var(--muted);margin:0 auto;max-width:84ch}
-.power-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;min-height:0;flex:1}
-.power-panel{background:var(--soft);padding:1.3cqw;display:flex;flex-direction:column;gap:.65cqw;min-height:0}
-.power-panel.target{background:#e9dfd9}
-.power-title{font:500 clamp(7px,.72cqw,12px)/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.power-spec{font-size:clamp(14px,1.7cqw,29px);line-height:1.2;font-weight:500}
-.power-stats{display:grid;grid-template-columns:1fr 1fr;gap:.55cqw;margin-top:auto}
-.power-stats div{border-top:1px solid #c6c0b6;padding-top:.55cqw}
-.power-stats span{display:block;font:500 clamp(6px,.63cqw,10px)/1.3 var(--mono);color:var(--muted);text-transform:uppercase}
-.power-stats strong{display:block;font:400 clamp(16px,2cqw,34px)/1.05 var(--display);margin-top:.25cqw}
-.power-bottom{height:22%;min-height:0;display:grid;grid-template-columns:1.15fr .85fr;gap:1.2cqw}
-.power-bottom .media-frame{min-height:0}
-.power-reductions{display:flex;gap:1cqw;align-items:center;justify-content:space-around;background:var(--ink);color:var(--paper);padding:.8cqw}
-.power-reductions strong{font:400 clamp(22px,3cqw,52px)/1 var(--display);color:var(--rose)}
-.power-reductions span{display:block;font:500 clamp(6px,.64cqw,10px)/1.3 var(--mono);color:#d4d0c8;text-transform:uppercase;margin-top:.3cqw}
-.funnel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;flex:1;min-height:0}
-.funnel-card{background:var(--soft);padding:1.35cqw;display:flex;flex-direction:column;justify-content:space-between;border-top:3px solid var(--line);min-height:0}
-.funnel-card:nth-child(2){border-top-color:var(--rose)}.funnel-card:nth-child(3){background:var(--ink);color:var(--paper);border-top-color:var(--accent)}
-.funnel-card .funnel-label{font:500 clamp(7px,.75cqw,12px)/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.funnel-card:nth-child(3) .funnel-label{color:#d6c7c1}
-.funnel-card .funnel-number{font:400 clamp(28px,4.4cqw,75px)/.95 var(--display);letter-spacing:-.045em;margin:.6cqw 0}
-.funnel-card .funnel-value{font:400 clamp(17px,2.1cqw,36px)/1 var(--display);color:var(--accent)}
-.funnel-card:nth-child(3) .funnel-value{color:var(--rose)}
-.funnel-card p{font-size:clamp(8px,.85cqw,14px);line-height:1.4;color:var(--muted);margin:0}
-.funnel-card:nth-child(3) p{color:#d4d0c8}
-.funnel-source{font:400 clamp(7px,.72cqw,12px)/1.4 var(--sans);color:var(--muted);margin-top:.75cqw}
-.pricing-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5cqw;flex:1;min-height:0}
-.pricing-main{background:var(--soft);padding:1.5cqw;display:flex;flex-direction:column;justify-content:space-between}
-.pricing-main .big-number{color:var(--accent);font-size:clamp(40px,6cqw,103px)}
-.pricing-lines{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw 1.1cqw}
-.pricing-line{border-top:1px solid var(--line);padding-top:.55cqw}
-.pricing-line span{display:block;font:500 clamp(7px,.68cqw,11px)/1.3 var(--mono);color:var(--muted);text-transform:uppercase}
-.pricing-line strong{display:block;font-size:clamp(9px,.98cqw,16px);line-height:1.3;margin-top:.2cqw}
-.pricing-options{display:grid;grid-template-rows:1fr 1fr;gap:.8cqw;min-height:0}
-.pricing-option{background:#e8ddd9;padding:1.25cqw;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
-.pricing-option:nth-child(2){background:var(--ink);color:var(--paper)}
-.pricing-option h3{font:400 clamp(16px,1.9cqw,32px)/1.05 var(--display);margin:0}
-.pricing-option strong{font:400 clamp(25px,3.6cqw,62px)/.98 var(--display);color:var(--accent)}
-.pricing-option:nth-child(2) strong{color:var(--rose)}
-.pricing-option p{font-size:clamp(8px,.82cqw,14px);line-height:1.4;color:var(--muted);margin:0}
-.pricing-option:nth-child(2) p{color:#d4d0c8}
-.unit-top{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;flex:0 0 27%}
-.unit-metric{background:var(--soft);padding:.9cqw 1cqw;display:flex;flex-direction:column;justify-content:space-between}
-.unit-metric.highlight{background:var(--ink);color:var(--paper)}
-.unit-metric .metric-value{font-size:clamp(25px,3.6cqw,62px)}
-.unit-metric.highlight .metric-value{color:var(--rose)}
-.unit-bottom{display:grid;grid-template-columns:1.05fr .95fr;gap:1.2cqw;flex:1;min-height:0}
-.compact-table{border-collapse:collapse;width:100%;font-size:clamp(7px,.78cqw,13px);line-height:1.25}
-.compact-table th{font:500 clamp(6px,.64cqw,10px)/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:.45cqw .35cqw}
-.compact-table td{padding:.43cqw .35cqw;border-bottom:1px solid #d9d4c9}
-.compact-table td:last-child,.compact-table th:last-child{text-align:right;white-space:nowrap}
-.compact-table .total-row td{font-weight:600;border-top:1px solid var(--ink);border-bottom:0;padding-top:.55cqw}
-.service-card{background:var(--soft);padding:1.2cqw;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
-.service-card .metric-value{font-size:clamp(34px,4.5cqw,77px);color:var(--accent)}
-.service-arrow{font:500 clamp(8px,.86cqw,14px)/1.4 var(--mono);color:var(--muted)}
-.break-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:1.3cqw;flex:1;min-height:0}
-.fixed-costs{background:var(--soft);padding:1.35cqw;display:flex;flex-direction:column;min-height:0}
-.fixed-costs .big-number{color:var(--accent);margin:.55cqw 0 .8cqw}
-.fixed-cost-list{display:grid;gap:.45cqw}
-.fixed-cost-row{display:flex;justify-content:space-between;gap:.8cqw;border-top:1px solid var(--line);padding-top:.4cqw;font-size:clamp(8px,.84cqw,14px);line-height:1.25}
-.break-main{display:flex;flex-direction:column;gap:.8cqw;min-height:0}
-.break-equation{background:var(--ink);color:var(--paper);padding:1.35cqw;flex:1;display:flex;flex-direction:column;justify-content:center;gap:.8cqw}
-.break-equation .big-number{color:var(--rose)}
-.break-equation p{color:#d4d0c8;font-size:clamp(9px,.96cqw,16px);line-height:1.45;margin:0;max-width:55ch}
-.break-foot{background:var(--soft);padding:.9cqw 1.2cqw;font-size:clamp(8px,.9cqw,15px);line-height:1.35}
-.roadmap{display:grid;grid-template-columns:repeat(6,1fr);gap:.65cqw;flex:0 0 37%;min-height:0}
-.roadmap-stage{background:var(--soft);padding:.9cqw .8cqw;display:flex;flex-direction:column;justify-content:space-between;min-width:0;border-top:2px solid var(--line)}
-.roadmap-stage:first-child{border-top-color:var(--accent)}.roadmap-stage:last-child{background:var(--ink);color:var(--paper);border-top-color:var(--rose)}
-.roadmap-stage span{font:500 clamp(6px,.63cqw,10px)/1.25 var(--mono);text-transform:uppercase;color:var(--muted)}
-.roadmap-stage:last-child span{color:#d4d0c8}
-.roadmap-stage strong{font:400 clamp(19px,2.5cqw,43px)/.95 var(--display);letter-spacing:-.04em}
-.roadmap-stage small{font-size:clamp(7px,.7cqw,12px);line-height:1.3;color:var(--muted)}
-.roadmap-stage:last-child small{color:#d4d0c8}
-.gtm-bottom{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;flex:1;min-height:0}
-.gtm-bottom .soft-card{padding:1.1cqw}
-.channel-list{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw .9cqw;margin-top:.6cqw}
-.channel-list span{font-size:clamp(8px,.83cqw,14px);line-height:1.3}
-.ninety-day{display:grid;grid-template-columns:repeat(4,1fr);gap:.8cqw;flex:0 0 38%;min-height:0}
-.day-card{border-top:2px solid var(--accent);padding:.8cqw .9cqw;background:var(--soft);min-width:0}
-.day-card span{font:500 clamp(7px,.72cqw,12px)/1.25 var(--mono);color:var(--accent);text-transform:uppercase}
-.day-card strong{display:block;font:400 clamp(16px,1.8cqw,31px)/1.05 var(--display);margin:.6cqw 0}
-.day-card p{font-size:clamp(7px,.78cqw,13px);line-height:1.35;color:var(--muted);margin:0}
-.success-grid{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;flex:1;min-height:0}
-.success-card{background:var(--soft);padding:.9cqw 1.1cqw;min-height:0}
-.success-card h3{font:400 clamp(15px,1.75cqw,30px)/1.05 var(--display);margin:0 0 .6cqw}
-.success-card ul{padding:0 0 0 1.2cqw;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.35cqw 1cqw}
-.success-card li{font-size:clamp(7px,.78cqw,13px);line-height:1.25;color:var(--muted)}
-.funding-grid{display:grid;grid-template-columns:.62fr 1.38fr;gap:1.2cqw;flex:1;min-height:0}
-.funding-ask{background:var(--ink);color:var(--paper);padding:1.3cqw;display:flex;flex-direction:column;justify-content:space-between}
-.funding-ask .big-number{color:var(--rose);font-size:clamp(40px,5.5cqw,94px)}
-.funding-ask p{font-size:clamp(9px,.95cqw,16px);line-height:1.4;color:#d4d0c8;margin:0}
-.funding-detail{display:grid;grid-template-columns:1fr .82fr;gap:1cqw;min-height:0}
-.funding-table-wrap,.partner-wrap{background:var(--soft);padding:.85cqw 1cqw;min-height:0}
-.funding-table-wrap h3,.partner-wrap h3{font:400 clamp(15px,1.65cqw,28px)/1.05 var(--display);margin:0 0 .5cqw}
-.funding-table{width:100%;border-collapse:collapse;font-size:clamp(7px,.72cqw,12px);line-height:1.2}
-.funding-table td{border-bottom:1px solid #d2cdc2;padding:.33cqw .2cqw}
-.funding-table td:last-child{text-align:right;white-space:nowrap;font-weight:500}
-.partner-wrap p{font-size:clamp(7px,.75cqw,12px);line-height:1.35;color:var(--muted);margin:0 0 .55cqw}
-.partner-pills{display:flex;flex-wrap:wrap;gap:.35cqw}
-.partner-pills span{padding:.3cqw .45cqw;background:#ddd8ce;font-size:clamp(6px,.63cqw,10px);line-height:1.2}
-.progress-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:1.2cqw;flex:1;min-height:0}
-.progress-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.75cqw;flex:0 0 44%}
-.progress-metric{background:var(--soft);padding:1cqw;display:flex;flex-direction:column;justify-content:space-between}
-.progress-metric strong{font:400 clamp(25px,3.3cqw,57px)/.95 var(--display);letter-spacing:-.04em}
-.progress-metric span{font-size:clamp(7px,.76cqw,13px);line-height:1.3;color:var(--muted)}
-.guidance-card{background:var(--soft);padding:1.1cqw;flex:1}
-.guidance-card h3{font:400 clamp(17px,1.9cqw,32px)/1.05 var(--display);margin:0 0 .55cqw}
-.guidance-card p{font-size:clamp(8px,.88cqw,15px);line-height:1.42;color:var(--muted);margin:0}
-.close-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2cqw;align-items:center;flex:1;min-height:0}
-.close-title{font:400 clamp(38px,5.5cqw,94px)/.94 var(--display);letter-spacing:-.045em;margin:0 0 1.1cqw;max-width:none}
-.close-lead{font-size:clamp(12px,1.35cqw,23px);line-height:1.4;max-width:34ch;margin:0 0 1.4cqw}
-.close-ask{font:500 clamp(8px,.8cqw,13px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--accent);border-top:1px solid var(--line);padding-top:.8cqw}
-.appendix-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;flex:1;min-height:0}
-.appendix-table{border-collapse:collapse;width:100%;font-size:clamp(8px,.9cqw,15px);line-height:1.3}
-.appendix-table th{text-align:left;color:var(--muted);font:500 clamp(6px,.68cqw,11px)/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:.6cqw .45cqw;border-bottom:1px solid var(--ink)}
-.appendix-table td{padding:.7cqw .45cqw;border-bottom:1px solid var(--line)}
-.appendix-note{background:var(--soft);padding:1.1cqw;font-size:clamp(8px,.88cqw,15px);line-height:1.45;color:var(--muted)}
-.econ-grid{display:grid;grid-template-columns:1fr 1fr .8fr;gap:1cqw;flex:1;min-height:0}
-.econ-panel{background:var(--soft);padding:1cqw;min-height:0}
-.econ-panel h3{font:400 clamp(16px,1.8cqw,31px)/1.05 var(--display);margin:0 0 .6cqw}
-.econ-table{width:100%;border-collapse:collapse;font-size:clamp(7px,.72cqw,12px);line-height:1.25}
-.econ-table td{padding:.4cqw .15cqw;border-bottom:1px solid #d4cfc4}
-.econ-table td:last-child{text-align:right;white-space:nowrap}
-.econ-highlight{background:var(--ink);color:var(--paper);padding:1cqw;display:flex;flex-direction:column;justify-content:space-between}
-.econ-highlight .metric-value{color:var(--rose);font-size:clamp(22px,3cqw,51px)}
-.econ-highlight p{font-size:clamp(7px,.72cqw,12px);line-height:1.35;color:#d4d0c8;margin:.3cqw 0 0}
-.econ-footer-note{font-size:clamp(7px,.72cqw,12px);line-height:1.35;color:var(--muted);margin-top:.6cqw}
-.rollout-grid{display:grid;grid-template-columns:.83fr 1.17fr;gap:1.2cqw;flex:1;min-height:0}
-.rollout-panel,.budget-panel{background:var(--soft);padding:1cqw;min-height:0}
-.rollout-panel h3,.budget-panel h3{font:400 clamp(16px,1.8cqw,31px)/1.05 var(--display);margin:0 0 .6cqw}
-.rollout-table,.budget-table{width:100%;border-collapse:collapse;font-size:clamp(7px,.74cqw,13px);line-height:1.25}
-.rollout-table th,.budget-table th{text-align:left;font:500 clamp(6px,.63cqw,10px)/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:.4cqw .2cqw;border-bottom:1px solid var(--line)}
-.rollout-table td,.budget-table td{padding:.42cqw .2cqw;border-bottom:1px solid #d4cfc4}
-.budget-table td:last-child{text-align:right;white-space:nowrap}
-
-/* Persistent presenter controls — outside the slide canvas */
-#chrome{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#17191be8;border:1px solid #47494a;border-radius:4px;color:#f2efe8;box-shadow:0 6px 24px #0004;backdrop-filter:blur(12px);font:500 11px var(--mono);white-space:nowrap;opacity:.92}
-#chrome button{border:0;background:transparent;color:inherit;padding:7px 9px;font:inherit;border-radius:2px}
-#chrome button:hover{background:#ffffff20}
-#chrome button:disabled{opacity:.3;cursor:default}
-#chrome .count{min-width:72px;text-align:center;color:#e8e4dc;letter-spacing:.04em}
-#chrome .divider{width:1px;height:20px;background:#55585a;margin:0 2px}
-#chrome .primary{background:var(--rose);color:var(--ink)}
-#chrome .primary:hover{background:#e8d2cc}
-#progressTrack{position:fixed;left:0;top:0;height:3px;width:100%;z-index:80;background:#0001}
-#progressFill{height:100%;width:0;background:var(--accent);transition:width .18s ease}
-#timerReadout{font:500 10px var(--mono);color:#d4d0c8;min-width:40px;text-align:center}
-#overview,#mediaModal{position:fixed;inset:0;background:#101214e8;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(7px)}
-#overview.open,#mediaModal.open{display:flex}
-.panel{width:min(1120px,100%);max-height:min(88vh,900px);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid #bcb7ad;padding:22px 24px 26px;box-shadow:0 18px 60px #0008}
-.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}
-.panel-head h2{font:400 clamp(25px,3vw,42px)/1 var(--display);margin:0}
-.panel-head p{font:500 10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
-.panel-close{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 12px;font:500 10px var(--mono);text-transform:uppercase}
-.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.overview-item{border:1px solid var(--line);background:var(--soft);padding:0;text-align:left;color:var(--ink);overflow:hidden}
-.overview-item:hover,.overview-item.active{border-color:var(--accent);outline:1px solid var(--accent)}
-.overview-thumb{aspect-ratio:16/9;background:#dfdbd2;display:flex;align-items:center;justify-content:center;padding:12px;font:400 18px/1.1 var(--display);text-align:left}
-.overview-meta{padding:8px 10px;font:500 9px/1.35 var(--mono);color:var(--muted);text-transform:uppercase}
-.overview-meta strong{display:block;color:var(--ink);font:500 11px/1.3 var(--sans);text-transform:none;margin-top:3px}
-.media-panel{width:min(800px,100%)}
-.asset-list{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.asset-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;min-width:0}
-.asset-info{min-width:0}.asset-info strong{display:block;font-size:12px;line-height:1.25}.asset-info small{display:block;font-size:10px;line-height:1.35;color:var(--muted);margin-top:3px}.asset-info .status{font:500 8px var(--mono);color:var(--accent);text-transform:uppercase;margin-top:4px}
-.asset-actions{display:flex;gap:5px;align-items:center;flex:0 0 auto}
-.asset-actions label,.asset-actions button{border:1px solid var(--line);padding:7px 8px;font:500 8px var(--mono);text-transform:uppercase;color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap}
-.asset-actions label:hover,.asset-actions button:hover{border-color:var(--accent);color:var(--accent)}
-.asset-actions input{display:none}
-.panel-foot{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.panel-foot p{font-size:10px;line-height:1.4;color:var(--muted);margin:0;max-width:520px}
-.panel-foot button{border:1px solid var(--line);background:transparent;padding:8px 10px;font:500 9px var(--mono);text-transform:uppercase}
-#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);padding:9px 13px;background:var(--ink);color:var(--paper);font:500 10px var(--mono);z-index:150;display:none;box-shadow:0 5px 20px #0004}
-#toast.show{display:block}
-#help{position:fixed;right:13px;top:13px;color:#ccc7bd;font:500 9px var(--mono);z-index:30;letter-spacing:.03em;opacity:.65}
-@media(max-width:760px){#chrome{bottom:7px;gap:1px;padding:4px 5px}#chrome button{padding:6px 7px}#chrome .wide-only{display:none}#help{display:none}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-list{grid-template-columns:1fr}.panel{padding:16px}}
-
-/* VISIBILITY PASS — give the media the visual weight it needs on a 16:9 stage. */
-/* Images and videos default to full-frame contain; only documentary stills use cover crop. */
-.media-frame.cover .media-output img{object-fit:cover}
-.media-frame.cover .media-output video{object-fit:contain}
-.media-output img,.media-output video{max-width:100%;max-height:100%}
-.media-output model-viewer{min-width:100%;min-height:100%}
-
-/* Market references: actual illustrative images, separated from Tirare prototype assets. */
-#s03 .grid-3{align-items:stretch;gap:1.05cqw}
-#s03 .price-card{padding:1.0cqw 1.1cqw;gap:.48cqw}
-.reference-figure{display:flex;flex-direction:column;gap:.28cqw;margin:0;min-height:0;flex:0 0 auto}
-.reference-image{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:clamp(104px,17.2cqh,150px);overflow:hidden;background:#fbfaf6;border:1px solid #ddd8ce;text-decoration:none}
-.reference-image img{display:block;width:100%;height:100%;object-fit:contain;padding:.35cqw}
-.reference-image .image-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;font:500 clamp(8px,.82cqw,13px)/1.4 var(--mono);letter-spacing:.07em;color:#77736c}
-.reference-image.image-failed .image-fallback{display:flex}
-.reference-figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:.5cqw;font:500 clamp(6px,.57cqw,9px)/1.2 var(--mono);letter-spacing:.03em;color:var(--muted)}
-.reference-figure figcaption a{color:var(--accent);text-decoration:none;white-space:nowrap}
-.reference-figure figcaption a:hover{text-decoration:underline}
-#s03 .price-card .price{font-size:clamp(23px,3.1cqw,52px);margin-top:.12cqw}
-#s03 .price-card strong{font-size:clamp(9px,.98cqw,16px)}
-#s03 .price-card p{font-size:clamp(7px,.78cqw,12px);line-height:1.32}
-
-/* The worker / vehicle images and CAD should not be trapped in narrow Gamma placeholders. */
-#s01 .cover-grid{grid-template-columns:.90fr 1.10fr;gap:2.6cqw}
-#s02 .field-grid{grid-template-columns:.86fr 1.14fr;gap:1.5cqw}
-#s02 .field-media-grid{grid-template-rows:1.08fr .92fr;gap:.7cqw}
-#s04 .build-grid{grid-template-columns:.68fr 1.32fr;gap:1.25cqw}
-#s04 .build-visuals{grid-template-rows:1.12fr .88fr;gap:.65cqw}
-#s04 .build-visual-row{grid-template-columns:1.12fr .88fr;gap:.65cqw}
-#s05 .reaction-grid{grid-template-columns:.78fr 1.22fr;gap:1.25cqw}
-#s05 .reaction-grid>.media-frame{min-height:0}
-#s07 .drivetrain-grid{grid-template-columns:.76fr 1.24fr;gap:1.25cqw}
-#s07 .drivetrain-visuals{grid-template-columns:1.12fr .88fr;grid-template-rows:1fr;gap:.75cqw}
-#s07 .drivetrain-visuals>div:first-child{height:100%;min-height:0}
-#s07 .drivetrain-visuals .media-frame{min-height:0;height:100%}
-#s07 .drivetrain-visuals .media-frame model-viewer{min-height:100%}
-#s08 .mrii-grid{grid-template-columns:1.16fr .84fr;gap:1.15cqw}
-#s08 .mrii-side>[data-media-slot="oneway"]{height:42%!important;flex:0 0 42%}
-#s08 .mrii-side .job-list{flex:1;min-height:0}
-#s10 .power-grid{flex:0 0 55%;gap:1.05cqw}
-#s10 .power-panel{padding:1.1cqw 1.25cqw}
-#s10 .power-bottom{height:auto;flex:1;min-height:0;gap:1.05cqw}
-#s10 .power-bottom .media-frame{min-height:0}
-#s18 .progress-grid{grid-template-columns:.84fr 1.16fr;gap:1.15cqw}
-#s19 .close-grid{grid-template-columns:.9fr 1.1fr;gap:1.5cqw}
-
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
-@media print{
- html,body{overflow:visible;background:white;height:auto}#stage{position:static;transform:none;width:100%;height:auto;box-shadow:none;overflow:visible}.slide{display:flex!important;position:relative;width:100%;height:auto;aspect-ratio:16/9;page-break-after:always;opacity:1}.slide:last-child{page-break-after:auto}#chrome,#overview,#mediaModal,#help,#progressTrack,#toast{display:none!important}
-}
-
-/* NATIONAL PITCH EDITION · clearer speaking screens and media-first moments */
-.opening-proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7cqw;margin-top:1.2cqw;padding-top:.9cqw;border-top:1px solid var(--line);flex:0 0 auto}
-.opening-proof>div{display:flex;flex-direction:column;gap:.22cqw;min-width:0}
-.opening-proof strong{font:400 clamp(17px,2.05cqw,35px)/1 var(--display);letter-spacing:-.035em;color:var(--accent)}
-.opening-proof span{font:500 clamp(6px,.66cqw,11px)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.opening-support{margin-top:.45cqw;font:500 clamp(6px,.64cqw,10px)/1.3 var(--mono);letter-spacing:.025em;text-transform:uppercase;color:var(--muted)}
-#s01 .cover-grid{flex:1;min-height:0;grid-template-columns:1.03fr .97fr;gap:2.5cqw}
-#s01 .cover-title{font-size:clamp(36px,4.65cqw,80px);line-height:.97}
-#s01 .cover-media{min-height:0}
-.story-grid{grid-template-columns:.9fr 1.1fr;align-items:center}
-.story-quote{border-left:3px solid var(--accent);padding:.7cqw 0 .7cqw 1cqw;font:400 clamp(17px,1.8cqw,31px)/1.18 var(--display);max-width:28ch}
-.story-quote b{font-weight:400;color:var(--accent)}
-.story-video{min-height:0;aspect-ratio:16/10}
-#s03 .price-card{padding:1.0cqw 1.05cqw;gap:.48cqw}
-#s03 .reference-image{height:clamp(108px,18cqh,158px)}
-#s03 .price-card .price{font-size:clamp(25px,3.2cqw,55px)}
-#s04 .build-grid{grid-template-columns:.8fr 1.2fr;gap:1.25cqw}
-#s04 .build-amount{gap:.8cqw}
-.design-turning-point{margin-top:.6cqw;padding:.7cqw .85cqw;border-left:3px solid var(--accent);background:#eee4df;font:400 clamp(13px,1.25cqw,21px)/1.2 var(--display);color:var(--ink)}
-#s05 .reaction-grid{grid-template-columns:.82fr 1.18fr}
-#s05 .reaction-copy{gap:.8cqw}
-#s05 .reaction-statement{max-width:30ch}
-#s06 .compare-cols{flex:0 0 39%;min-height:0}
-#s06 .compare-panel{gap:.7cqw;padding:1.15cqw 1.4cqw}
-#s06 .compare-panel h3{font-size:clamp(16px,1.8cqw,31px)}
-#s06 .compare-panel p{font-size:clamp(8px,.88cqw,14px)}
-.existing-drive-demo{display:grid;grid-template-columns:1.12fr .88fr;gap:1.1cqw;flex:1;min-height:0;margin-top:1cqw}
-.existing-drive-demo .media-frame{min-height:0;aspect-ratio:16/6}
-.existing-drive-note{display:flex;flex-direction:column;justify-content:center;background:var(--soft);padding:1.3cqw;gap:.45cqw}
-.existing-drive-note strong{font:400 clamp(17px,2cqw,33px)/1.12 var(--display)}
-.existing-drive-note span{font-size:clamp(9px,.95cqw,15px);line-height:1.4;color:var(--muted)}
-#s07 .drivetrain-grid{grid-template-columns:.78fr 1.22fr;gap:1.3cqw}
-#s07 .drivetrain-visuals{grid-template-columns:1.1fr .9fr;grid-template-rows:1fr}
-#s07 .drivetrain-visuals>div:first-child{height:100%;min-height:0}
-#s07 .drivetrain-visuals .media-frame{min-height:0;height:100%}
-#s08 .mrii-grid{grid-template-columns:1.15fr .85fr;gap:1.2cqw}
-#s08 .mrii-video-column{display:flex;flex-direction:column;gap:.6cqw;min-height:0}
-#s08 .mrii-video-column .youtube-embed-frame{min-height:0;flex:1}
-#s08 .mrii-video-column .small-copy{max-width:none}
-#s08 .mrii-side{gap:.55cqw}
-#s08 .mrii-detail-frame{height:27%;min-height:0;flex:0 0 27%}
-#s08 .mrii-side .job-list{flex:1;min-height:0}
-#s08 .job-item{padding:.38cqw 0;grid-template-columns:6.7cqw 1fr}
-#s08 .job-item strong{font-size:clamp(8px,.9cqw,14px)}
-#s08 .job-item span{font-size:clamp(7px,.73cqw,12px)}
-#s08 .mrii-bottom-note{margin-top:.5cqw}
-#s09 .assist-explainer{display:flex;align-items:center;gap:1cqw;background:var(--soft);padding:.8cqw 1.2cqw;margin-top:.7cqw}
-#s09 .assist-explainer strong{font:400 clamp(16px,1.7cqw,28px)/1.1 var(--display);color:var(--accent);white-space:nowrap}
-#s09 .assist-explainer span{font-size:clamp(8px,.9cqw,14px);line-height:1.4;color:var(--muted)}
-#s10 .power-grid{flex:0 0 56%;gap:1.05cqw}
-#s10 .power-panel{padding:1.1cqw 1.2cqw}
-#s10 .power-bottom{height:auto;flex:1;min-height:0}
-#s10 .power-reductions{justify-content:space-around}
-#s10 .power-reductions strong{font-size:clamp(19px,2.3cqw,39px)}
-#s12 .pricing-main{padding:1.35cqw}
-#s12 .pricing-options{gap:.9cqw}
-#s18 .progress-grid{grid-template-columns:.95fr 1.05fr;gap:1.25cqw}
-.validation-checks{margin-top:auto;padding:.7cqw .85cqw;background:var(--soft);display:flex;flex-direction:column;gap:.35cqw}
-.validation-checks b{font:500 clamp(7px,.7cqw,11px)/1.2 var(--mono);letter-spacing:.05em;color:var(--accent)}
-.validation-checks span{font-size:clamp(8px,.88cqw,14px);line-height:1.4}
-#s11 .opportunity-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2cqw;flex:1;align-items:center}
-.opportunity-number{background:var(--soft);padding:2cqw 2.2cqw;min-height:0}
-.opportunity-value{font:400 clamp(64px,10cqw,170px)/.88 var(--display);letter-spacing:-.06em;color:var(--accent);margin:.55cqw 0}
-.opportunity-number p{font-size:clamp(10px,1.05cqw,17px);line-height:1.4;max-width:35ch;margin:0}
-.opportunity-copy{display:flex;flex-direction:column;justify-content:center;gap:.9cqw}
-.opportunity-copy .slide-title{font-size:clamp(28px,3.45cqw,59px);margin:0}
-.opportunity-copy .body-copy{max-width:40ch}
-.opportunity-next{border-top:1px solid var(--line);padding-top:.8cqw;display:flex;flex-direction:column;gap:.28cqw}
-.opportunity-next strong{font:500 clamp(7px,.72cqw,12px)/1.2 var(--mono);color:var(--accent);text-transform:uppercase}
-.opportunity-next span{font-size:clamp(10px,1.05cqw,17px);font-weight:600}
-#s17 .funding-grid{grid-template-columns:.85fr 1.15fr;gap:1.2cqw}
-#s17 .funding-ask{padding:1.45cqw}
-#s17 .funding-ask .big-number{font-size:clamp(55px,7.8cqw,130px)}
-#s17 .funding-detail{padding:1.2cqw 1.35cqw}
-.pilot-deliverables{display:flex;flex-direction:column;gap:.8cqw}
-.pilot-deliverable{display:grid;grid-template-columns:2.2cqw 1fr;gap:.6cqw;padding:.7cqw 0;border-bottom:1px solid var(--line)}
-.pilot-deliverable>b{font:500 clamp(9px,1cqw,16px)/1.2 var(--mono);color:var(--accent)}
-.pilot-deliverable strong{display:block;font-size:clamp(10px,1.05cqw,17px);margin-bottom:.2cqw}
-.pilot-deliverable span{display:block;font-size:clamp(8px,.8cqw,13px);line-height:1.35;color:var(--muted)}
-#s19 .close-title{font-size:clamp(40px,5.2cqw,88px)}
-#s19 .close-ask{font:400 clamp(18px,2.2cqw,37px)/1.12 var(--display)}
-@media(max-width:760px){.opening-proof{grid-template-columns:repeat(2,1fr)}.existing-drive-demo{grid-template-columns:1fr}.opportunity-grid{grid-template-columns:1fr!important}}
-
-
-/* MRII YouTube demonstration: fill the full video column, not the iframe's default 300×150 box. */
-.youtube-embed-frame{
- position:relative;
- display:block;
- width:100%;
- min-width:0;
- min-height:0;
- flex:1 1 auto;
- aspect-ratio:16/9;
- background:#10130f;
- border:1px solid #4b5248;
- overflow:hidden;
- isolation:isolate;
-}
-.youtube-embed-frame iframe{
- position:absolute;
- inset:0;
- display:block;
- width:100%;
- height:100%;
- border:0;
-}
-#s08 .mrii-video-column .youtube-embed-frame{
- min-height:0;
- width:100%;
- height:auto;
- flex:1 1 0;
- aspect-ratio:auto;
-}
-
-#s08 .mrii-video-column .mrii-installation-frame{flex:1 1 0;min-height:0;width:100%;aspect-ratio:auto}
-#s08 .mrii-video-column .mrii-installation-frame .media-output video{object-fit:contain}
-#s08 .mrii-side .mrii-oneway-frame .media-output video{object-fit:contain}
-
-
-/* IMAGE-ONLY OPENING / FULL-BLEED GEMINI ASSET */
-#s00{padding:0;background:#0b0d0f}
-#s00 .splash-image{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#0b0d0f}
-#s00 .splash-image>img{display:block;width:100%;height:100%;object-fit:cover}
-#s00 .splash-image .media-output{position:absolute;inset:0;background:#0b0d0f}
-#s00 .splash-image .media-output img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;background:#0b0d0f}
-body.splash-mode #help,body.splash-mode #progressTrack{display:none}
-#chrome #musicBtn{min-width:58px}
-#chrome #musicBtn.music-active{background:var(--rose);color:var(--ink)}
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tirare: electric assist for the cargo tricycle you already own</title>
+    <meta
+      name="description"
+      content="Tirare is developing electric assistance for existing cargo tricycles, built around MRII, a mechanical rider-intent interface."
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    <style>:root{--y:#ffc914;--b:#2338d6;--sh:8px 8px 0 #000}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:#fff;color:#000;font:400 clamp(1.05rem,.9vw + .8rem,1.25rem)/1.6 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:'Bricolage Grotesque',Impact,sans-serif;font-weight:800;font-stretch:75%;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,7vw,7.4rem);line-height:.9;max-width:20ch}
+h2{font-size:clamp(2.5rem,6.4vw,6.4rem);line-height:.92;max-width:18ch;margin-bottom:2rem}
+h3{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1;margin:3.5rem 0 1rem;max-width:26ch}
+p{margin:0 0 1.1em;max-width:60ch}
+a{color:var(--b);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+section,header,footer{max-width:none;margin:0;padding:clamp(4.5rem,9vw,8rem) max(5vw,calc(50vw - 650px))}
+header{padding-top:8rem;background:var(--y)}
+section>.chapter,footer>.chapter{display:none}
+header .chapter{font-weight:700;font-size:1rem;margin:0 0 1.5rem}
+header>p:not(.chapter){font-size:1.3em;font-weight:700;line-height:1.35;max-width:36ch;margin:2rem 0 3rem}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:1.3rem;padding:.75rem 5vw;background:#000;border-bottom:3px solid var(--y);overflow-x:auto;white-space:nowrap}
+nav::before{content:"Tirare";font:800 1.7rem/1 'Bricolage Grotesque',sans-serif;font-stretch:75%;color:#fff;margin-right:1rem}
+nav a{margin:0;color:var(--y);font-weight:700;font-size:.95rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+#idea,#pilot{background:var(--b);color:#fff}
+#mrii,footer{background:#000;color:#fff}
+#evolution,#journey,#beyond{background:var(--y)}
+#idea a,#pilot a,#mrii a,footer a{color:var(--y)}
+.tape{background:#000;color:var(--y);overflow:hidden;white-space:nowrap;padding:1.1rem 0;border-block:14px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--y) 0 14px,#000 14px 28px) 14}
+.tape div{display:inline-flex;animation:tape 40s linear infinite}
+.tape span{font:800 clamp(1.6rem,3vw,2.6rem)/1 'Bricolage Grotesque',sans-serif;font-stretch:75%;padding-right:3rem}
+@keyframes tape{to{transform:translateX(-50%)}}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2.2rem;margin:2.5rem 0;align-items:start}
+figure{margin:0;background:#fff;color:#000;border:3px solid #000;box-shadow:var(--sh);overflow:hidden}
+#idea figure,#pilot figure{background:#1a2ca8;color:#fff;border-color:var(--y);box-shadow:8px 8px 0 var(--y)}
+#mrii figure,.yt{background:#111;color:#fff;border-color:var(--y);box-shadow:8px 8px 0 var(--y)}
+figcaption{padding:.7rem .9rem;font-size:.9rem;line-height:1.35;border-top:3px solid currentColor}
+img,video{width:100%;display:block}
+img{aspect-ratio:4/3;object-fit:cover}
+video{background:#000;aspect-ratio:16/9;object-fit:contain}
+model-viewer{width:100%;height:380px;background:radial-gradient(#fff,#d6dae8)}
+#mrii model-viewer{background:radial-gradient(#2a2a2a,#0a0a0a)}
+header .media-grid figure:first-child{transform:rotate(-1.5deg)}
+.yt{aspect-ratio:16/9;border:3px solid #000;box-shadow:var(--sh);margin:2.5rem 0}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.6rem;margin-top:3.5rem}
+.stats div{background:#fff;border:3px solid #000;box-shadow:var(--sh);padding:1rem 1.2rem;font-size:.95rem;line-height:1.3}
+.stats b{display:block;margin-bottom:.4rem;font:800 clamp(2rem,3.4vw,3.2rem)/1 'Bricolage Grotesque',sans-serif;font-stretch:75%;letter-spacing:-.02em;color:var(--b)}
+.rows{margin:2rem 0;border-top:3px solid currentColor}
+.rows div{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:1.5rem;padding:1.2rem 0;border-bottom:3px solid currentColor}
+.rows dt{font:800 1.7rem/1.05 'Bricolage Grotesque',sans-serif;font-stretch:75%;letter-spacing:-.01em;color:var(--b)}
+#idea .rows dt,#pilot .rows dt,#mrii .rows dt{color:var(--y)}
+.rows dd{margin:0}
+#problem .rows dt{font-size:clamp(2.2rem,4.4vw,4rem);line-height:.95}
+.qa{border:3px solid #000;box-shadow:var(--sh);padding:1.4rem 1.5rem .4rem;background:#fff}
+.qa h3{margin:0 0 .8rem;font-size:1.75rem;max-width:none}
+#questions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:2.4rem}
+#questions>h2{grid-column:1/-1}
+footer h2{color:var(--y);font-size:clamp(3rem,9vw,9rem);line-height:.88;max-width:14ch;margin-bottom:2.5rem}
+footer a[href^="mailto"]{display:inline-block;margin:.4rem 0 1rem;padding:.3rem 1rem;background:var(--y);color:#000;text-decoration:none;font:800 clamp(1.4rem,3.8vw,3.4rem)/1.1 'Bricolage Grotesque',sans-serif;font-stretch:75%;box-shadow:8px 8px 0 var(--b);word-break:break-all}
+footer a[href^="mailto"]:hover{transform:translate(4px,4px);box-shadow:4px 4px 0 var(--b)}
+footer small{opacity:.8;font-size:.85rem}
+@media(max-width:760px){.rows div{grid-template-columns:1fr;gap:.3rem}header .media-grid figure:first-child{transform:none}}
+@media(prefers-reduced-motion:reduce){.tape div{animation:none}html{scroll-behavior:auto}}
 </style>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-</head>
-<body>
-<div id="progressTrack"><div id="progressFill"></div></div>
-<div id="help">← → NAVIGATE &nbsp; O OVERVIEW &nbsp; M MEDIA &nbsp; F FULLSCREEN</div>
-<main id="stage" aria-label="Tirare national pitch presentation">
-<section class="slide image-opener active" id="s00" data-title="Opening image" data-section="Opening">
- <div class="splash-image" data-media-slot="openingSplash">
-  <img src="assets/media/Gemini_Generated_Image_eue6l8eue6l8eue6.png" alt="Opening image for the Tirare national pitch">
- </div>
-</section>
-<section class="slide" id="s01" data-title="A broken pedal should be a small problem" data-section="Opening">
- <div class="cover-grid">
-  <div class="cover-copy">
-   <div class="cover-eyebrow">TIRARE MOBILITY TECHNOLOGIES · NATIONAL PITCH</div>
-   <h1 class="cover-title">A broken pedal<br>should be a <em>small problem.</em></h1>
-   <p class="cover-lead">Until your income depends on the vehicle.</p>
-   <span class="cover-tag">MRII / MECHANICAL RIDER INTENT INTERFACE</span>
-  </div>
-  <div class="media-frame cover cover-media" data-media-slot="coverBrokenPedal">
-   <div class="slot-empty"><span class="slot-topline">THE PROBLEM / REAL BROKEN-PEDAL VEHICLE</span><strong class="slot-title">A broken pedal. A working day that cannot stop.</strong><span class="slot-desc">The actual cargo-tricycle photograph from Tirare's field-story assets.</span><span class="slot-action">Loading broken-pedal photograph ↗</span></div>
-  </div>
- </div>
- <div class="opening-proof">
-  <div><strong>2 years</strong><span>of development</span></div>
-  <div><strong>₹1 lakh</strong><span>IIIT Delhi prototype grant</span></div>
-  <div><strong>Patent filed</strong><span>2 October 2026</span></div>
-  <div><strong>Selected</strong><span>Conrad Challenge</span></div>
-  <div><strong>High-school</strong><span>founder-led team</span></div>
- </div>
- <div class="opening-support">PATENT COUNSEL SUPPORT · IIT KHARAGPUR GRADUATE / TVS EXPERIENCE · ₹30,000 FEE REDUCTION · OFFER TO EXPLORE TVS TESTING</div>
- <div class="slide-footer"><span class="foot-mark"><i class="t-mark">T</i> TIRARE MOBILITY TECHNOLOGIES</span><span>ANURAG MISHRA · FOUNDER</span></div>
-</section>
-<section class="slide" id="s02" data-title="A broken pedal can cost a day's income" data-section="The worker">
- <p class="slide-kicker">THE PROBLEM · THE PERSON BEHIND THE VEHICLE</p>
- <h2 class="slide-title">A broken pedal can cost a day's income.</h2>
- <div class="field-grid story-grid">
-  <div class="field-copy">
-   <p class="body-copy">We saw a cargo-tricycle worker keep hauling goods even with a broken pedal.</p>
-   <p class="body-copy">For most of us, a broken pedal means stop and repair it. For someone who earns with that vehicle, stopping can mean losing a day's income.</p>
-   <div class="story-quote">These tricycles are not just old machines. <b>They are how people earn a living.</b></div>
-   <div class="field-brief">OUR QUESTION · Can we make the vehicle easier to work with without asking its owner to replace it?</div>
-  </div>
-  <div class="media-frame cover story-video" data-media-slot="worker" data-autoplay="true">
-   <div class="slot-empty"><span class="slot-topline">REAL WORKER FOOTAGE</span><strong class="slot-title">The work is already happening.</strong><span class="slot-desc">Use the original worker footage. Keep its audio muted while presenting.</span><span class="slot-action">Loading worker video ↗</span></div>
-   <div class="media-caption">FIELD FOOTAGE · CARGO-TRICYCLE WORK</div>
-  </div>
- </div>
- <div class="slide-footer"><span>THE VEHICLE ALREADY EXISTS</span><span>03 / 15</span></div>
-</section>
-<section class="slide" id="s03" data-title="A motor kit is not a complete solution" data-section="Why not just add a motor">
- <p class="slide-kicker">THE OBVIOUS FIRST IDEA</p>
- <h2 class="slide-title">A motor kit is not a complete solution.</h2>
- <p class="slide-subtitle">Three market references. Three different things.</p>
- <div class="grid-3 market-reference-grid" style="flex:1;min-height:0">
-  <article class="price-card">
-   <span class="micro">COMPLETE ELECTRIC VEHICLE</span>
-   <figure class="reference-figure">
-    <a class="reference-image" href="https://lntsufin.com/product/badshah-berl04-electric-rickshaw-loader/17436-3650" target="_blank" rel="noopener noreferrer" aria-label="Open complete electric cargo vehicle market reference">
-     <img src="https://lntsufin.com/storage/mediafiles/catalog/live/17436-3650/original/17436-3650_image_0.jpg" alt="Badshah electric cargo vehicle market reference" loading="eager" onerror="this.src='assets/media/new-cargo-ev.jpg';this.onerror=null">
-     <span class="image-fallback">COMPLETE ELECTRIC<br>CARGO VEHICLE</span>
-    </a>
-    <figcaption><span>MARKET REFERENCE</span><a href="https://lntsufin.com/product/badshah-berl04-electric-rickshaw-loader/17436-3650" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></figcaption>
-   </figure>
-   <div class="price">₹2.13 lakh</div>
-   <strong>A complete vehicle</strong>
-   <p>Replacing the tricycle can mean a large upfront cost.</p>
-  </article>
-  <article class="price-card">
-   <span class="micro">MOTOR CONVERSION KIT</span>
-   <figure class="reference-figure">
-    <a class="reference-image" href="https://www.desertcart.in/products/382658497-48v-800w-electric-brushless-dc-motor-kit-brushless-motor-controller" target="_blank" rel="noopener noreferrer" aria-label="Open 48 volt 800 watt conversion kit reference">
-     <img src="https://m.media-amazon.com/images/I/61OJOUXHamL._AC_SL3840_.jpg" alt="48 volt 800 watt motor conversion kit" loading="eager" onerror="this.closest('.reference-image').classList.add('image-failed');this.remove()">
-     <span class="image-fallback">48 V / 800 W<br>MOTOR KIT</span>
-    </a>
-    <figcaption><span>ILLUSTRATIVE KIT IMAGE</span><a href="https://www.desertcart.in/products/382658497-48v-800w-electric-brushless-dc-motor-kit-brushless-motor-controller" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></figcaption>
-   </figure>
-   <div class="price">₹5,800</div>
-   <strong>A motor kit</strong>
-   <p>A kit is only one part of a complete conversion.</p>
-  </article>
-  <article class="price-card">
-   <span class="micro">BATTERY REFERENCE</span>
-   <figure class="reference-figure">
-    <a class="reference-image" href="https://www.lemaxenergy.com/product-category/motive-power-battery/" target="_blank" rel="noopener noreferrer" aria-label="Open illustrative 48 volt lithium iron phosphate battery reference">
-     <img src="https://img.yfisher.com/m5140/1706511824f13fd1.jpg" alt="48 volt LiFePO4 motive battery pack, illustrative reference" loading="eager" onerror="this.closest('.reference-image').classList.add('image-failed');this.remove()">
-     <span class="image-fallback">LITHIUM BATTERY<br>REFERENCE</span>
-    </a>
-    <figcaption><span>ILLUSTRATIVE 48V LFP PACK</span><a href="https://www.lemaxenergy.com/product-category/motive-power-battery/" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></figcaption>
-   </figure>
-   <div class="price">₹35,500</div>
-   <strong>3.07 kWh reference</strong>
-   <p>One listed battery example: 20 kg. Not the exact pictured pack.</p>
-  </article>
- </div>
- <div class="proposal-band"><b>THE GAP</b><span>We still need a battery, a way to drive the wheel, and a way for the motor to know when the rider is pedalling and how hard.</span></div>
- <p class="small-copy">Market listings are indicative references, not like-for-like quotations. Images are illustrative and do not necessarily show the exact priced product.</p>
- <div class="slide-footer"><span>MARKET REFERENCES · NOT A COMPLETE SYSTEM COMPARISON</span><span>04 / 15</span></div>
-</section>
-<section class="slide" id="s05" data-title="The motor pushes back on the frame" data-section="The mounting problem">
- <p class="slide-kicker">THE MECHANICAL PROBLEM</p>
- <h2 class="slide-title">The motor pushes back on the frame.</h2>
- <div class="reaction-grid">
-  <div class="reaction-copy">
-   <p class="body-copy">The motor turns the axle.</p>
-   <p class="body-copy">The axle pushes back on the motor with the same turning force in the opposite direction.</p>
-   <p class="body-copy">That push travels through the motor mount and into the frame.</p>
-   <div class="reaction-statement">We have to design for the tricycle that is already there.</div>
-   <div class="force-equation"><span>MOTOR TURNS AXLE</span><b>↔</b><span>AXLE PUSHES BACK</span></div>
-   <p class="small-copy">Frames differ in material, condition and past repairs. The mount and frame still need engineering review and testing.</p>
-  </div>
-  <div class="media-frame dark-frame" data-media-slot="reactionTorque" data-autoplay="true">
-   <div class="slot-empty"><span class="slot-topline">REACTION-TORQUE ANIMATION</span><strong class="slot-title">Follow the force.</strong><span class="slot-desc">Watch the axle, motor housing, mount and frame.</span><span class="slot-action">Loading reaction-torque clip ↗</span></div>
-  </div>
- </div>
- <div class="slide-footer"><span>STRUCTURAL LOAD PATH · TESTING REQUIRED</span><span>05 / 15</span></div>
-</section>
-<section class="slide" id="s04" data-title="Our first build reached ₹63,300" data-section="The first design">
- <p class="slide-kicker">THE FIRST DESIGN · A LESSON</p>
- <h2 class="slide-title">Our first build reached ₹63,300.</h2>
- <div class="build-grid">
-  <div class="build-amount">
-   <div><span class="micro">REPLACEMENT-VEHICLE BUILD SCENARIO</span><div class="build-total">₹63,300</div><p class="body-copy">We had priced a replacement tricycle, a motor kit, a large battery and the parts to fit them.</p></div>
-   <div class="build-lines">
-    <div class="build-line"><span>Replacement tricycle</span><strong>₹16,000</strong></div>
-    <div class="build-line"><span>48 V / 800 W motor kit</span><strong>₹5,800</strong></div>
-    <div class="build-line"><span>Battery reference</span><strong>₹35,500</strong></div>
-    <div class="build-line"><span>Mounting and hardware</span><strong>₹6,000</strong></div>
-   </div>
-   <div class="design-turning-point">We were replacing too much of the vehicle we wanted to preserve.</div>
-  </div>
-  <div class="build-visuals">
-   <div class="build-visual-row">
-    <div class="media-frame" data-media-slot="cad2"><div class="slot-empty"><span class="slot-topline">EARLY DESIGN</span><strong class="slot-title">First powertrain layout</strong><span class="slot-desc">Load the first-attempt CAD model.</span><span class="slot-action">CAD 02 ↗</span></div></div>
-    <div class="media-frame" data-media-slot="metalTrikeCad"><div class="slot-empty"><span class="slot-topline">REPLACEMENT FRAME</span><strong class="slot-title">Steel tricycle model</strong><span class="slot-desc">The replacement-vehicle approach.</span><span class="slot-action">Load steel-trike CAD ↗</span></div></div>
-   </div>
-   <div class="media-frame dark-frame" data-media-slot="batteryBuild" data-autoplay="true"><div class="slot-empty"><span class="slot-topline">FIRST BUILD SEQUENCE</span><strong class="slot-title">Battery and hardware being added</strong><span class="slot-desc">The original battery-fit animation.</span><span class="slot-action">Loading build animation ↗</span></div></div>
-  </div>
- </div>
- <div class="slide-footer"><span>EARLY DESIGN · WORKING COST SCENARIO</span><span>06 / 15</span></div>
-</section>
-<section class="slide" id="s06" data-title="The tricycle already has a one-way mechanism" data-section="Understand the existing drivetrain">
- <p class="slide-kicker">START WITH HOW THE TRICYCLE ALREADY WORKS</p>
- <h2 class="slide-title">The tricycle already has a one-way mechanism.</h2>
- <div class="compare-cols">
-  <article class="compare-panel">
-   <span class="panel-label">WHEN YOU PEDAL</span>
-   <h3>The pedals drive the wheel.</h3>
-   <div class="compare-equation">Pedals <span class="accent-text">→</span> wheel</div>
-   <p>The chain turns the sprocket and drives the rear axle.</p>
-  </article>
-  <article class="compare-panel active">
-   <span class="panel-label">WHEN THE WHEEL MOVES FASTER</span>
-   <h3>The wheel can keep turning.</h3>
-   <div class="compare-equation">Wheel <span>→</span> keeps rolling</div>
-   <p>Like a bicycle freewheel, it does not have to force the pedals to turn.</p>
-  </article>
- </div>
- <div class="existing-drive-demo">
-  <div class="media-frame dark-frame" data-media-slot="freewheel" data-autoplay="true"><div class="slot-empty"><span class="slot-topline">EXISTING DRIVETRAIN ANIMATION</span><strong class="slot-title">See the one-way movement.</strong><span class="slot-desc">The tricycle's existing ratchet/freewheel behaviour.</span><span class="slot-action">Loading drivetrain clip ↗</span></div></div>
-  <div class="existing-drive-note"><strong>We needed to keep this behaviour.</strong><span>The motor should be able to turn the axle without dragging the pedals around.</span></div>
- </div>
- <div class="slide-footer"><span>EXISTING RATCHET / FREEWHEEL BEHAVIOUR</span><span>07 / 15</span></div>
-</section>
-<section class="slide" id="s07" data-title="We went back to the original tricycle" data-section="The design change">
- <p class="slide-kicker">FOUR DESIGN STAGES · FROM THE VEHICLE TO THE INTERFACE</p>
- <h2 class="slide-title">We went back to the original tricycle.</h2>
- <div class="drivetrain-grid">
-  <div class="drivetrain-copy">
-   <p class="body-copy">We studied the actual axle, chain line and frame.</p>
-   <p class="body-copy">Instead of changing the whole vehicle, we focused on one part: the sprocket that sends power from the chain to the rear axle.</p>
-   <div class="drivetrain-path"><span>Pedals</span><b>→</b><span>Chain</span><b>→</b><span>MRII</span><b>→</b><span>Axle</span></div>
-   <div class="design-turning-point">Change the interface. Keep the vehicle.</div>
-  </div>
-  <div class="drivetrain-visuals">
-   <div style="display:flex;flex-direction:column;gap:.55cqw;min-height:0">
-    <div class="cad-selector" role="group" aria-label="Four CAD design stages">
-     <button type="button" data-cad-select="cad1">01 TRICYCLE</button>
-     <button type="button" data-cad-select="cad2">02 FIRST</button>
-     <button type="button" data-cad-select="cad3">03 REVISION</button>
-     <button type="button" data-cad-select="cad4" class="active">04 CURRENT</button>
-    </div>
-    <div class="media-frame cad-hero-frame" data-media-slot="cad4" style="flex:1;min-height:0"><div class="slot-empty"><span class="slot-topline">CURRENT PLATFORM CAD</span><strong class="slot-title">The MRII interface in the drivetrain.</strong><span class="slot-desc">Select the four stages above to see how the design changed.</span><span class="slot-action">Drag to inspect when loaded ↗</span></div></div>
-   </div>
-   <div class="media-frame cover" data-media-slot="mountedMrii"><div class="slot-empty"><span class="slot-topline">PHYSICAL SUBSYSTEM</span><strong class="slot-title">MRII mounted on the tricycle.</strong><span class="slot-desc">The actual installed interface photograph.</span><span class="slot-action">Loading prototype photograph ↗</span></div><div class="media-caption">MRII / INSTALLED VIEW</div></div>
-  </div>
- </div>
- <div class="slide-footer"><span>CAD EVOLUTION · SELECT A STAGE</span><span>08 / 15</span></div>
-</section>
-<section class="slide" id="s08" data-title="MRII does three jobs at one point" data-section="The MRII reveal">
- <p class="slide-kicker">THE MECHANICAL RIDER INTENT INTERFACE</p>
- <h2 class="slide-title tight">MRII does three jobs at one point.</h2>
- <div class="mrii-grid mrii-video-grid">
-  <div class="mrii-video-column">
-   <div class="media-frame dark-frame mrii-installation-frame" data-media-slot="install" data-autoplay="true" aria-label="Video showing installation of the new MRII sprocket">
-    <div class="slot-empty"><span class="slot-topline">PHYSICAL INSTALLATION · MRII</span><strong class="slot-title">The new sprocket, fitted to the existing drivetrain.</strong><span class="slot-desc">Installation footage showing the MRII sprocket in its actual position on the tricycle.</span><span class="slot-action">Loading installation sequence ↗</span></div>
-    <div class="media-caption">MRII / NEW SPROCKET INSTALLATION</div>
-   </div>
-   <div class="media-note"><span>THE NEW SPROCKET AT THE AXLE</span><a href="https://youtu.be/4IOVUIjke8k" target="_blank" rel="noopener noreferrer">FULL MECHANISM EXPLAINER ↗</a></div>
-   <p class="small-copy">This is the physical installation. Play the adjacent one-way clip to see how powered rotation is intended to avoid forcing the pedals to turn.</p>
-  </div>
-  <div class="mrii-side">
-   <div class="media-frame dark-frame mrii-oneway-frame" data-media-slot="oneway" aria-label="Animation showing the MRII one-way mechanism">
-    <div class="slot-empty"><span class="slot-topline">ONE-WAY MECHANISM</span><strong class="slot-title">Rider input and powered drive remain separate.</strong><span class="slot-desc">The intended overrun behaviour of the MRII interface.</span><span class="slot-action">Loading one-way animation ↗</span></div>
-    <div class="media-caption">MRII / ONE-WAY MOTION</div>
-   </div>
-   <div class="media-frame mrii-detail-frame" data-media-slot="interfaceDetail"><div class="slot-empty"><span class="slot-topline">MRII CAD</span><strong class="slot-title">Inspect the mechanical parts.</strong><span class="slot-desc">Load the MRII interface model.</span><span class="slot-action">Loading CAD ↗</span></div></div>
-   <div class="job-list">
-    <div class="job-item"><b>01 · PASS POWER</b><div><strong>The rider's force passes through MRII.</strong><span>It continues towards the rear axle.</span></div></div>
-    <div class="job-item"><b>02 · MEASURE</b><div><strong>A flexible part twists slightly.</strong><span>A magnet and sensor measure that movement.</span></div></div>
-    <div class="job-item"><b>03 · ONE-WAY</b><div><strong>The motor can drive the axle.</strong><span>The pedals are not forced to turn with it.</span></div></div>
-   </div>
-  </div>
- </div>
- <div class="mrii-bottom-note">Physical MRII subsystem built and demonstrated on the bench. Full-vehicle integration and validation are still required.</div>
- <div class="slide-footer"><span>MRII · PASS POWER / MEASURE EFFORT / ONE-WAY DRIVE</span><span>09 / 15</span></div>
-</section>
-<section class="slide" id="s09" data-title="The rider pedals. The motor adds help" data-section="How assistance works">
- <p class="slide-kicker">HOW THE ASSISTANCE IS INTENDED TO WORK</p>
- <h2 class="slide-title">The rider pedals. The motor adds help.</h2>
- <div class="torque-equation">
-  <div class="torque-block"><div class="metric-value">10 N·m</div><div class="metric-label">RIDER EFFORT</div><div class="metric-caption">Estimated from MRII's measured movement</div></div>
-  <div class="operator">+</div>
-  <div class="torque-block"><div class="metric-value">10 N·m</div><div class="metric-label">MOTOR ASSIST REQUEST</div><div class="metric-caption">Intended 1:1 controller setting</div></div>
-  <div class="operator">=</div>
-  <div class="torque-block"><div class="metric-value accent">20 N·m</div><div class="metric-label">ILLUSTRATIVE TOTAL</div><div class="metric-caption">At the reference interface, before losses</div></div>
- </div>
- <div class="assist-explainer"><strong>The rider still contributes.</strong><span>MRII measures the rider's effort. The controller uses that signal to request motor assistance, within system limits.</span></div>
- <p class="torque-note">Illustrative 1:1 command only. This is not a measured axle or wheel-torque result. Gear ratios, drivetrain losses and operating limits matter.</p>
- <div class="slide-footer"><span>ILLUSTRATIVE CONTROL TARGET · NOT A MEASURED OUTPUT</span><span>10 / 15</span></div>
-</section>
-<section class="slide" id="s10" data-title="Assistance changes the battery question" data-section="Proposed system targets">
- <p class="slide-kicker">PROPOSED PILOT TARGETS · NOT MEASURED SAVINGS</p>
- <h2 class="slide-title">Assistance changes the battery question.</h2>
- <div class="power-grid">
-  <article class="power-panel">
-   <span class="power-title">EARLIER FULL-PROPULSION REFERENCE</span>
-   <div class="power-spec">800 W motor<br>≈3.07 kWh battery</div>
-   <p class="small-copy">One listed battery example: ₹35,500 and 20 kg.</p>
-   <div class="power-stats"><div><span>MOTOR RATING</span><strong>800 W</strong></div><div><span>BATTERY</span><strong>3.07 kWh</strong></div></div>
-  </article>
-  <article class="power-panel target">
-   <span class="power-title">PROPOSED RIDER-ASSIST PILOT</span>
-   <div class="power-spec">500 W motor<br>1.44 kWh battery</div>
-   <p class="small-copy">Pilot sizing target. Supplier reference for a battery pack is not a confirmed retail quote.</p>
-   <div class="power-stats"><div><span>MOTOR TARGET</span><strong>500 W</strong></div><div><span>BATTERY TARGET</span><strong>1.44 kWh</strong></div></div>
-  </article>
- </div>
- <div class="power-bottom">
-  <div class="media-frame dark-frame" data-media-slot="cartReturn"><div class="slot-empty"><span class="slot-topline">DESIGN DIRECTION</span><strong class="slot-title">Keep the original tricycle.</strong><span class="slot-desc">Optional animation showing the return to the original wooden cart and a smaller proposed battery.</span><span class="slot-action">Load transition animation ↗</span></div></div>
-  <div class="power-reductions"><div><strong>500 W</strong><span>Proposed motor target</span></div><div><strong>1.44 kWh</strong><span>Proposed battery target</span></div></div>
- </div>
- <p class="small-copy">The two columns describe different operating concepts. The proposed targets do not yet prove real-world energy, weight or cost savings.</p>
- <div class="slide-footer"><span>POWERTRAIN · WORKING DESIGN TARGETS</span><span>11 / 15</span></div>
-</section>
-<section class="slide" id="s12" data-title="Make the upgrade easier to reach" data-section="Proposed pricing">
- <p class="slide-kicker">PROPOSED CUSTOMER PRICING · NOT YET DEPLOYED</p>
- <h2 class="slide-title">Make the upgrade easier to reach.</h2>
- <div class="pricing-grid">
-  <div class="pricing-main">
-   <div><div class="metric-label">RETROFIT PACKAGE · BATTERY EXCLUDED</div><div class="big-number">₹14,250</div><p class="small-copy">Proposed starting price, before applicable taxes.</p></div>
-   <div class="pricing-lines">
-    <div class="pricing-line"><span>MRII interface package</span><strong>₹7,250</strong></div>
-    <div class="pricing-line"><span>500 W motor / controller / drive</span><strong>₹6,000</strong></div>
-    <div class="pricing-line"><span>Installation and commissioning</span><strong>₹1,000</strong></div>
-   </div>
-  </div>
-  <div class="pricing-options">
-   <article class="pricing-option"><h3>Buy the battery</h3><strong>₹25,750</strong><p>Proposed full installed price including a battery, before applicable taxes.</p></article>
-   <article class="pricing-option"><h3>Access the battery</h3><strong>₹350 / week</strong><p>Proposed battery access, charging, swapping and routine service through local workshops.</p></article>
-  </div>
- </div>
- <div class="proposal-band"><b>THE IDEA</b><span>A worker may not need to buy the entire battery upfront. Local workshops could install and support the system close to where the tricycle already works.</span></div>
- <div class="slide-footer"><span>PROPOSED PRICES · VALIDATION AND CUSTOMER TESTING AHEAD</span><span>12 / 15</span></div>
-</section>
-<section class="slide" id="s18" data-title="The mechanism is built. The vehicle is next" data-section="Progress and validation">
- <p class="slide-kicker">PROGRESS · WHAT EXISTS / WHAT COMES NEXT</p>
- <h2 class="slide-title">The mechanism is built. The vehicle is next.</h2>
- <div class="progress-grid">
-  <div style="display:flex;flex-direction:column;gap:1cqw;min-height:0">
-   <div class="progress-metrics">
-    <div class="progress-metric"><strong>2 years</strong><span>of design work</span></div>
-    <div class="progress-metric"><strong>Built</strong><span>physical MRII subsystem</span></div>
-    <div class="progress-metric"><strong>Next</strong><span>complete-vehicle testing</span></div>
-   </div>
-   <div class="guidance-card"><h3>Technical guidance</h3><p>Professor Andy Ruina has provided guidance on the drivetrain design. We are grateful for that support, and we know the next step is careful testing.</p></div>
-   <div class="validation-checks"><b>WHAT WE NEED TO TEST</b><span>Torque transfer · sensing accuracy · one-way operation · reliability · safe manual pedalling · performance under load</span></div>
-  </div>
-  <div class="media-frame cover" data-media-slot="mountedMrii"><div class="slot-empty"><span class="slot-topline">PHYSICAL MRII SUBSYSTEM</span><strong class="slot-title">Built and demonstrated on the bench.</strong><span class="slot-desc">The next proof is on the complete tricycle.</span><span class="slot-action">Loading installed prototype photograph ↗</span></div></div>
- </div>
- <div class="slide-footer"><span>PROTOTYPE STATUS · COMPLETE VEHICLE VALIDATION REMAINS</span><span>13 / 15</span></div>
-</section>
-<section class="slide" id="s17" data-title="₹15 lakh to test the first 25 vehicles" data-section="The pilot ask">
- <p class="slide-kicker">THE PILOT ASK · THE NEXT PROOF</p>
- <h2 class="slide-title">₹15 lakh to test the first 25 vehicles.</h2>
- <div class="funding-grid">
-  <div class="funding-ask"><div><span class="metric-label" style="color:#d4d0c8">PILOT FUNDING REQUEST</span><div class="big-number">₹15 lakh</div><p>To complete engineering, build 25 MRII modules and monitor the first 25 vehicles.</p></div><p>We want to test the mechanism, the complete vehicle and the working model before claiming it is ready to scale.</p></div>
-  <div class="funding-detail pilot-deliverables">
-   <h3>What the pilot will deliver</h3>
-   <div class="pilot-deliverable"><b>01</b><div><strong>Complete the engineering</strong><span>Bench fixtures, sensing calibration, mounting and safety checks.</span></div></div>
-   <div class="pilot-deliverable"><b>02</b><div><strong>Build and install 25 modules</strong><span>Work with compatible cargo tricycles and three local workshops.</span></div></div>
-   <div class="pilot-deliverable"><b>03</b><div><strong>Measure what changes</strong><span>Reliability, energy use, vehicle uptime, operator effort and willingness to pay.</span></div></div>
-   <p class="small-copy">A controlled pilot, subject to engineering and safety gates. We will measure reliability, energy use, vehicle uptime and operator effort.</p>
-  </div>
- </div>
- <div class="slide-footer"><span>₹15 LAKH · 25 VEHICLES · 3 WORKSHOPS</span><span>14 / 15</span></div>
-</section>
-<section class="slide" id="s19" data-title="The vehicle is already earning" data-section="The close">
- <p class="slide-kicker">TIRARE · THE REASON WE STARTED</p>
- <div class="close-grid">
-  <div>
-   <h2 class="close-title">The vehicle is<br>already earning.</h2>
-   <p class="close-lead">Let's make it work better for the person who depends on it.</p>
-   <div class="close-ask">Keep the vehicle.<br>Change the interface.</div>
-   <p class="body-copy" style="margin-top:1.1cqw">I'm Anurag Mishra. This is Tirare.</p>
-  </div>
-  <div class="media-frame cover" data-media-slot="manualWorker"><div class="slot-empty"><span class="slot-topline">THE PERSON BEHIND THE PROBLEM</span><strong class="slot-title">The work is already happening.</strong><span class="slot-desc">Close on the real worker or cargo-tricycle image.</span><span class="slot-action">Loading field photograph ↗</span></div><div class="media-caption">KEEP THE VEHICLE · CHANGE THE INTERFACE</div></div>
- </div>
- <div class="slide-footer"><span class="foot-mark"><i class="t-mark">T</i> TIRARE MOBILITY TECHNOLOGIES</span><span>THANK YOU</span></div>
-</section>
-</main>
-<audio id="pitchMusic" preload="metadata" loop>
- <source src="assets/media/La%20petite%20fille%20de%20la%20mer%20%28Remastered%29%28MP3_160K%29.mp3" type="audio/mpeg">
-</audio>
-<nav id="chrome" aria-label="Presentation controls">
- <button type="button" id="prevBtn" aria-label="Previous slide">← <span class="wide-only">BACK</span></button>
- <span class="count" id="slideCount">01 / 15</span>
- <button type="button" id="nextBtn" class="primary" aria-label="Next slide"><span class="wide-only">NEXT</span> →</button>
- <span class="divider"></span>
- <button type="button" id="overviewBtn" aria-label="Slide overview">GRID</button>
- <button type="button" id="mediaBtn" aria-label="Open media library">MEDIA</button>
- <button type="button" id="musicBtn" aria-label="Play or pause the pitch soundtrack" aria-pressed="false">MUSIC</button>
- <button type="button" id="timerBtn" aria-label="Start or pause seven minute pitch timer">7:00</button>
- <button type="button" id="fullscreenBtn" aria-label="Toggle fullscreen">FULL</button>
-</nav>
+  </head>
+  <body>
+    <header id="top">
+      <nav>
+        <a href="#story">Story</a><a href="#problem">Problem</a><a href="#mrii">MRII</a
+        ><a href="#evolution">CAD</a><a href="#journey">Journey</a><a href="#pilot">Pilot</a
+        ><a href="#questions">Q&amp;A</a><a href="#beyond">Beyond Tirare</a>
+      </nav>
+      <p class="chapter">Tirare Mobility Technologies · Anurag Mishra, founder</p>
+      <h1>
+        Why should someone have to buy an entirely new vehicle just to make their existing work a little
+        easier?
+      </h1>
+      <p>
+        Tirare is developing electric assistance for the cargo tricycles people already depend on. Keep the
+        frame, the wheels and the familiar mechanics. Add only what is needed.
+      </p>
+      <div class="media-grid">
+        <figure>
+          <img
+            src="assets/media/man-pushing-freight-tricycle-with-heavy-load-india-11285038996%20%281%29.webp"
+            alt="A cargo tricycle worker with a heavy load"
+            loading="lazy"
+          />
+          <figcaption>A cargo tricycle worker with a heavy load</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata" autoplay>
+            <source src="assets/media/worker.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Field footage: cargo-tricycle work</figcaption>
+        </figure>
+      </div>
+      <div class="stats">
+        <div><b>2 Oct 2026</b>provisional patent application filed</div>
+        <div><b>₹1 lakh</b>IIIT Delhi prototype-stage support</div>
+        <div><b>₹50,000</b>Bharat Innovation Challenge award</div>
+        <div><b>Built</b>physical MRII subsystem</div>
+      </div>
+    </header>
+    <div class="tape" aria-hidden="true"><div><span>Keep the frame.</span><span>Keep the wheels.</span><span>Keep the mechanics they already know.</span><span>Add only what is needed.</span><span>Keep the frame.</span><span>Keep the wheels.</span><span>Keep the mechanics they already know.</span><span>Add only what is needed.</span></div></div>
+    <section id="story" class="">
+      <p class="chapter">01 · Why we started</p>
+      <h2>A broken pedal should be a small problem. Until your income depends on the vehicle.</h2>
+      <p>
+        A cargo-tricycle worker was trying to do his job with a broken pedal. Most of us can get something at
+        work repaired or replaced. But what happens when your entire workplace is the vehicle you depend on
+        every day? For many of these workers, buying a new one means spending money they simply cannot spare.
+      </p>
+      <p>
+        Most of us spend eight hours a day at a desk, with a computer and a chair, and we can stand up,
+        stretch and go home. Now imagine that instead of a desk you had a hamster wheel that you had to keep
+        moving with your own body. For hours. Every day. One load, then another. One trip, then another. And
+        you cannot stop, because this is how you earn your living. Tomorrow, you do it all again.
+      </p>
+      <p>
+        <strong
+          >Why should someone have to buy an entirely new vehicle just to make their existing work a little
+          easier?</strong
+        >
+        That question led to Tirare. I wanted to see whether engineering could make that day a little easier.
+      </p>
+      <div class="media-grid">
+        <figure>
+          <img
+            src="assets/media/manual-cargo-worker.webp"
+            alt="A manually powered cargo tricycle at work"
+            loading="lazy"
+          />
+          <figcaption>A manually powered cargo tricycle at work</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/media/new-cargo-ev.jpg"
+            alt="For comparison: a complete electric cargo vehicle"
+            loading="lazy"
+          />
+          <figcaption>For comparison: a complete electric cargo vehicle</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<div id="overview" role="dialog" aria-modal="true" aria-label="Slide overview">
- <div class="panel">
-  <div class="panel-head"><div><p>DECK NAVIGATION</p><h2>Jump to a slide.</h2></div><button class="panel-close" data-close="overview">CLOSE ×</button></div>
-  <div class="overview-grid" id="overviewGrid"></div>
- </div>
-</div>
+    <section id="idea" class="">
+      <p class="chapter">02 · What Tirare is</p>
+      <h2>Keep the vehicle. Add only what is needed.</h2>
+      <p>
+        Tirare is developing an electric-assist system for existing cargo tricycles. Instead of asking workers
+        to replace their vehicles, we add electric assistance to the ones they already use, keeping as much of
+        the original as possible: the frame, the wheels and the mechanical systems they already know how to
+        repair.
+      </p>
+      <div class="media-grid">
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/existing-drivetrain.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The existing pedal drivetrain</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/new%20animation%20v1.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Back to the original tricycle, with a smaller battery</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<div id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaTitle">
- <div class="panel media-panel">
-  <div class="panel-head"><div><p>LOCAL MEDIA LIBRARY</p><h2 id="mediaTitle">Use the real work.</h2><div style="font:400 11px/1.45 var(--sans);color:var(--muted);margin-top:7px;max-width:650px">Select files to override the site's referenced media in this browser. To make assets available to every visitor, keep the existing <code>assets/</code> folders beside this index file in the website repository.</div></div><button class="panel-close" data-close="media">CLOSE ×</button></div>
-  <div class="asset-list" id="assetList"></div>
-  <div class="panel-foot"><p>CAD models accept .glb. Video slots accept common browser video formats. Local selections are saved in this browser only; they are not uploaded to the website.</p><button type="button" id="clearMedia">CLEAR SAVED MEDIA</button></div>
- </div>
-</div>
-<div id="toast" role="status" aria-live="polite"></div>
+    <section id="problem" class="">
+      <p class="chapter">03 · The problem</p>
+      <h2>A motor kit is not a complete solution.</h2>
+      <p>
+        Three market references, three different things. Listings are indicative snapshots, not like-for-like
+        quotations.
+      </p>
+      <dl class="rows">
+        <div>
+          <dt>₹2,13,292</dt>
+          <dd>
+            One listed electric cargo three-wheeler. A complete vehicle, with a large upfront cost.
+            <a href="https://www.bajajauto.com/three-wheelers/riki">Source</a>
+          </dd>
+        </div>
+        <div>
+          <dt>₹5,800</dt>
+          <dd>
+            A listed 48 V / 800 W pedal-rickshaw conversion kit. One part of a conversion.
+            <a href="https://www.sagarelectrotech.com/product-page/pedal-rickshaw-conversion-kit">Source</a>
+          </dd>
+        </div>
+        <div>
+          <dt>₹35,500</dt>
+          <dd>
+            One listed 3.07 kWh battery example, about 20 kg. A kit still needs a battery.
+            <a href="https://www.lemaxenergy.com/product-category/motive-power-battery/">Source</a>
+          </dd>
+        </div>
+      </dl>
+      <h3>Our first build reached ₹63,300</h3>
+      <p>
+        A replacement tricycle (₹16,000), a motor kit (₹5,800), a large battery (₹35,500) and mounting and
+        hardware (₹6,000). We were replacing too much of the vehicle we wanted to preserve.
+      </p>
+      <div class="media-grid">
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/battery-being-added.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The first build: a large battery being added</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/metal-trike.glb"
+            alt="The replacement steel-frame tricycle model"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>The replacement steel-frame tricycle model</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/first-attempt.glb"
+            alt="First attempt: replace the vehicle, add power"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>First attempt: replace the vehicle, add power</figcaption>
+        </figure>
+      </div>
+      <h3>The motor pushes back on the frame</h3>
+      <p>
+        The motor turns the axle, and the axle pushes back on the motor with the same turning force in the
+        opposite direction. That load travels through the mount into the frame. Frames differ in material,
+        condition and past repairs, so the mount needs engineering review and testing.
+      </p>
+      <div class="media-grid">
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/tirare_motor_axle_motion_v3.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Motor, axle, housing and frame: follow the force</figcaption>
+        </figure>
+      </div>
+      <h3>When a motor helps, how do we know what the rider is doing?</h3>
+      <p>
+        The tricycle’s sprocket already has a ratcheting mechanism, so we did not need to invent another. But
+        the motor also applies force, and that must not be mistaken for the rider’s effort. We needed a way to
+        measure the rider’s own input.
+      </p>
+    </section>
 
-<script>
-const slides=[...document.querySelectorAll('.slide')];
-let current=0;
-const $=id=>document.getElementById(id);
-const overview=$('overview'),mediaModal=$('mediaModal'),toast=$('toast');
-function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),2100)}
-const pitchMusic=$('pitchMusic'),musicBtn=$('musicBtn');
-pitchMusic.volume=0.28; // Keep the soundtrack underneath the live speaker.
-let musicAutoStartAttempted=false;
-function syncMusicButton(){
- const playing=!pitchMusic.paused;
- musicBtn.textContent=playing?'MUSIC ON':'MUSIC';
- musicBtn.setAttribute('aria-pressed',String(playing));
- musicBtn.classList.toggle('music-active',playing);
-}
-async function startPitchMusic(){
- if(current===0)return false; // The image-only opening slide must remain silent.
- try{await pitchMusic.play();syncMusicButton();return true;}
- catch(e){syncMusicButton();showToast('Press MUSIC to start the soundtrack');return false;}
-}
-musicBtn.addEventListener('click',()=>{
- if(current===0){showToast('The soundtrack starts on slide 2');return;}
- musicAutoStartAttempted=true;
- if(pitchMusic.paused)startPitchMusic();
- else{pitchMusic.pause();syncMusicButton();}
-});
-pitchMusic.addEventListener('play',syncMusicButton);
-pitchMusic.addEventListener('pause',syncMusicButton);
-pitchMusic.addEventListener('error',()=>showToast('The soundtrack file could not be loaded'));
-function setSlide(index,updateHash=true){
- const next=Math.max(0,Math.min(slides.length-1,index));
- pauseAllVideos();
- slides[current]?.classList.remove('active');slides[current]?.setAttribute('aria-hidden','true');
- current=next;slides[current].classList.add('active');slides[current].setAttribute('aria-hidden','false');
- document.body.classList.toggle('splash-mode',current===0);
- if(current===0){
-  pitchMusic.pause();
-  try{pitchMusic.currentTime=0;}catch(e){}
-  musicAutoStartAttempted=false;
-  syncMusicButton();
- }else if(current===1&&!musicAutoStartAttempted){
-  // This runs on the user action that advances from the silent opener.
-  musicAutoStartAttempted=true;
-  startPitchMusic();
- }
- $('slideCount').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
- $('prevBtn').disabled=current===0;$('nextBtn').disabled=current===slides.length-1;
- $('progressFill').style.width=((current+1)/slides.length*100)+'%';
- document.querySelectorAll('.overview-item').forEach((b,i)=>b.classList.toggle('active',i===current));
- if(updateHash){try{history.replaceState(null,'','#slide-'+(current+1))}catch(e){}}
- playCurrentVideos();
-}
-function nextSlide(){setSlide(current+1)}function prevSlide(){setSlide(current-1)}
-$('prevBtn').addEventListener('click',prevSlide);$('nextBtn').addEventListener('click',nextSlide);
-function openPanel(panel){panel.classList.add('open');}
-function closePanel(panel){panel.classList.remove('open');}
-$('overviewBtn').addEventListener('click',()=>openPanel(overview));$('mediaBtn').addEventListener('click',()=>openPanel(mediaModal));
-document.querySelectorAll('[data-close="overview"]').forEach(b=>b.addEventListener('click',()=>closePanel(overview)));
-document.querySelectorAll('[data-close="media"]').forEach(b=>b.addEventListener('click',()=>closePanel(mediaModal)));
-[overview,mediaModal].forEach(panel=>panel.addEventListener('click',e=>{if(e.target===panel)closePanel(panel)}));
+    <section id="mrii" class="">
+      <p class="chapter">04 · MRII</p>
+      <h2>The Mechanical Rider-Intent Interface</h2>
+      <p>
+        Two parts are connected by flexible elements that twist slightly when the rider pushes the pedals. A
+        magnetic angle sensor (AS5047P) measures the small difference between the two sides. Once calibrated,
+        that movement estimates the rider’s torque. A one-way mechanism placed after the sensing part is
+        designed to let the rider’s force pass toward the drivetrain while preventing reverse motor force from
+        materially affecting the sensing mechanism. In short: the system should know what the rider is doing,
+        even when the motor is helping.
+      </p>
+      <dl class="rows">
+        <div>
+          <dt>Torque path</dt>
+          <dd>
+            Pedals → chain → MRII (compliant coupling, sensor, one-way element) → rear axle. The motor adds
+            torque downstream of MRII.
+          </dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>
+            The physical subsystem has been built and demonstrated. The complete vehicle is still in
+            development; integration, reliability and safety under working conditions are still to be
+            validated.
+          </dd>
+        </div>
+      </dl>
+      <h3>The one-way principle</h3>
+      <p>
+        In a common bicycle freewheel, spring-loaded pawls engage ratchet teeth while the rider pedals. When
+        the wheel outruns the sprocket, the pawls overrun and the pedals can stay still. This is an
+        established mechanism, not the invention. MRII’s job is different: measuring rider effort while that
+        one-way action keeps the motor’s force away from the measurement.
+      </p>
+      <div class="media-grid">
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/freewheel-mechanism.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            Ratchet-and-pawl principle: engage when pedalling, overrun when the wheel is faster. Video credit:
+            BYU Compliant Mechanisms Research (BYU CMR).
+          </figcaption>
+        </figure>
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/existing-drivetrain.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The tricycle’s existing drivetrain: pedals, chain, sprocket, axle</figcaption>
+        </figure>
+      </div>
+      <div class="yt">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/TURjNSFJ2PE?rel=0"
+          title="MRII technical walkthrough"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="media-grid">
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/working%20prototype.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The physical MRII prototype running on the bench</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/tirare/mrii-bench-prototype.jpg" alt="The MRII bench prototype" loading="lazy" />
+          <figcaption>The MRII bench prototype</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/media/Untitled%20-%20October%2027%2C%202026%20at%2012.58.24.png"
+            alt="MRII mounted on the tricycle"
+            loading="lazy"
+          />
+          <figcaption>MRII mounted on the tricycle</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/mrii-installation.mov" type="video/mp4" />
+          </video>
+          <figcaption>Installing the new MRII sprocket</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/mrii-oneway.mov" type="video/mp4" />
+          </video>
+          <figcaption>The one-way motion: the rider drives, the powered side overruns</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/mrii-interface-detail.glb"
+            alt="MRII interface: coupling, sensor and one-way element"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>MRII interface: coupling, sensor and one-way element</figcaption>
+        </figure>
+      </div>
+    </section>
 
-// Build slide overview from the authored deck.
-const overviewGrid=$('overviewGrid');
-slides.forEach((slide,i)=>{
- const btn=document.createElement('button');btn.type='button';btn.className='overview-item';
- const thumb=document.createElement('div');thumb.className='overview-thumb';thumb.textContent=String(i+1).padStart(2,'0');
- const meta=document.createElement('div');meta.className='overview-meta';meta.textContent=(slide.dataset.section||'Slide').toUpperCase();
- const title=document.createElement('strong');title.textContent=slide.dataset.title||('Slide '+(i+1));meta.appendChild(title);
- btn.append(thumb,meta);btn.addEventListener('click',()=>{setSlide(i);closePanel(overview)});overviewGrid.appendChild(btn);
-});
+    <section id="evolution" class="">
+      <p class="chapter">05 · Design evolution</p>
+      <h2>Four designs, each forced by the last.</h2>
+      <p>
+        Drag any model to rotate it. CAD communicates design intent; it does not prove safety, reliability or
+        manufacturing readiness.
+      </p>
+      <div class="media-grid">
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/reality.glb"
+            alt="01 · Reality: the vehicle that exists"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>01 · Reality: the vehicle that exists</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/first-attempt.glb"
+            alt="02 · First attempt: replace the vehicle, add power"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>02 · First attempt: replace the vehicle, add power</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/constraint-collision.glb"
+            alt="03 · Where the design met a constraint"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>03 · Where the design met a constraint</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/current-platform.glb"
+            alt="04 · The current platform"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>04 · The current platform</figcaption>
+        </figure>
+        <figure class="cad">
+          <model-viewer
+            src="assets/cad/wooden-trike.glb"
+            alt="The reference wooden cargo tricycle"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+            loading="lazy"
+          ></model-viewer>
+          <figcaption>The reference wooden cargo tricycle</figcaption>
+        </figure>
+      </div>
+    </section>
 
-// Media registry copied from the existing Tirare pitch site; relative paths remain valid beside this index.
-const assetDefs=[
- {id:'openingSplash',title:'Opening image — Gemini artwork',desc:'Full-screen image-only first slide.',accept:'image/*',src:'assets/media/Gemini_Generated_Image_eue6l8eue6l8eue6.png',staticType:'image/png'},
- {id:'coverBrokenPedal',title:'Opening photo — broken-pedal worker',desc:'Real cargo-tricycle photograph for the opening slide.',accept:'image/*',src:'assets/media/man-pushing-freight-tricycle-with-heavy-load-india-11285038996%20(4).jpg',staticType:'image/jpeg'},
- {id:'worker',title:'Worker footage',desc:'Opening field story and closing visual.',accept:'video/*,image/*',src:'assets/media/worker.mp4',staticType:'video/mp4'},
- {id:'manualWorker',title:'Photo — manual cargo work',desc:'Worker using a manually powered cargo tricycle.',accept:'image/*',src:'assets/media/manual-cargo-worker.webp',staticType:'image/webp'},
- {id:'heavyLoadWorker',title:'Photo — heavily loaded cargo tricycle',desc:'Additional field photograph from the existing media folder.',accept:'image/*',src:'assets/media/man-pushing-freight-tricycle-with-heavy-load-india-11285038996%20(1).webp',staticType:'image/webp'},
- {id:'newCargoEv',title:'Photo — complete electric cargo vehicle',desc:'Market-reference image from the Tirare media folder.',accept:'image/*',src:'assets/media/new-cargo-ev.jpg',staticType:'image/jpeg'},
- {id:'hamidStory',title:'Hamid story animation',desc:'Optional story asset retained for alternate presentation versions.',accept:'video/*',src:'assets/media/hamid-story-animation.mp4',staticType:'video/mp4'},
- {id:'hamidChimta',title:'Photo — chimta',desc:'Optional story asset retained for alternate presentation versions.',accept:'image/*',src:'assets/media/hamid-chimta.jpg',staticType:'image/jpeg'},
- {id:'grandmotherHands',title:'Photo — grandmother’s hands',desc:'Optional story asset retained for alternate presentation versions.',accept:'image/*',src:'assets/media/grandmother-burnt-hands.jpg',staticType:'image/jpeg'},
- {id:'freewheel',title:'Existing drivetrain / one-way movement',desc:'Existing tricycle ratchet/freewheel behaviour.',accept:'video/*,image/*',src:'assets/media/existing-drivetrain.mp4',staticType:'video/mp4'},
- {id:'reactionTorque',title:'Motor / axle reaction torque',desc:'Animation showing the motor-housing reaction and frame load path.',accept:'video/*,image/*',src:'assets/media/tirare_motor_axle_motion_v3.mp4',staticType:'video/mp4'},
- {id:'batteryBuild',title:'Battery being added to the first build',desc:'Early battery-fit animation.',accept:'video/*,image/*',src:'assets/media/battery-being-added.mp4',staticType:'video/mp4'},
- {id:'cartReturn',title:'Return to the original tricycle',desc:'Transition animation showing the original cart and smaller proposed battery.',accept:'video/*,image/*',src:'assets/media/new%20animation%20v1.mp4',staticType:'video/mp4'},
- {id:'mountedMrii',title:'MRII mounted on the tricycle',desc:'Actual photograph of the physical MRII subsystem installed on the vehicle.',accept:'image/*',src:'assets/media/Untitled%20-%20October%2027,%202026%20at%2012.58.24.png',staticType:'image/png'},
- {id:'woodenTrikeCad',title:'Wooden cargo tricycle CAD',desc:'Reference wooden tricycle CAD model.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/wooden-trike.glb',staticType:'model/gltf-binary'},
- {id:'metalTrikeCad',title:'Steel-frame cargo tricycle CAD',desc:'Steel-frame comparison model.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/metal-trike.glb',staticType:'model/gltf-binary'},
- {id:'interfaceDetail',title:'MRII interface CAD',desc:'Interactive model of the MRII mechanical interface.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/mrii-interface-detail.glb',staticType:'model/gltf-binary'},
- {id:'cad1',title:'CAD 01 — Reference tricycle',desc:'The actual vehicle that sets the design constraints.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/reality.glb',staticType:'model/gltf-binary'},
- {id:'cad2',title:'CAD 02 — First attempt',desc:'The early replacement / powertrain design.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/first-attempt.glb',staticType:'model/gltf-binary'},
- {id:'cad3',title:'CAD 03 — Constraint revision',desc:'The design iteration after the drivetrain constraints became clear.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/constraint-collision.glb',staticType:'model/gltf-binary'},
- {id:'cad4',title:'CAD 04 — Current platform',desc:'The current Tirare platform and MRII interface.',accept:'.glb,model/gltf-binary,video/*,image/*',src:'assets/cad/current-platform.glb',staticType:'model/gltf-binary'},
- {id:'install',title:'MRII installation animation',desc:'Assembly and installation sequence. MOV playback depends on browser support.',accept:'video/*,image/*',src:'assets/media/mrii-installation.mov',staticType:'video/quicktime'},
- {id:'oneway',title:'MRII one-way animation',desc:'Rider drives MRII; powered side is designed to overrun. MOV playback depends on browser support.',accept:'video/*,image/*',src:'assets/media/mrii-oneway.mov',staticType:'video/quicktime'}
-];
-const cadData={
- cad1:{model:'assets/cad/reality.glb',local:'assets/cad/reality.glb',name:'01 / Tricycle'},
- cad2:{model:'assets/cad/first-attempt.glb',local:'assets/cad/first-attempt.glb',name:'02 / First attempt'},
- cad3:{model:'assets/cad/constraint-collision.glb',local:'assets/cad/constraint-collision.glb',name:'03 / Revision'},
- cad4:{model:'assets/cad/current-platform.glb',local:'assets/cad/current-platform.glb',name:'04 / Current platform'}
-};
-const dbPromise=new Promise(resolve=>{
- if(!('indexedDB' in window)){resolve(null);return;}
- try{const req=indexedDB.open('tirare-pitch-media-v3',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);}catch(e){resolve(null)}
-});
-const activeAssets={},slotTemplates=new WeakMap();
-document.querySelectorAll('[data-media-slot]').forEach(slot=>slotTemplates.set(slot,slot.innerHTML));
-function inferType(asset,id){return (asset.type||asset.blob?.type||asset.staticType||asset.name?.split('.').pop()||'').toLowerCase()}
-function isModel(asset,id){const name=(asset.name||'').toLowerCase(),type=inferType(asset,id);return name.endsWith('.glb')||name.endsWith('.gltf')||type.includes('gltf')||type.includes('model/gltf')}
-function makeModelViewer(src,label){
- const el=document.createElement('model-viewer');el.setAttribute('src',src);el.setAttribute('alt',label||'Tirare interactive CAD model');el.setAttribute('camera-controls','');el.setAttribute('touch-action','pan-y');el.setAttribute('shadow-intensity','0.55');el.setAttribute('exposure','0.95');el.setAttribute('environment-image','neutral');el.setAttribute('interaction-prompt','none');el.setAttribute('auto-rotate','');el.setAttribute('rotation-per-second','10deg');
- el.addEventListener('error',()=>{const parent=el.parentElement;if(!parent)return;parent.innerHTML='<div class="model-error"><b>CAD model could not be loaded.</b><br>Use MEDIA to choose the local .glb, a turntable video or a still render.</div>';},{once:true});return el;
-}
-function renderAsset(slot,id,asset){
- const caption=slot.querySelector('.media-caption');
- const captionCopy=caption?caption.cloneNode(true):null;
- slot.classList.add('has-media');slot.innerHTML='';
- const out=document.createElement('div');out.className='media-output';
- let el;const type=inferType(asset,id),url=asset.url||asset.blob&&URL.createObjectURL(asset.blob);
- if(isModel(asset,id)){el=makeModelViewer(url,asset.name||asset.label||'Tirare CAD model');}
- else if(type.startsWith('video')||/\.(mp4|mov|webm|m4v)$/i.test(asset.name||url||'')){
-  el=document.createElement('video');el.src=url;el.controls=true;el.playsInline=true;el.preload='metadata';el.muted=true;
-  if(slot.dataset.autoplay==='true'){el.autoplay=true;el.loop=true;el.dataset.autoplay='true';}
- }else{el=document.createElement('img');el.src=url;el.alt=asset.name||'Tirare project media';el.loading='eager';}
- out.appendChild(el);slot.appendChild(out);
- if(captionCopy)slot.appendChild(captionCopy);
-}
-function setSlot(id,asset){
- if(activeAssets[id]?.url?.startsWith('blob:'))URL.revokeObjectURL(activeAssets[id].url);
- if(!asset){delete activeAssets[id];return;}
- const url=asset.url||(asset.blob?URL.createObjectURL(asset.blob):null);
- const stored={...asset,url,name:asset.name||id, type:asset.type||asset.blob?.type||asset.staticType||''};activeAssets[id]=stored;
- document.querySelectorAll('[data-media-slot="'+CSS.escape(id)+'"]').forEach(slot=>renderAsset(slot,id,stored));
- updateAssetStatuses();
-}
-function clearSlot(id){
- const old=activeAssets[id];if(old?.url?.startsWith('blob:'))URL.revokeObjectURL(old.url);delete activeAssets[id];
- document.querySelectorAll('[data-media-slot="'+CSS.escape(id)+'"]').forEach(slot=>{slot.classList.remove('has-media');slot.innerHTML=slotTemplates.get(slot)||'<div class="slot-empty"><strong class="slot-title">Media not loaded</strong><span class="slot-desc">Use MEDIA to load a file.</span></div>'});
- updateAssetStatuses();
-}
-async function dbGetAll(){const db=await dbPromise;if(!db)return{};return new Promise(resolve=>{try{const tx=db.transaction('files','readonly'),store=tx.objectStore('files'),out={},req=store.openCursor();req.onsuccess=()=>{const c=req.result;if(c){out[c.key]=c.value;c.continue()}else resolve(out)};req.onerror=()=>resolve({});}catch(e){resolve({})}})}
-async function dbPut(id,file){const db=await dbPromise;if(!db)return false;return new Promise((resolve,reject)=>{try{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(file,id);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);}catch(e){reject(e)}})}
-async function dbDelete(id){const db=await dbPromise;if(!db)return;return new Promise(resolve=>{try{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>resolve();}catch(e){resolve()}})}
-async function dbClear(){const db=await dbPromise;if(!db)return;return new Promise(resolve=>{try{const tx=db.transaction('files','readwrite');tx.objectStore('files').clear();tx.oncomplete=()=>resolve();tx.onerror=()=>resolve();}catch(e){resolve()}})}
-async function exists(path){try{const r=await fetch(path,{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return false}}
-function buildAssetRows(){
- const list=$('assetList');
- list.innerHTML=assetDefs.map(d=>`<div class="asset-row"><div class="asset-info"><strong>${d.title}</strong><small>${d.desc}</small><div class="status" data-status="${d.id}">Referenced asset / not loaded</div></div><div class="asset-actions"><label for="file-${d.id}">LOAD<input id="file-${d.id}" type="file" accept="${d.accept}" data-file-id="${d.id}"></label><button type="button" data-remove="${d.id}">CLEAR</button></div></div>`).join('');
-}
-function updateAssetStatuses(){assetDefs.forEach(d=>{const node=document.querySelector('[data-status="'+CSS.escape(d.id)+'"]');if(node){const a=activeAssets[d.id];node.textContent=a?'Loaded · '+(a.name||'local asset'):(d.src?'Site path / not detected':'No local override');}})}
-buildAssetRows();
-$('assetList').addEventListener('change',async e=>{
- const input=e.target.closest('[data-file-id]');if(!input||!input.files?.[0])return;
- const id=input.dataset.fileId,file=input.files[0];
- try{await dbPut(id,file);setSlot(id,{blob:file,name:file.name,type:file.type});showToast('Loaded '+file.name);}
- catch(err){setSlot(id,{blob:file,name:file.name,type:file.type});showToast('Loaded for this session only');}
- input.value='';
-});
-$('assetList').addEventListener('click',async e=>{const b=e.target.closest('[data-remove]');if(!b)return;await dbDelete(b.dataset.remove);clearSlot(b.dataset.remove);showToast('Media override cleared');});
-$('clearMedia').addEventListener('click',async()=>{await dbClear();Object.keys(activeAssets).forEach(clearSlot);showToast('Saved media overrides cleared');});
-async function restoreAssets(){
- const saved=await dbGetAll();
- for(const d of assetDefs){
-  if(saved[d.id]){setSlot(d.id,{blob:saved[d.id],name:saved[d.id].name||d.id,type:saved[d.id].type||d.staticType||''});continue;}
-  if(d.src&&await exists(d.src)){setSlot(d.id,{url:d.src,name:d.src.split('/').pop(),type:d.staticType||''});}
- }
- for(const [id,d] of Object.entries(cadData)){
-  if(saved[id])continue;
-  let source=d.model;
-  if(await exists(d.local))source=d.local;
-  setSlot(id,{url:source,name:d.name+'.glb',type:'model/gltf-binary'});
- }
- updateAssetStatuses();
-}
-restoreAssets();
-function pauseAllVideos(){document.querySelectorAll('.slide video').forEach(v=>{try{v.pause()}catch(e){}})}
-function playCurrentVideos(){const active=slides[current];if(!active)return;active.querySelectorAll('video[data-autoplay="true"]').forEach(v=>{v.muted=true;v.play().catch(()=>{});});}
+    <section id="progress" class="">
+      <p class="chapter">06 · Progress</p>
+      <h2>The mechanism is built. The vehicle is next.</h2>
+      <p>
+        We have taken MRII from an idea to a physical mechanism: built, demonstrated, and its sensing
+        behaviour studied. The complete vehicle still has to be integrated and shown to be reliable and safe
+        in real working conditions. We don’t want to rush something a person may eventually depend on every
+        day.
+      </p>
+      <dl class="rows">
+        <div>
+          <dt>Provisional patent</dt>
+          <dd>
+            Indian provisional application 202611118183, filed 2 October 2026. Not granted. The complete
+            specification is being prepared.
+            <a href="evidence/patent-efiling-acknowledgement.pdf"
+              >Filing acknowledgement (redact before publishing)</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt>Guidance</dt>
+          <dd>
+            Professor Andy Ruina has given direct technical feedback on the drivetrain. No formal university
+            partnership is claimed.
+          </dd>
+        </div>
+      </dl>
+    </section>
 
-// Four website CAD iterations are available inside the drivetrain slide.
-document.querySelectorAll('[data-cad-select]').forEach(btn=>btn.addEventListener('click',()=>{
- const id=btn.dataset.cadSelect;document.querySelectorAll('[data-cad-select]').forEach(b=>b.classList.toggle('active',b===btn));
- const slot=document.querySelector('#s07 [data-media-slot=\"cad4\"]');slot.dataset.mediaSlot=id;
- if(activeAssets[id])renderAsset(slot,id,activeAssets[id]);else if(cadData[id])setSlot(id,{url:cadData[id].model,name:cadData[id].name+'.glb',type:'model/gltf-binary'});
-}));
+    <section id="journey" class="">
+      <p class="chapter">07 · How it got this far</p>
+      <h2>No funding. No prototype. No connections.</h2>
+      <p>
+        When I started Tirare I had almost nothing, and I didn’t understand how incubation worked or whom to
+        approach. So I sent emails to companies, incubators, CSR teams and anyone who might help. Hundreds,
+        eventually thousands. Most never got a reply, and I understood why: I was asking people to take a
+        chance on something unproven. So I kept learning, made mistakes, changed the design and started again.
+        I’m not saying this for sympathy. I needed people and guidance, and I am grateful to those who gave
+        it. But I didn’t want to keep waiting for someone else to believe in this idea before I did something
+        about it.
+      </p>
+      <dl class="rows">
+        <div>
+          <dt>E-Pitch Café</dt>
+          <dd>Winner, proof-of-concept track, IIIT Delhi. ₹1 lakh prototype-stage grant.</dd>
+        </div>
+        <div>
+          <dt>Bharat Innovation Challenge</dt>
+          <dd>₹50,000 in award support, after travelling to Punjab on my own.</dd>
+        </div>
+        <div>
+          <dt>Incubation</dt>
+          <dd>
+            CiPD, IIIT Delhi: incubation, laboratory access and patent-support pathway. Also iHub Anubhuti
+            Foundation.
+          </dd>
+        </div>
+        <div>
+          <dt>Technical guidance</dt>
+          <dd>
+            STMicroelectronics staff and Rajeev Tiwari (STEMROBO); Professor Andy Ruina on the drivetrain.
+          </dd>
+        </div>
+        <div>
+          <dt>IRIS National Fair</dt>
+          <dd>Engineering-mechanics submission ETSD0071, submitted for evaluation.</dd>
+        </div>
+      </dl>
+      <div class="media-grid">
+        <figure>
+          <img src="profile/anurag-portrait.jpg" alt="Anurag Mishra" loading="lazy" />
+          <figcaption>Anurag Mishra</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="evidence/iiitd-award-receiving.jpg"
+            alt="Receiving the E-Pitch Café award at IIIT Delhi"
+            loading="lazy"
+          />
+          <figcaption>Receiving the E-Pitch Café award at IIIT Delhi</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="evidence/iiitd-grant-certificate.jpg"
+            alt="IIIT Delhi grant certificate (redact personal details before publishing)"
+            loading="lazy"
+          />
+          <figcaption>IIIT Delhi grant certificate (redact personal details before publishing)</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/media/bic%20lpu.jpeg" alt="Bharat Innovation Challenge, Punjab" loading="lazy" />
+          <figcaption>Bharat Innovation Challenge, Punjab</figcaption>
+        </figure>
+      </div>
+    </section>
 
-// Pitch timer: seven-minute countdown, independent of slide navigation.
-let timerInterval=null,timerEnd=0,remaining=420;
-function formatTime(sec){const n=Math.max(0,Math.ceil(sec));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
-function updateTimer(){const value=formatTime(remaining);$('timerBtn').textContent=value;}
-$('timerBtn').addEventListener('click',()=>{
- if(timerInterval){clearInterval(timerInterval);timerInterval=null;remaining=Math.max(0,(timerEnd-Date.now())/1000);updateTimer();showToast('Pitch timer paused');return;}
- if(remaining<=0)remaining=420;timerEnd=Date.now()+remaining*1000;showToast('Seven-minute pitch timer started');
- timerInterval=setInterval(()=>{remaining=(timerEnd-Date.now())/1000;if(remaining<=0){remaining=0;clearInterval(timerInterval);timerInterval=null;showToast('Pitch time reached');}updateTimer();},250);updateTimer();
-});
+    <section id="pilot" class="">
+      <p class="chapter">08 · What this could mean</p>
+      <h2>Prove the mechanism. Then measure the work.</h2>
+      <p>
+        We still need to test how much difference the system makes. When this goes on the road, I don’t just
+        want to know whether the motor turns the wheels. I want to know whether the person using it is less
+        tired, whether their costs have gone down, and whether they are better off.
+      </p>
+      <dl class="rows">
+        <div>
+          <dt>Gate 1 · Bench</dt>
+          <dd>
+            Drive and overrun direction, torque capacity, wear, heat, dust tolerance and failure behaviour.
+            Calibrate MRII against a traceable torque reference.
+          </dd>
+        </div>
+        <div>
+          <dt>Gate 2 · Vehicle</dt>
+          <dd>
+            Packaging, mount loads, axle and bearings, brakes, steering, wiring, a hard disconnect, manual
+            riding with assist off.
+          </dd>
+        </div>
+        <div>
+          <dt>Gate 3 · Operators</dt>
+          <dd>
+            After engineering review and the right approvals: consented use, stop criteria, trained service
+            support and follow-up logs.
+          </dd>
+        </div>
+        <div>
+          <dt>Pilot measures</dt>
+          <dd>
+            Fatigue and perceived effort; net income and running cost; trips, payload and distance; uptime and
+            failures; battery swap frequency; install time; willingness to pay and continued use.
+          </dd>
+        </div>
+        <div>
+          <dt>Access model (proposed)</dt>
+          <dd>
+            The operator keeps the tricycle; a local workshop installs and services a removable retrofit; a
+            workshop-controlled battery pool enables swaps; the vehicle stays rideable by pedal when assist is
+            off. Tariff and contract are not finalised.
+          </dd>
+        </div>
+      </dl>
+    </section>
 
-// Fullscreen presentation.
-$('fullscreenBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){showToast('Fullscreen is unavailable in this browser');}});
+    <section id="questions" class="">
+      <p class="chapter">09 · Questions people ask</p>
+      <h2>Straight answers.</h2>
+      <div class="qa">
+        <h3>Why not just buy a new electric cargo vehicle?</h3>
+        <p>
+          Buying a new vehicle means paying for an entirely new vehicle. If the existing frame, wheels and
+          much of the drivetrain can still be used, why replace everything? We want to add only what is
+          needed. That could make the upgrade more affordable, although the actual price still has to be
+          established through testing and supplier costs.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>How do you know workers can afford it?</h3>
+        <p>
+          We don’t have a final price yet, and we don’t want to pretend that we do. Keeping the existing
+          vehicle could avoid a large part of the cost of a new one, but we still need to learn what owners
+          and workers can actually afford.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Isn’t there already a ratchet in the tricycle?</h3>
+        <p>
+          Yes. The existing sprocket already has a ratcheting mechanism, and we are not claiming to have
+          invented that. Our problem is measuring how much effort the rider applies while the motor is also
+          helping. MRII is designed to address that.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>What exactly is new about MRII?</h3>
+        <p>
+          The individual parts are known mechanical ideas. Our focus is how they are arranged: a part that
+          twists slightly under rider force, a sensor that measures that movement, and a one-way mechanism
+          after the sensing part. The arrangement is designed to measure rider effort while limiting the
+          influence of reverse motor torque.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Does the complete tricycle work?</h3>
+        <p>
+          We have built and demonstrated the physical MRII subsystem. The complete vehicle still needs
+          integration and testing. We don’t want to say something works on the road when we haven’t tested it
+          there.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>How will you know it helps workers?</h3>
+        <p>
+          We want to speak to workers and compare their experience before and after: how tired they feel, what
+          the vehicle costs to run, how much work they can do, and whether earnings improve after expenses.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>How will you make money?</h3>
+        <p>
+          Our first idea is to offer the electric-assist system with installation and maintenance. The vehicle
+          owner is the first potential buyer. We are also exploring whether merchants or distributors might
+          pay when they benefit from better local deliveries. We still need to find out who is willing to pay,
+          and what price works.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Why are you doing this alone?</h3>
+        <p>
+          When I started, I had an idea but very little to show. It was hard to ask someone to commit time to
+          something not yet built, so I focused on getting to something real. I don’t want to do it alone
+          forever. The next stage needs more people, more expertise and more testing.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>What are you going to do next?</h3>
+        <p>
+          Finish developing the mechanism, integrate it into the complete vehicle and check that everything
+          works safely together. Then run a controlled trial with real operators to find out whether it makes
+          a real difference.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>What does success mean to you?</h3>
+        <p>
+          Seeing someone use a vehicle we helped improve and finish their working day less exhausted. That
+          would mean more to me than a number of units sold.
+        </p>
+      </div>
+    </section>
 
-// Keyboard and touch navigation; input controls and media viewers keep their own keys.
-function isTyping(){const el=document.activeElement;return el&&(['INPUT','TEXTAREA','SELECT'].includes(el.tagName)||el.isContentEditable||el.closest('model-viewer')||el.tagName==='VIDEO')}
-window.addEventListener('keydown',e=>{
- if(e.key==='Escape'){closePanel(overview);closePanel(mediaModal);return;}
- if(overview.classList.contains('open')||mediaModal.classList.contains('open'))return;
- if(isTyping())return;
- if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();nextSlide();}
- else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prevSlide();}
- else if(e.key==='Home'){e.preventDefault();setSlide(0);}
- else if(e.key==='End'){e.preventDefault();setSlide(slides.length-1);}
- else if(e.key.toLowerCase()==='o'){openPanel(overview);}
- else if(e.key.toLowerCase()==='m'){openPanel(mediaModal);}
- else if(e.key.toLowerCase()==='f'){$('fullscreenBtn').click();}
-});
-let touchX=0,touchY=0;
-$('stage').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
-$('stage').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){dx<0?nextSlide():prevSlide();}},{passive:true});
-// Allow a direct link to open at a particular slide, e.g. #slide-8.
-const hashMatch=location.hash.match(/^#slide-(\d+)$/i);slides.forEach((s,i)=>s.setAttribute('aria-hidden',i===0?'false':'true'));document.body.classList.toggle('splash-mode',!hashMatch||Number(hashMatch[1])===1);if(hashMatch)setSlide(Number(hashMatch[1])-1,false);else setSlide(0,false);syncMusicButton();
-</script>
-</body>
+    <section id="beyond" class="">
+      <p class="chapter">10 · Beyond Tirare</p>
+      <h2>Other work and recognition.</h2>
+      <p>Captions are drawn from file names. Confirm each before publishing.</p>
+      <div class="media-grid">
+        <figure>
+          <img src="evidence/f1-schools-national.jpg" alt="F1 in Schools, national" loading="lazy" />
+          <figcaption>F1 in Schools, national</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/f1-seraphis/f1-car.jpg" alt="F1 in Schools car" loading="lazy" />
+          <figcaption>F1 in Schools car</figcaption>
+        </figure>
+        <figure>
+          <img src="evidence/wro-record.jpg" alt="World Robot Olympiad record" loading="lazy" />
+          <figcaption>World Robot Olympiad record</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="evidence/queens-commonwealth-bronze.jpg"
+            alt="Queen’s Commonwealth bronze"
+            loading="lazy"
+          />
+          <figcaption>Queen’s Commonwealth bronze</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/robotics/robotics-for-good.jpg" alt="Robotics for good" loading="lazy" />
+          <figcaption>Robotics for good</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/climate%20cardinals.jpg" alt="Climate Cardinals" loading="lazy" />
+          <figcaption>Climate Cardinals</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/student-innovation-council.jpg" alt="Student innovation council" loading="lazy" />
+          <figcaption>Student innovation council</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/writing/essay-notes.jpg" alt="Writing" loading="lazy" />
+          <figcaption>Writing</figcaption>
+        </figure>
+      </div>
+      <h3>Pigeon rescue</h3>
+      <p>A personal account, not a credential.</p>
+      <div class="media-grid">
+        <figure>
+          <img src="stories/pigeon-rescue/01-balcony.jpg" alt="On the balcony" loading="lazy" />
+          <figcaption>On the balcony</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/pigeon-rescue/02-rescue-attempt.jpg" alt="The rescue attempt" loading="lazy" />
+          <figcaption>The rescue attempt</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/pigeon-rescue/03-transport.jpg" alt="Transport" loading="lazy" />
+          <figcaption>Transport</figcaption>
+        </figure>
+        <figure>
+          <img src="stories/pigeon-rescue/04-aftercare.jpg" alt="Aftercare" loading="lazy" />
+          <figcaption>Aftercare</figcaption>
+        </figure>
+      </div>
+      <h3>Optional story assets (not in the pitch)</h3>
+      <div class="media-grid">
+        <figure class="video">
+          <video controls muted loop playsinline preload="metadata">
+            <source src="assets/media/hamid-story-animation.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Story animation</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/media/hamid-chimta.jpg" alt="Chimta" loading="lazy" />
+          <figcaption>Chimta</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/media/grandmother-burnt-hands.jpg" alt="Grandmother’s hands" loading="lazy" />
+          <figcaption>Grandmother’s hands</figcaption>
+        </figure>
+      </div>
+    </section>
+    <footer id="contact">
+      <p class="chapter">The request</p>
+      <h2>Help us find the failure before the field does.</h2>
+      <p>
+        We are looking for engineering review of the drivetrain, motor and mounting, a practical test fixture
+        and manufacturing route, and advice on installation, workshop service and the approval route for a
+        pilot.
+      </p>
+      <p>
+        Anurag Mishra, founder, Tirare Mobility Technologies<br /><a href="mailto:anuragfromtirare@gmail.com"
+          >anuragfromtirare@gmail.com</a
+        >
+        · <a href="https://tirare-webpage.github.io/">Project site</a> ·
+        <a href="https://www.linkedin.com/in/anurag-mishra-b25733340/">LinkedIn</a>
+      </p>
+      <p>
+        <small
+          >Provisional application only; no patent has been granted. MRII has been demonstrated as a physical
+          subsystem; full-vehicle performance is not yet validated.</small
+        >
+      </p>
+    </footer>
+  </body>
 </html>
