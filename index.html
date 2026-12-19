@@ -59,6 +59,27 @@ figcaption{font:700 .95em/1.2 'Kalam',cursive;padding:.35em .2em .5em;text-align
 .yt{aspect-ratio:16/9;background:#000;border:.55em solid #fffaf0;box-shadow:0 10px 24px -6px #0007}
 .yt iframe{width:100%;height:100%;border:0}
 .qa{border-top:2px solid currentColor;padding-top:.6em}.qa p{font-size:.9em}
+.note{font-size:.85em;opacity:.85;border-left:4px solid var(--pink);padding-left:.8em}
+.d .note,.t .note{border-left-color:var(--haldi)}
+.cost{width:100%;border-collapse:collapse;font-size:.92em;margin:0 0 1em}
+.cost td{padding:.35em .5em;border-bottom:1px dashed currentColor;vertical-align:top}
+.cost td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.cost tr.tot td{border-top:3px solid currentColor;border-bottom:0;font:400 1.3em 'Rozha One',serif}
+.cost small{display:block;font-weight:500;opacity:.8;font-size:.8em}
+.bars{display:grid;gap:.7em;margin:0 0 1em}
+.bar{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.8em;align-items:center}
+.bar b{font-size:.9em;line-height:1.2}
+.bar span{display:block;height:2.1em;min-width:6.5em;background:var(--haldi);border:3px solid var(--kohl);color:var(--kohl);font:700 .95em/1.8 'Hind',sans-serif;padding:0 .6em;white-space:nowrap;box-shadow:3px 3px 0 var(--kohl)}
+.bar.hl span{background:var(--pink);color:#fff}
+.bar.dim span{background:#fffaf0}
+.srcs a{font-weight:700}
+.cmp{width:100%;border-collapse:collapse;font-size:.88em;margin:0 0 1em}
+.cmp th,.cmp td{padding:.3em .5em;border-bottom:1px dashed currentColor;text-align:right;vertical-align:top}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{font:700 .95em 'Kalam',cursive}
+.cmp td+td+td{font-weight:700}
+.cmp tr.tot td{border-top:3px solid currentColor;border-bottom:0;font:400 1.25em 'Rozha One',serif}
+.cmp small{display:block;font-weight:500;opacity:.8;font-size:.8em}
 #bar{position:fixed;top:0;left:0;height:6px;background:var(--pink);z-index:9;width:0;transition:width .2s}
 #hud{position:fixed;right:1.6rem;bottom:1.5rem;z-index:9;display:flex;gap:.3rem;align-items:center;font:700 13px 'Hind',sans-serif;color:var(--haldi);background:var(--kohl);padding:.3rem .45rem;border-radius:6px;box-shadow:0 0 0 2px var(--haldi)}
 #hud button{background:none;border:1px solid #ffc21a66;border-radius:4px;color:var(--haldi);font:inherit;padding:.3rem .6rem;cursor:pointer}
@@ -85,14 +106,18 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
   </head>
   <body>
     <div id="bar"></div>
-    <section class="slide" data-title="He is still moving goods, even with a broken pedal.">
+
+    <!-- 1 · THE PROBLEM -->
+    <section class="slide" data-title="A broken pedal, and he kept working.">
       <div class="copy">
-        <p class="kick">1 · The people we are building for</p>
-        <h2>He is still moving goods, even with a broken pedal.</h2>
+        <p class="kick">The problem</p>
+        <h2>A broken pedal, and he kept working.</h2>
+        <p>I once saw a cargo-tricycle worker continuing to work with a broken pedal.</p>
         <p>
-          I remember seeing a worker in a similar situation. He wasn’t continuing because his vehicle was
-          fine. He was continuing because stopping meant losing time, and losing time meant losing money.
+          If getting an existing vehicle repaired is already difficult, how can we expect the worker to
+          replace the whole vehicle?
         </p>
+        <p><strong>We need to improve the vehicles they already use.</strong></p>
       </div>
       <div class="media">
         <figure>
@@ -105,20 +130,16 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide d bleed" data-title="He is around 65. He is still out there, working.">
+    <section class="slide d bleed" data-title="He is around 68. He is still working.">
       <div class="copy">
-        <p class="kick">2 · The person behind the numbers</p>
-        <h2>He is around 65. He is still out there, working.</h2>
-        <p>Look at his hands. His fingers are bent inward. The cold makes things even harder for him.</p>
+        <p class="kick">The problem</p>
+        <h2>He is around 68. He is still working.</h2>
+        <p>His fingers have curled inward.</p>
         <p>
-          I’ve seen men carrying loads piled higher than the cart itself. Workers carrying household and
-          hospital waste in the summer heat. Some pick edible food out of discarded waste for street dogs
-          waiting nearby. Despite everything, they find time to care for another living creature.
+          I’ve seen workers carry loads approaching 400 kilos. They work through the cold, through the heat,
+          and often well into the evening.
         </p>
-        <p>
-          We get goods delivered for very little money, but we rarely think about the person who carries them.
-          I want to build something that makes their work easier.
-        </p>
+        <p>We want to make this work less physically demanding, without asking them to buy a new vehicle.</p>
       </div>
       <div class="media">
         <figure>
@@ -135,9 +156,9 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide d title bleed" data-title="Making the vehicle people already own work better.">
+    <section class="slide d title bleed" data-title="Tirare: making the vehicle people already own work better.">
       <div class="copy">
-        <p class="kick">Tirare · Anurag Mishra</p>
+        <p class="kick">Tirare · Anurag</p>
         <h2>Making the vehicle people already own work better.</h2>
       </div>
       <div class="media">
@@ -151,151 +172,41 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide" data-title="Why not a motor, like an electric scooter?">
+    <!-- 2 · WHY NOT JUST ADD A MOTOR? -->
+    <section class="slide t" data-title="Why not just add a motor?">
       <div class="copy">
-        <p class="kick">3 · We looked at what already exists</p>
-        <h2>Why not a motor, like an electric scooter?</h2>
+        <p class="kick">Why not just add a motor?</p>
+        <h2>Two options exist today.</h2>
+        <div class="big">₹1,45,000</div>
+        <p>A complete electric cargo loader: Eride “Electric Cargo Auto”, 500 kg (IndiaMART listing).</p>
+        <div class="big">₹7,499</div>
+        <p>A 48 V, 750 W conversion kit: Humser Traders, Ludhiana. Ships without a battery or charger.</p>
         <p>
-          A motor, a controller and a battery. The battery supplies power, the controller manages it, and the
-          motor drives the vehicle.
-        </p>
-        <p>
-          But if the motor does most of the work, with heavy loads and long hours, we need a fairly powerful
-          motor and a battery large enough to support it. That brings the cost back up.
+          The kit is far cheaper. But it is not the whole conversion. We still need a battery, a safe motor
+          mount, drive components, electrical protection and installation, and we must check that the vehicle
+          can support all of it.
         </p>
       </div>
       <div class="media grid">
-        <figure>
-          <video
-            data-src="assets/media/battery-being-added.mp4"
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          ></video>
-          <figcaption>An early build: a large battery being added</figcaption>
-        </figure>
-        <figure>
-          <model-viewer
-            data-src="assets/cad/first-attempt.glb"
-            alt="An early design: replace the vehicle, add power"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-          ></model-viewer>
-          <figcaption>An early design: replace the vehicle, add power</figcaption>
-        </figure>
+        <figure><img data-src="assets/media/new-cargo-ev.jpg" alt="A complete electric cargo three-wheeler" /><figcaption>A complete electric cargo vehicle: ₹1,45,000</figcaption></figure>
+        <figure><img data-src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/ExtraLarge/diy-48v-750watt-bldc-pedal-ele-20260725235421595.webp" alt="48 V 750 W conversion kit" referrerpolicy="no-referrer" /><figcaption>750 W conversion kit: ₹7,499 (listing)</figcaption></figure>
       </div>
     </section>
 
-      <section class="slide t" data-title="And replacing it isn’t easy.">
+    <!-- 3 · THE MOTOR IS NOT THE ONLY PROBLEM -->
+    <section class="slide d" data-title="The motor pushes back on the frame.">
       <div class="copy">
-        <p class="kick">3 · We looked at what already exists</p>
-        <h2>And replacing it isn’t easy.</h2>
-        <div class="big">₹5,000–15,000</div>
-        <p>A manual cargo tricycle</p>
-        <div class="big">₹1.3–1.6 lakh</div>
-        <p>A new electric cargo three-wheeler</p>
-        <p>
-          Imagine earning money one day at a time and suddenly being asked to spend over a lakh just to make
-          your work easier.
-          <strong
-            >Why should someone have to buy an entirely new vehicle just to make their existing work a little
-            easier? Why can’t we improve the vehicle they already have?</strong
-          >
-          That question became Tirare.
-        </p>
-      </div>
-      <div class="media">
-        <figure>
-          <img data-src="assets/media/new-cargo-ev.jpg" alt="A complete electric cargo three-wheeler" />
-          <figcaption>A complete electric cargo three-wheeler</figcaption>
-        </figure>
-      </div>
-    </section>
-
-      <section class="slide t" data-title="The motor kit is only one part of the cost.">
-      <div class="copy">
-        <p class="kick">3 · We looked at what already exists</p>
-        <h2>The motor kit is only one part of the cost.</h2>
-        <div class="big">≈ ₹7,000</div>
-        <p>A 48 V, 750 W pedal-rickshaw conversion kit listing</p>
-        <p>
-          Sounds affordable, doesn’t it? But the battery isn’t included. One such listing recommends a 48 V,
-          20–30 Ah battery for its claimed range. We were back to the same question: how do we make this
-          affordable for someone who cannot spend a large amount upfront?
-        </p>
-      </div>
-      <div class="media">
-        <figure>
-          <model-viewer
-            data-src="assets/cad/metal-trike.glb"
-            alt="A steel-frame tricycle model"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-          ></model-viewer>
-          <figcaption>A steel-frame tricycle model</figcaption>
-        </figure>
-      </div>
-    </section>
-
-      <section class="slide" data-title="The rider pedals, and the motor helps.">
-      <div class="copy">
-        <p class="kick">4 · Then we looked at electric bicycles</p>
-        <h2>The rider pedals, and the motor helps.</h2>
-        <p>
-          An electric bicycle doesn’t have to do everything on its own. We can design the motor to support
-          human effort rather than replace it, which lets us work towards a smaller motor and a smaller
-          battery.
-        </p>
-        <p>But how does an ordinary e-bike know when, and how much, to help?</p>
-      </div>
-      <div class="media grid">
-        <figure>
-          <video
-            data-src="assets/media/existing-drivetrain.mp4"
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          ></video>
-          <figcaption>The tricycle’s pedal drivetrain</figcaption>
-        </figure>
-        <figure>
-          <model-viewer
-            data-src="assets/cad/wooden-trike.glb"
-            alt="The reference wooden cargo tricycle"
-            camera-controls
-            auto-rotate
-            shadow-intensity="0.6"
-          ></model-viewer>
-          <figcaption>The reference wooden cargo tricycle</figcaption>
-        </figure>
-      </div>
-    </section>
-
-      <section class="slide d" data-title="Speed is not effort.">
-      <div class="copy">
-        <p class="kick">4 · Then we looked at electric bicycles</p>
-        <h2>Speed is not effort.</h2>
-        <p>
-          One common method uses a sensor near the pedals. It detects whether the rider is pedalling and how
-          fast, but not how hard the rider is pushing.
-        </p>
-        <p>
-          Take two cargo tricycles. One is almost empty and moves quickly with very little effort. The other
-          carries a very heavy load and moves slowly even though the worker is pushing as hard as he can.
-          Going by speed or pedal movement, the system cannot tell the difference.
-        </p>
-        <p>
-          <strong
-            >We wanted the assistance to follow the person’s effort, not just the speed of the
-            vehicle.</strong
-          >
-        </p>
+        <p class="kick">The motor is not the only problem</p>
+        <h2>The motor pushes back on the frame.</h2>
+        <ul>
+          <li>An 800 W motor at about 460 RPM gives roughly <strong>17 N·m</strong> at the shaft.</li>
+          <li>With a 3-to-1 reduction: close to <strong>50 N·m</strong> at the axle, before losses.</li>
+          <li>The motor and gearbox feel an equal and opposite reaction. The mount has to carry it.</li>
+          <li>
+            50 N·m across mounting points 10 cm apart is about <strong>500 N</strong>, roughly the weight of
+            a 51 kg mass.
+          </li>
+        </ul>
       </div>
       <div class="media">
         <figure>
@@ -312,34 +223,212 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide t solo" data-title="A torque sensor measures how hard you push.">
+    <section class="slide" data-title="Real vehicles are old, worn and wooden.">
       <div class="copy">
-        <p class="kick">5 · The next option was a torque sensor</p>
-        <h2>A torque sensor measures how hard you push.</h2>
-        <p>
-          If the rider pushes harder because of a heavier load, the system can give more assistance. If the
-          tricycle is empty and the rider is barely pushing, assistance can stay lower.
-        </p>
-        <p>
-          But the torque-sensing systems on the market were expensive for this vehicle and customer. Some
-          aftermarket systems cost several thousand rupees and need special fittings and controllers. We
-          couldn’t solve the vehicle-cost problem and then add an expensive sensor.
-        </p>
-        <p>So I worked on a different kind of torque sensor.</p>
+        <p class="kick">The motor is not the only problem</p>
+        <h2>Real vehicles are old, worn and wooden.</h2>
+        <p>Many have old frames, wooden platforms, years of wear, and work on rough roads.</p>
+        <p>We cannot attach a motor to a wooden platform and expect it to hold.</p>
+        <ul>
+          <li>The motor needs a proper mount connected to strong structural parts.</li>
+          <li>Some vehicles may need reinforcement.</li>
+          <li>Some may not be suitable for conversion at all.</li>
+        </ul>
+        <p><strong>We inspect the vehicle first, then design the mount around it.</strong></p>
+      </div>
+      <div class="media grid">
+        <figure>
+          <model-viewer
+            data-src="assets/cad/wooden-trike.glb"
+            alt="The reference wooden cargo tricycle"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>The reference wooden cargo tricycle</figcaption>
+        </figure>
+        <figure>
+          <model-viewer
+            data-src="assets/cad/metal-trike.glb"
+            alt="A steel-frame tricycle model"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>A steel-frame mounting concept</figcaption>
+        </figure>
       </div>
     </section>
 
-      <section class="slide d" data-title="MRII: the Mechanical Rider-Intent Interface.">
+    <!-- 4 · OUR FIRST APPROACH -->
+    <section class="slide t" data-title="Our first approach: ₹65,499.">
       <div class="copy">
-        <p class="kick">6 · What we built</p>
-        <h2>MRII: the Mechanical Rider-Intent Interface.</h2>
+        <p class="kick">Our first approach</p>
+        <h2>Replace the cart. Add a big motor and battery.</h2>
+        <table class="cost">
+          <tr><td>Steel-frame front-load tricycle<small>Kumar Cycle Mart, IndiaMART</small></td><td>₹16,000</td></tr>
+          <tr><td>48 V 750 W motor kit<small>Humser Traders, Ludhiana (nearest listing to 800 W)</small></td><td>₹7,499</td></tr>
+          <tr><td>48 V 60 Ah lithium battery, about 2.9 kWh<small>Dhiray Bharat, Gurugram, IndiaMART</small></td><td>₹36,000</td></tr>
+          <tr><td>Mount, drive parts, protection, installation<small>Our estimate</small></td><td>₹6,000</td></tr>
+          <tr class="tot"><td>Total</td><td>₹65,499</td></tr>
+        </table>
+        <p class="note">Listing prices, excluding taxes. Not final supplier quotations.</p>
+      </div>
+      <div class="media grid">
+        <figure><img data-src="https://5.imimg.com/data5/SELLER/Default/2025/10/553630427/OT/SZ/ED/21565621/red-stainless-steel-front-load-tricycle-500x500.jpg" alt="Steel front-load tricycle listing" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://5.imimg.com/data5/SELLER/Default/2025/10/553630427/OT/SZ/ED/21565621/red-stainless-steel-front-load-tricycle-125x125.jpg'" /><figcaption>Steel front-load tricycle: ₹16,000 (listing)</figcaption></figure><figure><img data-src="https://5.imimg.com/data5/SELLER/Default/2024/11/463340042/LC/AK/JP/32091520/lead-acid-battery-500x500.png" alt="48 V 60 Ah battery" referrerpolicy="no-referrer" /><figcaption>48 V 60 Ah battery: ₹36,000 (listing)</figcaption></figure>
+        <figure>
+          <model-viewer
+            data-src="assets/cad/first-attempt.glb"
+            alt="An early design: replace the vehicle, add power"
+            camera-controls
+            auto-rotate
+            shadow-intensity="0.6"
+          ></model-viewer>
+          <figcaption>The first design: replace the vehicle, add power</figcaption>
+        </figure>
+        <figure>
+          <video
+            data-src="assets/media/battery-being-added.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>An early build: a large battery being added</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5 · KEEP THE EXISTING VEHICLE -->
+    <section class="slide d" data-title="But it defeated the purpose. Keep the existing vehicle.">
+      <div class="copy">
+        <p class="kick">Keep the existing vehicle</p>
+        <h2>That design required replacing the tricycle.</h2>
+        <p>We set out to improve an existing cargo tricycle. Our first solution replaced it.</p>
         <ul>
-          <li>Two parts are connected by flexible elements.</li>
-          <li>When the rider applies force, the elements twist by a very small amount.</li>
+          <li>New approach: keep the worker’s tricycle and add the components for electric assistance.</li>
+          <li>No replacement cart by default.</li>
           <li>
-            One side moves slightly compared with the other. A magnetic sensor measures that difference.
+            Not every vehicle can be converted. We still inspect the frame, design the mount and check
+            suitability.
           </li>
-          <li>From that, we estimate how much torque the rider is applying.</li>
+        </ul>
+        <p>
+          <strong>The starting point is now the vehicle the worker already owns.</strong>
+        </p>
+      </div>
+      <div class="media grid">
+        <figure>
+          <video
+            data-src="assets/media/new%20animation%20v1.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Back to the original tricycle</figcaption>
+        </figure>
+        <figure>
+          <video
+            data-src="assets/media/existing-drivetrain.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>The tricycle’s existing pedal drivetrain</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6 · MOTOR AND BATTERY REQUIREMENTS -->
+    <section class="slide t solo" data-title="A smaller motor and a smaller battery.">
+      <div class="copy">
+        <p class="kick">Motor and battery requirements</p>
+        <h2>A smaller motor and a smaller battery.</h2>
+        <div class="big">800 W → 500 W</div>
+        <p>300 W less: a 37.5% reduction in rated motor power.</p>
+        <div class="big">3.07 → 1.44 kWh</div>
+        <p>1.63 kWh less: about a 53% reduction in battery capacity.</p>
+        <p class="note">Listed prices: ₹36,000 for a 48 V 60 Ah pack, ₹22,500 for a 48 V 30 Ah pack. That is ₹13,500 less.</p>
+        <p>
+          The motor isn’t meant to do all the work. The rider keeps pedalling and the motor assists.
+          MRII measures the rider’s effort, and the controller uses it to adjust the assistance. So we size
+          the motor around the assistance needed, not around full propulsion.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide d solo" data-title="A limit we have to be honest about.">
+      <div class="copy">
+        <p class="kick">Motor and battery requirements</p>
+        <h2>A limit we have to be honest about.</h2>
+        <ul>
+          <li>1.44 kWh at 500 W lasts about <strong>2.9 hours</strong> (ideal, before losses and reserve).</li>
+          <li>
+            For an 8-hour shift, the average electrical draw would need to be about
+            <strong>180 W</strong>, before losses and reserve.
+          </li>
+          <li>We haven’t measured this on a fully loaded working tricycle yet.</li>
+        </ul>
+        <p>
+          <strong
+            >500 W and 1.44 kWh are initial pilot targets, not validated full-day specifications.</strong
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- 7 · THE COST OF MEASURING RIDER EFFORT -->
+    <section class="slide solo" data-title="Pedal speed is not rider effort.">
+      <div class="copy">
+        <p class="kick">The cost of measuring rider effort</p>
+        <h2>Pedal speed is not rider effort.</h2>
+        <p>
+          A basic cadence sensor tells us whether the pedals are turning. It cannot tell us how hard the
+          rider is pushing.
+        </p>
+        <p>
+          An empty tricycle and a very heavily loaded one can have a similar pedal speed, while the rider
+          pushes far harder on the loaded one.
+        </p>
+        <p>
+          <strong>To adjust assistance to the rider, we first have to measure the rider’s effort.</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="slide t" data-title="A torque instrument can cost more than the whole retrofit.">
+      <div class="copy">
+        <p class="kick">The cost of measuring rider effort</p>
+        <h2>The instrument can cost more than the whole retrofit.</h2>
+        <div class="big">₹90,000</div>
+        <p>A dynamic rotary torque transducer, flange type, 0.1% accuracy (TradeIndia listing).</p>
+        <p>Industrial rotary torque sensor listings we found run from about ₹35,000 to ₹1.6 lakh.</p>
+        <div class="big">≈ ₹14,200</div>
+        <p>Our whole installed retrofit, excluding the battery, built up from listings (shown shortly).</p>
+        <p class="note">Cheaper listings exist, but those we found were static types or very low torque range.</p>
+      </div>
+      <div class="media">
+        <figure><img data-src="https://5.imimg.com/data5/SELLER/Default/2022/12/CK/SD/NT/163083510/rotary-torque-transducer-500x500.jpg" alt="Industrial rotary torque transducer" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://5.imimg.com/data5/SELLER/Default/2022/12/CK/SD/NT/163083510/rotary-torque-transducer-125x125.jpg'" /><figcaption>An industrial rotary torque transducer (listing photo)</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 8 · INTRODUCING MRII -->
+    <section class="slide d" data-title="MRII: the Mechanical Rider Intent Interface.">
+      <div class="copy">
+        <p class="kick">Introducing MRII</p>
+        <h2>MRII: the Mechanical Rider Intent Interface.</h2>
+        <p>It transmits the rider’s torque and measures it through the same mechanical interface.</p>
+        <ul>
+          <li>The rider’s turning force passes through flexible elements inside MRII.</li>
+          <li>The elements twist by a very small amount under torque.</li>
+          <li>A magnet moves relative to a magnetic encoder, which measures that movement.</li>
+          <li>After calibration, the movement gives an estimate of the rider’s torque.</li>
+          <li>That measurement goes to the motor controller to set the assistance.</li>
         </ul>
       </div>
       <div class="media grid">
@@ -365,7 +454,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
             auto-rotate
             shadow-intensity="0.6"
           ></model-viewer>
-          <figcaption>MRII interface: flexible coupling, sensor and one-way element</figcaption>
+          <figcaption>Flexible coupling, sensor and one-way element</figcaption>
         </figure>
         <figure>
           <video
@@ -381,16 +470,16 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide t" data-title="Affordable, by design.">
+    <section class="slide t" data-title="MRII’s target cost: about ₹700 per unit.">
       <div class="copy">
-        <p class="kick">6 · What we built</p>
-        <h2>Affordable, by design.</h2>
-        <div class="big">≈ ₹150</div>
-        <p>Our current in-house manufacturing estimate for the sensing element.</p>
-        <p>
-          That is for the sensing element, not the complete motor, battery or retrofit system. Rather than
-          buying an expensive ready-made torque sensor, we developed our own mechanical sensing arrangement,
-          with parts that can be made in-house.
+        <p class="kick">Introducing MRII</p>
+        <h2>A preliminary target of about ₹700 per unit.</h2>
+        <div class="big">₹90,000 vs ₹700</div>
+        <p>Industrial transducer listing, against our in-house manufacturing target for MRII.</p>
+        <p class="note">
+          These two are not equivalent. We are not claiming MRII has the tested accuracy, specifications or
+          maturity of an industrial transducer. ₹700 is a preliminary manufacturing target. We are building a
+          much lower-cost measurement mechanism for this one application.
         </p>
       </div>
       <div class="media">
@@ -407,18 +496,23 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide" data-title="Measuring the rider, even while the motor is helping.">
+    <!-- 9 · HOW MRII HANDLES MOTOR TORQUE -->
+    <section class="slide" data-title="Keeping motor torque out of the rider measurement.">
       <div class="copy">
-        <p class="kick">6 · What we built</p>
-        <h2>Measuring the rider, even while the motor is helping.</h2>
+        <p class="kick">How MRII handles motor torque</p>
+        <h2>Keeping motor torque out of the rider’s measurement.</h2>
         <p>
-          We also have a one-way mechanism after the sensing part. It is designed to let the rider’s force
-          pass towards the drivetrain while limiting reverse motor force from affecting the measurement.
+          The rider and the motor push on the same drivetrain. If the motor’s torque reached the sensor, the
+          system would read it as rider effort.
         </p>
-        <p>
-          The important thing is that we are measuring the effort coming from the rider, even while the motor
-          is helping.
-        </p>
+        <p>Most cargo tricycles already have a ratchet in the pedal drive. We didn’t invent that.</p>
+        <ul>
+          <li>Our arrangement puts the flexible sensing section on the <strong>rider’s side</strong>.</li>
+          <li>A one-way element sits on the <strong>powered side</strong>.</li>
+          <li>
+            The powered side can drive the axle without materially loading the sensing section in reverse.
+          </li>
+        </ul>
       </div>
       <div class="media grid">
         <figure>
@@ -446,11 +540,30 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide d" data-title="And this isn’t just a drawing.">
+    <section class="slide d solo" data-title="Three jobs, one mechanical interface.">
       <div class="copy">
-        <p class="kick">6 · What we built</p>
-        <h2>And this isn’t just a drawing.</h2>
-        <p>We have built and demonstrated the physical MRII subsystem.</p>
+        <p class="kick">How MRII handles motor torque</p>
+        <h2>Three jobs, one mechanical interface.</h2>
+        <ul>
+          <li><strong>Transmit</strong> the rider’s torque.</li>
+          <li><strong>Measure</strong> the rider’s effort.</li>
+          <li><strong>Limit</strong> the influence of motor-side torque on that measurement.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10 · WHAT HAVE WE TESTED? -->
+    <section class="slide t" data-title="Bench calibration: 120 observations, R² = 0.999973.">
+      <div class="copy">
+        <p class="kick">What have we tested?</p>
+        <h2>Bench calibration.</h2>
+        <ul>
+          <li>120 observations across ten torque levels, from 0 to 30 N·m.</li>
+          <li>Repeated loading and unloading cycles.</li>
+          <li>Torque against measured angular movement was highly consistent.</li>
+        </ul>
+        <div class="big">R² = 0.999973</div>
+        <p>Calibration fit, on a bench setup.</p>
       </div>
       <div class="media grid">
         <figure>
@@ -471,129 +584,245 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
           />
           <figcaption>MRII mounted on the tricycle</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="slide d" data-title="Motor-side torque leakage: low, but not zero.">
+      <div class="copy">
+        <p class="kick">What have we tested?</p>
+        <h2>Motor-side torque leakage: low, but not zero.</h2>
+        <p>30 matched test blocks, checking whether actuator-side torque showed up as rider-side torque.</p>
+        <ul>
+          <li>Average apparent input torque in the actuator-only condition: about <strong>0.048 N·m</strong>.</li>
+          <li>Maximum: about <strong>0.199 N·m</strong>.</li>
+        </ul>
+        <p>
+          We’ve built the sensing subsystem and have promising bench results.
+          <strong>We have not yet tested the complete system on a cargo tricycle with real working loads.</strong>
+          We still need to integrate the drivetrain, motor and controller.
+        </p>
+      </div>
+      <div class="media grid">
         <figure>
           <model-viewer
             data-src="assets/cad/reality.glb"
-            alt="01 · The vehicle that exists"
+            alt="The vehicle that exists"
             camera-controls
             auto-rotate
             shadow-intensity="0.6"
           ></model-viewer>
-          <figcaption>01 · The vehicle that exists</figcaption>
+          <figcaption>The vehicle that exists</figcaption>
         </figure>
         <figure>
           <model-viewer
             data-src="assets/cad/constraint-collision.glb"
-            alt="03 · Where the design met a constraint"
+            alt="Where the design met a constraint"
             camera-controls
             auto-rotate
             shadow-intensity="0.6"
           ></model-viewer>
-          <figcaption>03 · Where the design met a constraint</figcaption>
+          <figcaption>Where the design met a constraint</figcaption>
         </figure>
       </div>
     </section>
 
-      <section class="slide t bleed" data-title="What if the worker didn’t have to buy the battery?">
+    <!-- 11 · WHAT COULD THE COMPLETE SYSTEM COST? -->
+    <section class="slide t" data-title="The MRII retrofit, built up from listings: ₹14,199, plus battery.">
       <div class="copy">
-        <p class="kick">7 · Making the whole system affordable</p>
-        <h2>What if the worker didn’t have to buy the battery?</h2>
-        <p>
-          Even with a low-cost sensing system, there is still the battery. Our research has used an early
-          estimate of around ₹10,000–15,000. That is another significant upfront expense for someone earning
-          day to day.
+        <p class="kick">What could the complete system cost?</p>
+        <h2>The MRII retrofit, built up from listings.</h2>
+        <table class="cost">
+          <tr><td>Replacement cart<small>Not needed: keep the worker’s tricycle</small></td><td>₹0</td></tr>
+          <tr><td>48 V 750 W motor kit<small>Humser Traders, Ludhiana (stand-in for our 500 W target)</small></td><td>₹7,499</td></tr>
+          <tr><td>MRII mechanism<small>Our in-house manufacturing target</small></td><td>₹700</td></tr>
+          <tr><td>Mount, protection, installation<small>Our estimate</small></td><td>₹6,000</td></tr>
+          <tr><td><b>Retrofit, upfront</b></td><td>₹14,199</td></tr>
+          <tr><td>48 V 30 Ah lithium battery, 1.44 kWh<small>Abhi Solution Technology, IndiaMART</small></td><td>₹22,500</td></tr>
+          <tr class="tot"><td>Total, battery bought</td><td>₹36,699</td></tr>
+        </table>
+        <p class="note">
+          Indicative cost scenario, not retail pricing. Excludes taxes, distribution, financing and the cost of
+          providing the service. Our earlier ₹10,000 retrofit figure is now a volume target; at listed prices
+          it comes to about ₹14,200.
         </p>
       </div>
-      <div class="media">
-        <figure>
-          <video
-            data-src="assets/media/new%20animation%20v1.mp4"
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          ></video>
-          <figcaption>Back to the original tricycle</figcaption>
-        </figure>
+      <div class="media grid">
+        <figure><img data-src="https://5.imimg.com/data5/SELLER/Default/2023/7/326053192/CV/ZY/SG/29860364/img-48v-30ah-500x500.jpg" alt="48 V 30 Ah battery" referrerpolicy="no-referrer" /><figcaption>48 V 30 Ah battery: ₹22,500 (listing)</figcaption></figure><figure><img data-src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/ExtraLarge/diy-48v-750watt-bldc-pedal-ele-20260725235421595.webp" alt="48 V 750 W conversion kit" referrerpolicy="no-referrer" /><figcaption>750 W conversion kit: ₹7,499 (listing)</figcaption></figure>
       </div>
     </section>
 
-      <section class="slide solo" data-title="How it would work.">
+    <section class="slide d solo" data-title="How impactful is MRII? ₹1,45,000 down to ₹14,199 upfront.">
       <div class="copy">
-        <p class="kick">7 · Making the whole system affordable</p>
-        <h2>How it would work.</h2>
+        <p class="kick">What could the complete system cost?</p>
+        <h2>How impactful is MRII?</h2>
+        <div class="bars">
+          <div class="bar dim"><b>Buy a complete electric cargo loader</b><span style="width:100%">₹1,45,000</span></div>
+          <div class="bar dim"><b>Our retrofit with an industrial torque sensor, plus battery</b><span style="width:87%">₹1,25,999</span></div>
+          <div class="bar dim"><b>Our first approach: replace cart, big battery</b><span style="width:45%">₹65,499</span></div>
+          <div class="bar"><b>MRII retrofit, battery bought</b><span style="width:25%">₹36,699</span></div>
+          <div class="bar hl"><b>MRII retrofit, battery as a service</b><span style="width:10%">₹14,199</span></div>
+        </div>
         <ul>
-          <li>The worker keeps the existing tricycle.</li>
-          <li>We install the electric-assist system.</li>
-          <li>Tirare manages a pool of batteries through service points.</li>
-          <li>When a battery runs low, the worker exchanges it for a charged one.</li>
-          <li>
-            Instead of purchasing the battery, the worker pays a smaller amount regularly, daily or weekly,
-            for battery access and service.
-          </li>
-          <li>We take care of charging, maintenance and battery replacement.</li>
+          <li>Against our own first approach, the MRII route is about <strong>44% cheaper</strong>.</li>
+          <li>Against a complete electric loader, about <strong>75% cheaper</strong> with the battery bought, and about <strong>90% cheaper</strong> upfront with battery service.</li>
+          <li>Without a low-cost sensor, the same retrofit costs close to a whole new vehicle.</li>
+        </ul>
+        <p class="note">Listing prices. MRII at ₹700 is a manufacturing target. Battery size and motor size are pilot targets, not validated yet.</p>
+      </div>
+    </section>
+
+    <section class="slide d" data-title="Half the battery, a smaller motor: what it does to the price.">
+      <div class="copy">
+        <p class="kick">What MRII lets us downsize</p>
+        <h2>A smaller motor and about half the battery.</h2>
+        <table class="cmp">
+          <tr><th></th><th>Without MRII sizing</th><th>With MRII</th></tr>
+          <tr><td>Motor power</td><td>800 W</td><td>500 W<small>37.5% less</small></td></tr>
+          <tr><td>Motor torque at about 460 RPM</td><td>≈ 17 N·m</td><td>≈ 10.4 N·m</td></tr>
+          <tr><td>Mount reaction (3:1, 10 cm)</td><td>≈ 500 N</td><td>≈ 310 N</td></tr>
+          <tr><td>Battery</td><td>≈ 3 kWh<small>48 V 60 Ah</small></td><td>1.44 kWh<small>48 V 30 Ah, 53% less</small></td></tr>
+          <tr><td>Battery price</td><td>₹36,000</td><td>₹22,500</td></tr>
+          <tr><td>Motor kit</td><td>₹7,499</td><td>₹7,499</td></tr>
+          <tr><td>MRII mechanism</td><td>none</td><td>₹700</td></tr>
+          <tr><td>Mount and installation (our estimate)</td><td>₹6,000</td><td>₹6,000</td></tr>
+          <tr class="tot"><td>Total</td><td>₹49,499</td><td>₹36,699</td></tr>
+        </table>
+        <p class="note">
+          ₹12,800 (26%) lower on the same existing tricycle. We found no cheaper 500 W pedal-rickshaw kit, so no
+          saving is counted on the motor; it all comes from the battery, less MRII’s ₹700. Torque and mount
+          figures are calculated at the same RPM and 3:1 reduction.
+        </p>
+      </div>
+      <div class="media grid">
+        <figure><img data-src="https://5.imimg.com/data5/SELLER/Default/2024/11/463340042/LC/AK/JP/32091520/lead-acid-battery-500x500.png" alt="48 V 60 Ah battery" referrerpolicy="no-referrer" /><figcaption>Without MRII sizing: 48 V 60 Ah, ₹36,000</figcaption></figure><figure><img data-src="https://5.imimg.com/data5/SELLER/Default/2023/7/326053192/CV/ZY/SG/29860364/img-48v-30ah-500x500.jpg" alt="48 V 30 Ah battery" referrerpolicy="no-referrer" /><figcaption>With MRII: 48 V 30 Ah, ₹22,500</figcaption></figure><figure><img data-src="https://d91ztqmtx7u1k.cloudfront.net/ClientContent/Images/ExtraLarge/diy-48v-750watt-bldc-pedal-ele-20260725235421595.webp" alt="48 V 750 W conversion kit" referrerpolicy="no-referrer" /><figcaption>Motor kit: ₹7,499</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="slide t solo" data-title="Cheapest listings and bulk buying: MRII system down to about ₹26,000.">
+      <div class="copy">
+        <p class="kick">What MRII lets us downsize</p>
+        <h2>Buying smarter pushes the price lower still.</h2>
+        <table class="cmp">
+          <tr><th>Purchasing scenario</th><th>No MRII sizing</th><th>With MRII</th><th>Retrofit only</th></tr>
+          <tr><td>Typical listings<small>Kit ₹7,499 · 30 Ah ₹22,500 · 60 Ah ₹36,000</small></td><td>₹49,499</td><td>₹36,699</td><td>₹14,199</td></tr>
+          <tr><td>Cheapest listings found<small>Kit ₹6,999 · 30 Ah LFP ₹15,800 · 60 Ah ₹35,250</small></td><td>₹48,249</td><td>₹29,499</td><td>₹13,699</td></tr>
+          <tr><td>Cheapest, plus 15% bulk discount<small>An assumption, to be confirmed by quotations</small></td><td>₹41,912</td><td>₹26,079</td><td>₹12,649</td></tr>
+        </table>
+        <ul>
+          <li>MRII system with battery: <strong>₹36,699 → ₹26,079</strong>, about 82% below a ₹1,45,000 electric loader.</li>
+          <li>Retrofit only, with the battery as a service: about <strong>₹12,650–14,200</strong>, roughly 91% below the loader.</li>
+        </ul>
+        <p class="note">
+          “Retrofit only” is the upfront cost if the battery is a service. Bulk discount applies to the kit and
+          batteries, not to MRII or installation. We found no published bulk price tiers: ask for quotes at 50,
+          100 and 500 units. Check that the ₹15,800 pack really is a 48 V LFP pack: its listing fields are inconsistent.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide t solo" data-title="Where the savings come from: ₹28,800.">
+      <div class="copy">
+        <p class="kick">What could the complete system cost?</p>
+        <h2>Where the ₹28,800 saving comes from.</h2>
+        <table class="cost">
+          <tr><td>Keep the existing tricycle: no ₹16,000 cart</td><td>− ₹16,000</td></tr>
+          <tr><td>30 Ah battery instead of 60 Ah: ₹22,500 against ₹36,000</td><td>− ₹13,500</td></tr>
+          <tr><td>MRII mechanism added</td><td>+ ₹700</td></tr>
+          <tr class="tot"><td>Net, against our first approach</td><td>− ₹28,800</td></tr>
+        </table>
+        <p>
+          Had we measured rider effort with the ₹90,000 industrial transducer instead, the retrofit alone
+          would cost about ₹1.04 lakh before the battery.
+        </p>
+        <p><strong>That leaves one question: does every worker need to buy the battery himself?</strong></p>
+        <p class="note">The smaller battery depends on loaded-route testing. The kit price is held constant, so no saving is claimed for a smaller motor.</p>
+      </div>
+    </section>
+
+    <!-- 12 · THE BATTERY-SERVICE MODEL -->
+    <section class="slide solo" data-title="The battery-service model.">
+      <div class="copy">
+        <p class="kick">The battery-service model</p>
+        <h2>Pay for battery access, not the battery.</h2>
+        <ul>
+          <li>Tirare manages a shared pool of batteries.</li>
+          <li>The worker visits a service point, swaps a used battery for a charged one and pays a daily or weekly fee.</li>
+          <li>Tirare handles charging, health checks, maintenance and replacement.</li>
+          <li>The worker gets electric assistance without buying the battery upfront.</li>
         </ul>
         <p>
-          The battery still costs money. Electricity still costs money. We change how those costs reach the
-          worker. <strong>We want the payment to fit the way they earn.</strong>
+          Energy still costs money, and batteries need maintenance and eventual replacement. Those costs
+          belong in the business model.
         </p>
       </div>
     </section>
 
-      <section class="slide d solo" data-title="Nobody should be punished for trying to make work easier.">
+    <section class="slide d solo" data-title="Does the battery model work financially?">
       <div class="copy">
-        <p class="kick">8 · We want to change more than the vehicle</p>
-        <h2>Nobody should be punished for trying to make work easier.</h2>
-        <p>
-          One worker upgrades his tricycle to make his work less exhausting. Now he has an extra expense to
-          recover and may have to charge more per delivery. Another keeps working manually and charges less.
-          The merchant chooses the cheaper worker. The first loses orders, and may end up lowering his prices
-          and working just as hard as before.
-        </p>
-        <p>I don’t want to simply sell a kit and send someone back into the same competition.</p>
-      </div>
-    </section>
-
-      <section class="slide solo" data-title="A longer-term plan: one network for local cargo orders.">
-      <div class="copy">
-        <p class="kick">8 · We want to change more than the vehicle</p>
-        <h2>A longer-term plan: one network for local cargo orders.</h2>
-        <p>
-          Merchants and businesses could place orders through one network, and we could direct them towards
-          participating assisted vehicles. The delivery price should pay the worker fairly and also cover
-          electricity, battery service and the system.
-        </p>
-        <p>
-          The retrofit cost could be recovered gradually through completed deliveries instead of a large
-          payment before the worker starts. So the worker gets access to the motor, the battery and,
-          eventually, the work that helps pay for it.
-        </p>
-        <p>
-          <strong>This is a longer-term plan.</strong> We still need to prove the vehicle, the service network
-          and the business model first.
-        </p>
-      </div>
-    </section>
-
-      <section class="slide d" data-title="I had almost nothing.">
-      <div class="copy">
-        <p class="kick">9 · How we got here</p>
-        <h2>I had almost nothing.</h2>
-        <p>
-          No funding. No working prototype. No connections. I didn’t know how incubation worked or whom to
-          approach. So I sent emails to companies, incubators, CSR teams and practically anyone who might
-          help. Hundreds. Eventually, thousands. Most never got a reply.
-        </p>
-        <p>
-          There was one pitch I wanted to attend very badly. My parents didn’t allow me to go. I went anyway,
-          to give this idea a chance.
-        </p>
+        <p class="kick">The battery-service model</p>
+        <h2>We still have to test whether it works financially.</h2>
         <ul>
-          <li><strong>IIIT Delhi’s E-Pitch Café:</strong> ₹1 lakh in the Proof-of-Concept track.</li>
+          <li>Battery life</li>
+          <li>Charging costs</li>
+          <li>Battery availability</li>
+          <li>Servicing costs</li>
+          <li>How much workers are actually willing and able to pay</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 13 · THE LARGER BUSINESS OPPORTUNITY -->
+    <section class="slide t solo" data-title="A possible delivery network for local merchants.">
+      <div class="copy">
+        <p class="kick">The larger business opportunity</p>
+        <h2>The business needn’t stop at the retrofit.</h2>
+        <p>
+          We are looking at connecting local merchants with cargo-tricycle workers through a delivery
+          network. Merchants place orders, and participating workers receive them.
+        </p>
+        <p>
+          Delivery payments would be structured around the worker’s earnings and operating costs, including
+          energy and battery service, so the electric upgrade doesn’t become one more expense to recover by
+          charging less.
+        </p>
+        <p class="note">This is a longer-term plan. We still need to prove the vehicle, the service and the economics first.</p>
+      </div>
+    </section>
+
+    <section class="slide d solo" data-title="The market estimate: ≈ ₹1,846 crore, theoretical.">
+      <div class="copy">
+        <p class="kick">The larger business opportunity</p>
+        <h2>A theoretical market, not confirmed customers.</h2>
+        <div class="big">13 lakh × ₹14,200 ≈ ₹1,846 crore</div>
+        <p>Our first internal estimate: about 13 lakh potential operators, at the ≈ ₹14,200 bottom-up retrofit cost.</p>
+        <p>
+          We still need to establish how many vehicles are suitable, their condition, their routes, whether
+          operators will adopt the system and whether the economics work.
+        </p>
+        <p>
+          <strong
+            >Plan: a small pilot in one area, measure the results, then expand through local workshops and
+            commercial partners.</strong
+          >
+        </p>
+        <p>Over time: retrofits, battery access, servicing and the delivery network.</p>
+      </div>
+    </section>
+
+    <!-- 14 · WHAT HAVE WE ACHIEVED SO FAR? -->
+    <section class="slide" data-title="What we’ve achieved so far.">
+      <div class="copy">
+        <p class="kick">What have we achieved so far?</p>
+        <h2>Two years from first design to a bench-tested subsystem.</h2>
+        <ul>
+          <li>Two years developing MRII and the wider Tirare retrofit idea.</li>
+          <li>₹1 lakh prototype grant from IIIT Delhi.</li>
+          <li>Physical MRII subsystem built and bench-tested.</li>
+          <li>Provisional patent application filed.</li>
+          <li>Selected for the Conrad Challenge.</li>
           <li>
-            <strong>Bharat Innovation Challenge:</strong> I travelled to Punjab alone. ₹50,000 in award
-            support.
+            Our patent counsel has offered to explore an introduction to TVS for a technical discussion. We
+            want to pursue it. <strong>We do not have a TVS testing partnership in place.</strong>
           </li>
         </ul>
       </div>
@@ -616,44 +845,58 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide" data-title="Today, we have something real.">
+    <!-- 15 · WHAT WE NEED TO DO NEXT -->
+    <section class="slide t solo" data-title="What we need to do next.">
       <div class="copy">
-        <p class="kick">9 · How we got here</p>
-        <h2>Today, we have something real.</h2>
+        <p class="kick">What we need to do next</p>
+        <h2>From bench test to a vehicle on the road.</h2>
+        <ul>
+          <li>Integrate MRII with the complete drivetrain and motor controller.</li>
+          <li>Design and validate a safe motor mount for suitable cargo tricycles.</li>
+          <li>Test under different loads, speeds, gradients and working hours.</li>
+          <li>Measure real battery consumption on loaded routes, to check the 500 W and 1.44 kWh targets.</li>
+          <li>Run a small operator pilot: cost, reliability, maintenance and effect on the working day.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide d" data-title="We’re looking for a strategic partner.">
+      <div class="copy">
+        <p class="kick">What we need to do next</p>
+        <h2>We’re looking for a strategic partner.</h2>
+        <ul>
+          <li>Engineering validation</li>
+          <li>Manufacturing</li>
+          <li>Battery safety</li>
+          <li>Access to real operating environments</li>
+        </ul>
         <p>
-          A physical mechanism, a body of engineering work and a patent application. I am grateful to the
-          people who helped me along the way.
-        </p>
-        <p>
-          But I remember when I had nothing to show anyone. I don’t want to do everything alone forever. I
-          want people to join this work, question my decisions and help make the design better.
+          <strong
+            >The immediate requirement: get the complete system onto a vehicle and test whether it works as
+            intended.</strong
+          >
         </p>
       </div>
       <div class="media">
         <figure>
-          <img data-src="profile/anurag-portrait.jpg" alt="Anurag Mishra" />
-          <figcaption>Anurag Mishra</figcaption>
+          <img data-src="profile/anurag-portrait.jpg" alt="Anurag" />
+          <figcaption>Anurag, founder of Tirare</figcaption>
         </figure>
       </div>
     </section>
 
-      <section class="slide d bleed" data-title="We started with a broken pedal.">
+    <!-- 16 · THE CLOSE -->
+    <section class="slide d bleed" data-title="We started with a simple question.">
       <div class="copy">
-        <p class="kick">10 · Closing</p>
-        <h2>We started with a broken pedal.</h2>
+        <p class="kick">The close</p>
+        <h2>How can we give cargo-tricycle workers electric assistance without making them replace their vehicles?</h2>
         <p>
-          A worker who couldn’t afford to simply stop working. We looked at electric scooters, electric
-          bicycles, motor kits and sensors. Every time, we found another cost or another problem, so we
-          started building our own answer.
+          We’re developing a retrofit, and MRII, which measures the rider’s effort so the motor can assist
+          accordingly. MRII is built and bench-tested.
         </p>
         <p>
-          I don’t want Tirare to be just another company selling electric kits. I want electric assistance to
-          be something people can actually afford to use, without giving up the vehicle they already depend
-          on.
-        </p>
-        <p>
-          And one day, when a worker gets onto his tricycle in the morning, I hope his day is a little easier
-          than it was before.
+          Now we need to integrate it with the complete vehicle, test it under real working conditions and
+          establish whether the performance and costs are practical.
         </p>
         <p>
           <strong>Thank you.</strong>
@@ -662,16 +905,21 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
       <div class="media">
         <figure>
-          <img
-            data-src="assets/media/manual-cargo-worker.webp"
-            alt="A manually powered cargo tricycle at work"
-          />
-          <figcaption>A manually powered cargo tricycle at work</figcaption>
+          <video
+            data-src="assets/media/worker.mp4"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <figcaption>Field footage</figcaption>
         </figure>
       </div>
     </section>
 
-      <section class="slide d solo" data-title="An office desk, or a hamster wheel.">
+    <!-- BACKUP -->
+    <section class="slide d solo" data-title="Backup: an office desk, or a hamster wheel.">
       <div class="copy">
         <p class="kick">Backup · The people we are building for</p>
         <h2>An office desk, or a hamster wheel.</h2>
@@ -688,7 +936,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
       </div>
     </section>
 
-      <section class="slide t solo" data-title="It isn’t just the strength. It’s what you use it for.">
+    <section class="slide t solo" data-title="Backup: it isn’t just the strength. It’s what you use it for.">
       <div class="copy">
         <p class="kick">Backup · Why I haven’t walked away</p>
         <h2>It isn’t just the strength. It’s what you use it for.</h2>
@@ -707,6 +955,26 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
         </p>
       </div>
     </section>
+
+    <section class="slide d solo srcs" data-title="Backup: price sources.">
+      <div class="copy">
+        <p class="kick">Backup · Price sources</p>
+        <h2>Where each price comes from.</h2>
+        <ul>
+          <li><a href="https://m.indiamart.com/proddetail/electric-cargo-auto-20882268248.html" target="_blank" rel="noopener">Electric cargo loader, ₹1,45,000</a> (Eride, IndiaMART)</li>
+          <li><a href="https://www.aajjo.com/product/diy-48v-750watt-bldc-pedal-electric-rickshaw-traction-conversion-e-bike-motor-kit-in-ludhiana-humser-traders" target="_blank" rel="noopener">48 V 750 W kit, ₹7,499</a> (Humser Traders, Ludhiana, Aajjo)</li>
+          <li><a href="https://m.indiamart.com/proddetail/red-stainless-steel-front-load-tricycle-2857730778773.html" target="_blank" rel="noopener">Steel front-load tricycle, ₹16,000</a> (Kumar Cycle Mart, IndiaMART)</li>
+          <li><a href="https://www.indiamart.com/proddetail/48-v-e-rickshaw-lithium-ion-battery-2853710719573.html" target="_blank" rel="noopener">48 V 60 Ah battery, ₹36,000</a> (Dhiray Bharat, IndiaMART)</li>
+          <li><a href="https://www.indiamart.com/proddetail/ast48v-30ah-lithium-ion-battery-2851787014488.html" target="_blank" rel="noopener">48 V 30 Ah battery, ₹22,500</a> (Abhi Solution Technology, IndiaMART)</li>
+          <li><a href="https://m.indiamart.com/srielectronicsandembeddedsolutions/e-bike-e-bicycle-conversion-kit.html" target="_blank" rel="noopener">800 W pedal e-rickshaw kit, ₹6,999</a> (Sri Electronics, IndiaMART)</li>
+          <li><a href="https://m.indiamart.com/yatiinfotechsolution/lithium-phosphate-battery-pack.html" target="_blank" rel="noopener">48 V 30 Ah LFP pack, ₹15,800</a> (Yati Infotech, IndiaMART)</li>
+          <li><a href="https://m.indiamart.com/daselectronicssolution/481v-lithium-ion-battery-pack.html" target="_blank" rel="noopener">48.1 V 60 Ah battery, ₹35,250</a> (Das Electronics, IndiaMART)</li>
+          <li><a href="https://www.tradeindia.com/products/dynamic-type-rotary-torque-transduser-flange-type-c1913690.html" target="_blank" rel="noopener">Rotary torque transducer, ₹90,000</a> (TradeIndia)</li>
+        </ul>
+        <p class="note">Listing prices as seen in December 2026, excluding taxes. They change; confirm with quotations before relying on them.</p>
+      </div>
+    </section>
+
     <div id="ov"></div>
     <div id="hud">
       <button id="prev" aria-label="Previous slide">←</button><span id="cnt"></span
